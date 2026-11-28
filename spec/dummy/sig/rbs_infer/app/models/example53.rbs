@@ -1,7 +1,7 @@
 class Example53
   module Foo
     def banana_class_method: () { (singleton(Example53::Baz::BananaMethods)) [self: singleton(Example53::Baz::BananaMethods)] -> :age } -> :age
-    def included: (Module base) -> Module?
+    def included: (Module base) -> singleton(Example53::Bar)?
   end
 
   module Baz

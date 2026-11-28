@@ -15,7 +15,7 @@ methods:
     block: app/models/example108.rb:27:8
   Example109::Base.__class_attr__reflections=:
     params: "(untyped new_value)"
-    returns: "({ :comments => ::Example109::Reflection::HasManyReflection } | ::String)"
+    returns: ({ :comments => ::Example109::Reflection::HasManyReflection } | "__class_attr__reflections=")
     block: app/models/example108.rb:29:8
   Example109::Base.__class_attr_pluralize_table_names:
     params: "()"

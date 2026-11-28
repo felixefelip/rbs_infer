@@ -40,19 +40,18 @@ end
 module Example109
   module Reflection
     class MacroReflection < AbstractReflection
-      @class_name: "Comment"?
-      @klass: nil
+      @klass: singleton(Example109::Comment)?
 
       attr_reader name: :comments
       attr_reader scope: Proc
-      attr_reader options: {  }
+      attr_reader options: Hash[untyped, untyped]
       attr_reader active_record: singleton(Example109::Post)
       attr_reader plural_name: String
 
       def initialize: (:comments name, Proc scope, {  } options, singleton(Example109::Post) active_record) -> void
       def class_name: () -> "Comment"
       def klass: () -> singleton(Example109::Comment)
-      def _klass: ("Comment" class_name) -> untyped
+      def _klass: ("Comment" class_name) -> singleton(Example109::Comment)
       def compute_class: (String name) -> untyped
 
       private
@@ -218,7 +217,7 @@ module Example109
 
         def self.define_callbacks: (singleton(Example109::Post) model, Example109::Reflection::HasManyReflection reflection) -> Array[(:before_add | :after_add | :before_remove | :after_remove)]
         def self.define_extensions: (singleton(Example109::Post) model, :comments name) ?{ (*untyped) -> untyped } -> Module?
-        def self.define_callback: (singleton(Example109::Post) model, (:before_add | :after_add | :before_remove | :after_remove) callback_name, :comments name, {  } options) -> untyped
+        def self.define_callback: (singleton(Example109::Post) model, (:before_add | :after_add | :before_remove | :after_remove) callback_name, :comments name, Hash[untyped, untyped] options) -> untyped
         def self.define_readers: (singleton(Example109::Post::GeneratedRelationMethods) mixin, :comments name) -> :comment_ids
         def self.define_writers: (singleton(Example109::Post::GeneratedRelationMethods) mixin, :comments name) -> :comment_ids=
       end
@@ -255,7 +254,7 @@ module Example109
 
     private
 
-    def association_instance_get: (:comments name) -> Example109::Associations::HasManyAssociation
+    def association_instance_get: (:comments name) -> Example109::Associations::HasManyAssociation?
     def association_instance_set: (:comments name, Example109::Associations::HasManyAssociation association) -> Associations::HasManyAssociation
   end
 end

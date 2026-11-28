@@ -21,6 +21,6 @@ end
 
 module Example123
   class App
-    def self.run: () -> [ ("Catalog::Item" | :reset), ("Catalog::Item" | :reset) ]
+    def self.run: () -> [ "Catalog::Item", :reset ]
   end
 end
