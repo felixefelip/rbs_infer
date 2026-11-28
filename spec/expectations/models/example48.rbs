@@ -1,6 +1,6 @@
 class Example48
   module Foo
-    def included: (Module base) -> Module
+    def included: (Module base) -> singleton(Example48::Bar)
   end
 
   module Baz

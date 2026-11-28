@@ -6,7 +6,7 @@ class Example38
 
     private
 
-    def bazingado: (?singleton(Example38::Bar)? base) ?{ (*untyped) [self: singleton(Example38::Bar)] -> (:age | :name) } -> (^(*untyped) [self: singleton(Example38::Bar)] -> (:age | :name) | nil | :age | :name)
+    def bazingado: (?singleton(Example38::Bar)? base) ?{ (*untyped) [self: singleton(Example38::Bar)] -> (:age | :name) } -> (:age | :name | nil | ^(*untyped) [self: singleton(Example38::Bar)] -> (:age | :name))
   end
 end
 

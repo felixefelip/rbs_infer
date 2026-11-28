@@ -12,11 +12,11 @@ class Current
     @viewer_name: String?
 
     def user: () -> ((User & User::Validated) | User | nil)
-    def user=: (((User & User::Validated) | User)? value) -> ((User & User::Validated) | User | nil)
+    def user=: (((User & User::Validated) | User)? value) -> (User & User::Validated)
     def author_name: () -> String?
     def author_name=: (String? value) -> String?
     def account: () -> (Account & Account::Validated)?
-    def account=: ((Account & Account::Validated)? value) -> (Account & Account::Validated)?
+    def account=: ((Account & Account::Validated)? value) -> (Account & Account::Validated)
     def viewer_name: () -> String?
     def viewer_name=: (String? value) -> String?
   end

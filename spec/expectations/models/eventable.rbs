@@ -1,5 +1,5 @@
 module Eventable
   extend ActiveSupport::Concern
 
-  def track_event: ((:published | "renamed" | :closed | :reopened) action) -> { action: (:published | "renamed" | :closed | :reopened), particulars: untyped }
+  def track_event: ((:published | "renamed" | :closed | :reopened) action) -> ({ action: :closed, particulars: {  } } | { action: :reopened, particulars: {  } } | { action: :published, particulars: {  } } | { action: "renamed", particulars: {  } })
 end

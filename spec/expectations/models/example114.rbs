@@ -7,7 +7,7 @@ class Example114
 
   private
 
-  def set_backend: ((^(self, :missing) -> untyped)? default_proc) -> Hash[untyped, untyped]
+  def set_backend: ((^(self, :missing) -> untyped)? default_proc) -> Hash[untyped, "missing"]
 end
 
 class Example114Caller

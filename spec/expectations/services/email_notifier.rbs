@@ -3,5 +3,5 @@ class EmailNotifier
   attr_reader delivery_method: Symbol
 
   def initialize: (?from_address: String, ?delivery_method: Symbol) -> void
-  def notify: (User? user, String message) -> { body: String, from: String, sent_at: ActiveSupport::TimeWithZone, to: String? }
+  def notify: (User? user, String message) -> ({ body: "post_notification", from: String, sent_at: ActiveSupport::TimeWithZone, to: untyped } | { body: String, from: String, sent_at: ActiveSupport::TimeWithZone, to: untyped })
 end
