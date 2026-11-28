@@ -158,12 +158,15 @@ RSpec.describe RbsInfer::Inference::ReturnTypeResolver do
     let(:source) { "class X\n  def notify(message)\n    { to: recipient, body: message }\n  end\nend\n" }
     let(:parsed_target) do
       result = Prism.parse(source)
-      RbsInfer::ParsedFile.new(result: result, source: source, comments: result.comments, path: nil, lines: source.lines)
+      RbsInfer::ParsedFile.new(
+        result: result, source: source, comments: result.comments, path: nil, lines: source.lines
+      )
     end
 
     def refined(steep_type)
       member = RbsInfer::Inference::Member.new(
-        kind: :method, name: "notify", signature: "notify: (String message) -> { to: untyped, body: untyped }", visibility: :public
+        kind: :method, name: "notify", visibility: :public,
+        signature: "notify: (String message) -> { to: untyped, body: untyped }"
       )
       instance = RbsInfer::Signatures::SteepBridge::ReturnTypeAnalyzer::ReturnTable.new
       instance.define("X", "notify", steep_type)
