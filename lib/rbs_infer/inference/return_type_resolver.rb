@@ -281,7 +281,7 @@ module RbsInfer::Inference
         next unless current_type&.start_with?("{") && current_type.include?("untyped")
 
         steep_type = steep_answer(m, steep_returns) or next
-        next unless steep_type.start_with?("{")
+        next unless TypeUnion.flatten_union(steep_type).all? { |member| member.start_with?("{") }
         next if current_type == steep_type
 
         steep_type = "self" if self_return?(m, steep_type, self_types)

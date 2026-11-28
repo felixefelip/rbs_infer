@@ -153,4 +153,37 @@ RSpec.describe RbsInfer::Inference::ReturnTypeResolver do
       expect(resolver.send(:has_nil_return?, valued, dead_ranges: [])).to be(false)
     end
   end
+
+  describe "#refine_untyped_records" do
+    let(:source) { "class X\n  def notify(message)\n    { to: recipient, body: message }\n  end\nend\n" }
+    let(:parsed_target) do
+      result = Prism.parse(source)
+      RbsInfer::ParsedFile.new(result: result, source: source, comments: result.comments, path: nil, lines: source.lines)
+    end
+
+    def refined(steep_type)
+      member = RbsInfer::Inference::Member.new(
+        kind: :method, name: "notify", signature: "notify: (String message) -> { to: untyped, body: untyped }", visibility: :public
+      )
+      instance = RbsInfer::Signatures::SteepBridge::ReturnTypeAnalyzer::ReturnTable.new
+      instance.define("X", "notify", steep_type)
+      steep_returns = { instance: instance, singleton: RbsInfer::Signatures::SteepBridge::ReturnTypeAnalyzer::ReturnTable.new }
+      resolver.send(:refine_untyped_records, [member], steep_returns, parsed_target)
+      RbsInfer::Signatures::RbsParserUtil.return_type_of(member.signature)
+    end
+
+    it "takes Steep's record for a literal whose fields it could not resolve" do
+      expect(refined("{ body: String, to: String? }")).to eq("{ body: String, to: String? }")
+    end
+
+    it "takes Steep's union of records, one per call the method answers" do
+      union = '({ body: "welcome", to: String? } | { body: String, to: String? })'
+
+      expect(refined(union)).to eq(union)
+    end
+
+    it "keeps the literal's record where Steep answers something that is not one" do
+      expect(refined("(String | { body: String, to: String? })")).to eq("{ to: untyped, body: untyped }")
+    end
+  end
 end
