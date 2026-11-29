@@ -20,8 +20,28 @@ RSpec.describe RbsInfer::Project::ModuleSelfTypeAnnotator do
         mixin_index: index_answering(["Search::Record"])
       )
 
-      expect(entry["anchor"]).to eq("SQLite")
+      expect(entry["anchor"]).to eq("Search::Record::SQLite")
       expect(entry["annotations"]).to eq(["# @type instance: Search::Record & Search::Record::SQLite"])
+    end
+
+    it "reads the methods of the module the anchor names when another shares its leaf" do
+      source = <<~RUBY
+        module Example
+          module Reflection
+            module ClassMethods
+              def reflect(name) = name
+            end
+          end
+
+          module Delegation
+            module ClassMethods
+              def create(model) = model
+            end
+          end
+        end
+      RUBY
+
+      expect(described_class.instance_method_names("Example::Delegation::ClassMethods", source)).to eq(["create"])
     end
 
     it "builds only the instance annotation for a plain model module" do

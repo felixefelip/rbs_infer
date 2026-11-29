@@ -31,7 +31,7 @@ app/models/concerns/commentable.rb:
     implements: "::Post"
 app/models/concerns/test/filtrable.rb:
   modules:
-  - anchor: Filtrable
+  - anchor: Test::Filtrable
     annotations:
     - "# @type instance: Post & Test::Filtrable"
   blocks:
@@ -40,7 +40,7 @@ app/models/concerns/test/filtrable.rb:
     implements: "::Post"
 app/models/eval_reopen/slots.rb:
   modules:
-  - anchor: Slots
+  - anchor: EvalReopen::Slots
     annotations:
     - "# @type instance: EvalReopen & EvalReopen::Slots"
 app/models/eventable.rb:
@@ -50,7 +50,7 @@ app/models/eventable.rb:
     - "# @type instance: Widget & Eventable"
 app/models/example101.rb:
   modules:
-  - anchor: Assoc
+  - anchor: Example101::Assoc
     annotations:
     - "# @type instance: Example101::Post & Example101::Assoc"
   blocks:
@@ -60,23 +60,23 @@ app/models/example101.rb:
     self: singleton(::Example101::Post) & ::Example101::Assoc::ClassMethods
 app/models/example105.rb:
   modules:
-  - anchor: Animal
+  - anchor: Example105::Animal
     defs:
       introduce: Example105Cat | Example105Dog
 app/models/example106.rb:
   modules:
-  - anchor: Visitor
+  - anchor: Example106::Visitor
     defs:
       visit: Example106Printer
 app/models/example109.rb:
   modules:
-  - anchor: ClassMethods
+  - anchor: Example109::Associations::ClassMethods
     annotations:
     - "# @type instance: singleton(Example109::Base)"
-  - anchor: ClassMethods
+  - anchor: Example109::Reflection::ClassMethods
     annotations:
     - "# @type instance: singleton(Example109::Base)"
-  - anchor: MacroReflection
+  - anchor: Example109::Reflection::MacroReflection
     defs:
       initialize: Example109::Reflection::AssociationReflection
       class_name: Example109::Reflection::HasManyReflection
@@ -85,38 +85,41 @@ app/models/example109.rb:
       compute_class: Example109::Reflection::HasManyReflection
       derive_class_name: Example109::Reflection::HasManyReflection
       normalize_options: Example109::Reflection::AssociationReflection
-  - anchor: AssociationReflection
+  - anchor: Example109::Reflection::AssociationReflection
     defs:
       compute_class: Example109::Reflection::HasManyReflection
       derive_class_name: Example109::Reflection::HasManyReflection
-  - anchor: Base
+  - anchor: Example109::Associations::CollectionAssociation
+    defs:
+      reader: Example109::Associations::HasManyAssociation
+  - anchor: Example109::Base
     defs:
       association: Example109::Post
       association_instance_get: Example109::Post
       association_instance_set: Example109::Post
 app/models/example109/core.rb:
   modules:
-  - anchor: ClassMethods
+  - anchor: Example109::Core::ClassMethods
     annotations:
     - "# @type instance: singleton(Example109::Base)"
 app/models/example126.rb:
   modules:
-  - anchor: Base
+  - anchor: Example126::Base
     defs:
       reflection: Example126::Post
 app/models/example13.rb:
   modules:
-  - anchor: GeneratedAttributes
+  - anchor: Example13::Registry::GeneratedAttributes
     annotations:
     - "# @type instance: Example13::Registry & Example13::Registry::GeneratedAttributes"
 app/models/example22.rb:
   modules:
-  - anchor: Foo
+  - anchor: Example22::Foo
     annotations:
     - "# @type instance: singleton(Example22::Bar)"
 app/models/example23.rb:
   modules:
-  - anchor: Foo
+  - anchor: Example23::Foo
     annotations:
     - "# @type instance: (singleton(Example23::Bar)) | (singleton(Example23::BarOther))
       | (singleton(Example23::Baz))"
@@ -124,7 +127,7 @@ app/models/example23.rb:
       bazinga: singleton(Example23::Bar) | singleton(Example23::BarOther)
 app/models/example24.rb:
   modules:
-  - anchor: Foo
+  - anchor: Example24::Foo
     annotations:
     - "# @type instance: (singleton(Example24::Bar)) | (singleton(Example24::BarOther))
       | (singleton(Example24::Baz))"
@@ -132,7 +135,7 @@ app/models/example24.rb:
       bazinga: singleton(Example24::Bar) | singleton(Example24::BarOther)
 app/models/example25.rb:
   modules:
-  - anchor: Foo
+  - anchor: Example25::Foo
     annotations:
     - "# @type instance: (singleton(Example25::Bar)) | (singleton(Example25::BarOther))
       | (singleton(Example25::Baz)) | (singleton(Example25::BazOther))"
@@ -148,7 +151,7 @@ app/models/example25.rb:
         self: singleton(Example25::BarOther)
 app/models/example26.rb:
   modules:
-  - anchor: Foo
+  - anchor: Example26::Foo
     annotations:
     - "# @type instance: (singleton(Example26::Bar)) | (singleton(Example26::BarOther))
       | (singleton(Example26::Baz)) | (singleton(Example26::BazOther))"
@@ -164,14 +167,14 @@ app/models/example26.rb:
         self: singleton(Example26::BarOther)
 app/models/example27.rb:
   modules:
-  - anchor: Foo
+  - anchor: Example27::Foo
     annotations:
     - "# @type instance: (singleton(Example27::Bar)) | (singleton(Example27::Baz))"
     defs:
       bazinga: singleton(Example27::Bar)
 app/models/example28.rb:
   modules:
-  - anchor: Foo
+  - anchor: Example28::Foo
     annotations:
     - "# @type instance: (singleton(Example28::Bar)) | (singleton(Example28::Baz))"
     defs:
@@ -182,7 +185,7 @@ app/models/example28.rb:
     implements: "::Example28::Bar"
 app/models/example29.rb:
   modules:
-  - anchor: Foo
+  - anchor: Example29::Foo
     annotations:
     - "# @type instance: (singleton(Example29::Bar)) | (singleton(Example29::BarOther))
       | (singleton(Example29::Baz)) | (singleton(Example29::BazOther))"
@@ -205,15 +208,15 @@ app/models/example29.rb:
     implements: "::Example29::BarOther"
 app/models/example3.rb:
   modules:
-  - anchor: GeneratedAttributes
+  - anchor: Example3::Foo::GeneratedAttributes
     annotations:
     - "# @type instance: Example3::Foo & Example3::Foo::GeneratedAttributes"
 app/models/example31.rb:
   modules:
-  - anchor: Age
+  - anchor: Example31::Age
     annotations:
     - "# @type instance: Example31::Bar & Example31::Age"
-  - anchor: Foo
+  - anchor: Example31::Foo
     annotations:
     - "# @type instance: (singleton(Example31::Bar)) | (singleton(Example31::Baz))"
     defs:
@@ -224,7 +227,7 @@ app/models/example31.rb:
     implements: "::Example31::Bar"
 app/models/example32.rb:
   modules:
-  - anchor: Foo
+  - anchor: Example32::Foo
     annotations:
     - "# @type instance: (singleton(Example32::Bar)) | (singleton(Example32::Baz))"
     defs:
@@ -235,7 +238,7 @@ app/models/example32.rb:
     implements: "::Example32::Bar"
 app/models/example33.rb:
   modules:
-  - anchor: Foo
+  - anchor: Example33::Foo
     annotations:
     - "# @type instance: (singleton(Example33::Bar)) | (singleton(Example33::BarOther))
       | (singleton(Example33::Baz)) | (singleton(Example33::BazOther))"
@@ -258,10 +261,10 @@ app/models/example33.rb:
     implements: "::Example33::BarOther"
 app/models/example34.rb:
   modules:
-  - anchor: Baz
+  - anchor: Example34::Baz
     annotations:
     - "# @type instance: Example34::Bar & Example34::Baz"
-  - anchor: Foo
+  - anchor: Example34::Foo
     annotations:
     - "# @type instance: (singleton(Example34::Bar)) | (singleton(Example34::Baz))"
   blocks:
@@ -280,7 +283,7 @@ app/models/example36.rb:
     implements: "::Example36::Bar"
 app/models/example37.rb:
   modules:
-  - anchor: Foo
+  - anchor: Example37::Foo
     annotations:
     - "# @type instance: (singleton(Example37::Bar)) | (singleton(Example37::Baz))"
     defs:
@@ -291,7 +294,7 @@ app/models/example37.rb:
     implements: "::Example37::Bar"
 app/models/example38.rb:
   modules:
-  - anchor: Foo
+  - anchor: Example38::Foo
     annotations:
     - "# @type instance: (singleton(Example38::Bar)) | (singleton(Example38::Baz))
       | (singleton(Example38::BazOther))"
@@ -306,7 +309,7 @@ app/models/example38.rb:
     implements: "::Example38::Bar"
 app/models/example39.rb:
   modules:
-  - anchor: Foo
+  - anchor: Example39::Foo
     annotations:
     - "# @type instance: (singleton(Example39::Bar)) | (singleton(Example39::Baz))"
     defs:
@@ -317,7 +320,7 @@ app/models/example39.rb:
     implements: "::Example39::Bar"
 app/models/example40.rb:
   modules:
-  - anchor: Foo
+  - anchor: Example40::Foo
     annotations:
     - "# @type instance: (singleton(Example40::Bar)) | (singleton(Example40::Baz))
       | (singleton(Example40::BazOther))"
@@ -332,10 +335,10 @@ app/models/example40.rb:
     implements: "::Example40::Bar"
 app/models/example41.rb:
   modules:
-  - anchor: Baz
+  - anchor: Example41::Baz
     annotations:
     - "# @type instance: Example41::Bar & Example41::Baz"
-  - anchor: Foo
+  - anchor: Example41::Foo
     annotations:
     - "# @type instance: (singleton(Example41::Bar)) | (singleton(Example41::Baz))"
   blocks:
@@ -344,7 +347,7 @@ app/models/example41.rb:
     implements: "::Example41::Bar"
 app/models/example42.rb:
   modules:
-  - anchor: Foo
+  - anchor: Example42::Foo
     annotations:
     - "# @type instance: (singleton(Example42::Bar)) | (singleton(Example42::BarOther))
       | (singleton(Example42::Baz))"
@@ -358,7 +361,7 @@ app/models/example42.rb:
     - "::Example42::BarOther"
 app/models/example43.rb:
   modules:
-  - anchor: Foo
+  - anchor: Example43::Foo
     annotations:
     - "# @type instance: (singleton(Example43::Bar)) | (singleton(Example43::BarOther))
       | (singleton(Example43::BarOther2)) | (singleton(Example43::Baz)) | (singleton(Example43::BazOther))"
@@ -376,11 +379,11 @@ app/models/example43.rb:
     implements: "::Example43::BarOther2"
 app/models/example44.rb:
   modules:
-  - anchor: Baz
+  - anchor: Example44::Baz
     annotations:
     - "# @type instance: (Example44::Bar & Example44::Baz) | (Example44::BarOther
       & Example44::Baz)"
-  - anchor: Foo
+  - anchor: Example44::Foo
     annotations:
     - "# @type instance: (singleton(Example44::Bar)) | (singleton(Example44::BarOther))
       | (singleton(Example44::Baz))"
@@ -392,11 +395,11 @@ app/models/example44.rb:
     - "::Example44::BarOther"
 app/models/example45.rb:
   modules:
-  - anchor: Baz
+  - anchor: Example45::Baz
     annotations:
     - "# @type instance: (Example45::Bar & Example45::Baz) | (Example45::BarOther
       & Example45::Baz)"
-  - anchor: Foo
+  - anchor: Example45::Foo
     annotations:
     - "# @type instance: singleton(Example45::Baz)"
   blocks:
@@ -407,10 +410,10 @@ app/models/example45.rb:
     - singleton(::Example45::BarOther)
 app/models/example47.rb:
   modules:
-  - anchor: BananaMethods
+  - anchor: Example47::Baz::BananaMethods
     annotations:
     - "# @type instance: singleton(Example47::Bar)"
-  - anchor: Foo
+  - anchor: Example47::Foo
     annotations:
     - "# @type instance: singleton(Example47::Baz)"
   blocks:
@@ -419,23 +422,23 @@ app/models/example47.rb:
     implements: "::Example47::Baz::BananaMethods"
 app/models/example48.rb:
   modules:
-  - anchor: Baz
+  - anchor: Example48::Baz
     annotations:
     - "# @type instance: Example48::Bar & Example48::Baz"
-  - anchor: Foo
+  - anchor: Example48::Foo
     annotations:
     - "# @type instance: singleton(Example48::Baz)"
 app/models/example49.rb:
   modules:
-  - anchor: Baz
+  - anchor: Example49::Baz
     annotations:
     - "# @type instance: singleton(Example49::Bar)"
 app/models/example50.rb:
   modules:
-  - anchor: BananaMethods
+  - anchor: Example50::Baz::BananaMethods
     annotations:
     - "# @type instance: singleton(Example50::Bar)"
-  - anchor: Foo
+  - anchor: Example50::Foo
     annotations:
     - "# @type instance: singleton(Example50::Baz)"
   blocks:
@@ -444,7 +447,7 @@ app/models/example50.rb:
     implements: "::Example50::Baz::BananaMethods"
 app/models/example51.rb:
   modules:
-  - anchor: Foo
+  - anchor: Example51::Foo
     annotations:
     - "# @type instance: singleton(Example51::Baz)"
   blocks:
@@ -453,10 +456,10 @@ app/models/example51.rb:
     implements: "::Example51::Baz::BananaMethods"
 app/models/example52.rb:
   modules:
-  - anchor: Baz
+  - anchor: Example52::Baz
     annotations:
     - "# @type instance: Example52::Bar & Example52::Baz"
-  - anchor: Foo
+  - anchor: Example52::Foo
     annotations:
     - "# @type instance: singleton(Example52::Baz)"
   blocks:
@@ -466,10 +469,10 @@ app/models/example52.rb:
     self: singleton(::Example52::Bar) & ::Example52::Baz::BananaMethods
 app/models/example53.rb:
   modules:
-  - anchor: Baz
+  - anchor: Example53::Baz
     annotations:
     - "# @type instance: Example53::Bar & Example53::Baz"
-  - anchor: Foo
+  - anchor: Example53::Foo
     annotations:
     - "# @type instance: singleton(Example53::Baz)"
   blocks:
@@ -479,10 +482,10 @@ app/models/example53.rb:
     self: singleton(::Example53::Bar) & ::Example53::Baz::BananaMethods
 app/models/example54/baz.rb:
   modules:
-  - anchor: Baz
+  - anchor: Example54::Baz
     annotations:
     - "# @type instance: Example54::Bar & Example54::Baz"
-  - anchor: Foo
+  - anchor: Example54::Foo
     annotations:
     - "# @type instance: singleton(Example54::Baz)"
   blocks:
@@ -492,7 +495,7 @@ app/models/example54/baz.rb:
     self: singleton(::Example54::Bar) & ::Example54::Baz::BananaMethods
 app/models/example55/baz.rb:
   modules:
-  - anchor: Baz
+  - anchor: Example55::Baz
     annotations:
     - "# @type instance: Example55::Bar & Example55::Baz"
   blocks:
@@ -502,12 +505,12 @@ app/models/example55/baz.rb:
     self: singleton(::Example55::Bar) & ::Example55::Baz::BananaMethods
 app/models/example55/foo.rb:
   modules:
-  - anchor: Foo
+  - anchor: Example55::Foo
     annotations:
     - "# @type instance: singleton(Example55::Baz)"
 app/models/example57/fields.rb:
   modules:
-  - anchor: Fields
+  - anchor: Example57::Fields
     annotations:
     - "# @type instance: Example57 & Example57::Fields"
   blocks:
@@ -525,7 +528,7 @@ app/models/example57_windowed.rb:
     implements: "::Example57::Inner"
 app/models/example58/defaults.rb:
   modules:
-  - anchor: Defaults
+  - anchor: Example58::Defaults
     annotations:
     - "# @type instance: Example58 & Example58::Defaults"
   blocks:
@@ -535,7 +538,7 @@ app/models/example58/defaults.rb:
     self: singleton(::Example58) & ::Example58::Defaults::ClassMethods
 app/models/example59/naming.rb:
   modules:
-  - anchor: Naming
+  - anchor: Example59::Naming
     annotations:
     - "# @type instance: Example59 & Example59::Naming"
   blocks:
@@ -545,7 +548,7 @@ app/models/example59/naming.rb:
     self: singleton(::Example59) & ::Example59::Naming::ClassMethods
 app/models/example60/labels.rb:
   modules:
-  - anchor: Labels
+  - anchor: Example60::Labels
     annotations:
     - "# @type instance: Example60 & Example60::Labels"
   blocks:
@@ -555,15 +558,15 @@ app/models/example60/labels.rb:
     self: singleton(::Example60) & ::Example60::Labels::ClassMethods
 app/models/example62.rb:
   modules:
-  - anchor: Deferring
+  - anchor: Example62::Deferring
     annotations:
     - "# @type instance: (singleton(Example62::Middle)) | (singleton(Example62::Shared))"
     defs:
       keep: singleton(Example62::Shared)
-  - anchor: Middle
+  - anchor: Example62::Middle
     annotations:
     - "# @type instance: Example62 & Example62::Middle"
-  - anchor: Shared
+  - anchor: Example62::Shared
     annotations:
     - "# @type instance: Example62 & Example62::Shared"
   blocks:
@@ -572,7 +575,7 @@ app/models/example62.rb:
     implements: "::Example62"
 app/models/example62/slots.rb:
   modules:
-  - anchor: Slots
+  - anchor: Example62::Slots
     annotations:
     - "# @type instance: Example62 & Example62::Slots"
 app/models/example66_override.rb:
@@ -591,28 +594,28 @@ app/models/example66_trackable.rb:
     - "# @type instance: Example66 & Example66Trackable"
 app/models/example71.rb:
   modules:
-  - anchor: Writes
+  - anchor: Example71::Writes
     annotations:
     - "# @type instance: singleton(Example71::Mixed)"
 app/models/example90.rb:
   modules:
-  - anchor: ClassMethods
+  - anchor: Example90::Core::ClassMethods
     annotations:
     - "# @type instance: singleton(Example90::Base)"
 app/models/example91.rb:
   modules:
-  - anchor: ClassMethods
+  - anchor: Example91::Core::ClassMethods
     annotations:
     - "# @type instance: singleton(Example91::Base)"
 app/models/included_hook.rb:
   modules:
-  - anchor: Homespun
+  - anchor: IncludedHook::Homespun
     annotations:
     - "# @type instance: IncludedHook & IncludedHook::Homespun"
-  - anchor: Hookable
+  - anchor: IncludedHook::Hookable
     annotations:
     - "# @type instance: IncludedHook & IncludedHook::Hookable"
-  - anchor: Sugared
+  - anchor: IncludedHook::Sugared
     annotations:
     - "# @type instance: IncludedHook & IncludedHook::Sugared"
   blocks:
@@ -628,12 +631,12 @@ app/models/included_hook.rb:
     implements: "::IncludedHook"
 app/models/included_hook/home_made.rb:
   modules:
-  - anchor: HomeMade
+  - anchor: IncludedHook::HomeMade
     annotations:
     - "# @type instance: singleton(IncludedHook::Homespun)"
 app/models/included_hook/shared.rb:
   modules:
-  - anchor: Shared
+  - anchor: IncludedHook::Shared
     annotations:
     - "# @type instance: (IncludedHookFirst & IncludedHook::Shared) | (IncludedHookSecond
       & IncludedHook::Shared)"
@@ -646,22 +649,22 @@ app/models/included_hook/shared.rb:
     method: included
 app/models/included_hook/slots.rb:
   modules:
-  - anchor: Slots
+  - anchor: IncludedHook::Slots
     annotations:
     - "# @type instance: IncludedHook & IncludedHook::Slots"
 app/models/post/commentable.rb:
   modules:
-  - anchor: Commentable
+  - anchor: Post::Commentable
     annotations:
     - "# @type instance: Post & Post::Commentable"
 app/models/post/exportable.rb:
   modules:
-  - anchor: Exportable
+  - anchor: Post::Exportable
     annotations:
     - "# @type instance: Post & Post::Exportable"
 app/models/post/notifiable.rb:
   modules:
-  - anchor: Notifiable
+  - anchor: Post::Notifiable
     annotations:
     - "# @type instance: Post & Post::Notifiable"
   blocks:
@@ -670,7 +673,7 @@ app/models/post/notifiable.rb:
     implements: "::Post"
 app/models/post/taggable.rb:
   modules:
-  - anchor: Taggable
+  - anchor: Post::Taggable
     annotations:
     - "# @type instance: Post & Post::Taggable"
   blocks:
@@ -683,12 +686,12 @@ app/models/post/taggable.rb:
     self: singleton(::Post) & ::Post::Taggable::ClassMethods
 app/models/user/displayable.rb:
   modules:
-  - anchor: Displayable
+  - anchor: User::Displayable
     annotations:
     - "# @type instance: User & User::Displayable"
 app/models/user/notifiable.rb:
   modules:
-  - anchor: Notifiable
+  - anchor: User::Notifiable
     annotations:
     - "# @type instance: User & User::Notifiable"
   blocks:
@@ -697,7 +700,7 @@ app/models/user/notifiable.rb:
     implements: "::User"
 app/models/user/recoverable.rb:
   modules:
-  - anchor: Recoverable
+  - anchor: User::Recoverable
     annotations:
     - "# @type instance: User & User::Recoverable"
   blocks:
@@ -706,7 +709,7 @@ app/models/user/recoverable.rb:
     implements: "::User"
 app/models/vault/totaled.rb:
   modules:
-  - anchor: Totaled
+  - anchor: Vault::Totaled
     annotations:
     - "# @type instance: Example64 & Vault::Totaled"
   blocks:
@@ -716,17 +719,17 @@ app/models/vault/totaled.rb:
     self: singleton(::Example64) & ::Vault::Totaled::ClassMethods
 app/models/widget/closeable.rb:
   modules:
-  - anchor: Closeable
+  - anchor: Widget::Closeable
     annotations:
     - "# @type instance: Widget & Widget::Closeable"
 app/models/widget/publishable.rb:
   modules:
-  - anchor: Publishable
+  - anchor: Widget::Publishable
     annotations:
     - "# @type instance: Widget & Widget::Publishable"
 sig/generated/steep_actiontext_runtime/attribute.rb:
   modules:
-  - anchor: Attribute
+  - anchor: ActionText::Attribute
     annotations:
     - "# @type instance: ActiveRecord::Base & ActionText::Attribute"
   blocks:
@@ -736,12 +739,12 @@ sig/generated/steep_actiontext_runtime/attribute.rb:
     self: singleton(::ActiveRecord::Base) & ::ActionText::Attribute::ClassMethods
 sig/generated/steep_activesupport_runtime/i18n.rb:
   modules:
-  - anchor: Parents
+  - anchor: I18n::Locale::Tag::Parents
     annotations:
     - "# @type instance: I18n::Locale::Tag::Simple & I18n::Locale::Tag::Parents"
 sig/generated/steep_ar_runtime/active_support/concern.rb:
   modules:
-  - anchor: Concern
+  - anchor: ActiveSupport::Concern
     annotations:
     - "# @type instance: (singleton(ActionText::Attribute)) | (singleton(Commentable))
       | (singleton(Eventable)) | (singleton(Example101::Assoc)) | (singleton(Example57::Fields))
@@ -757,32 +760,32 @@ sig/generated/steep_ar_runtime/active_support/concern.rb:
         | singleton(Post::Taggable) | singleton(Vault::Totaled)
 sig/generated/steep_ar_runtime/notification/generated_store_accessors.rb:
   modules:
-  - anchor: GeneratedStoreAccessors
+  - anchor: Notification::GeneratedStoreAccessors
     annotations:
     - "# @type instance: Notification & Notification::GeneratedStoreAccessors"
 sig/generated/steep_ar_runtime/user/generated_store_accessors.rb:
   modules:
-  - anchor: GeneratedStoreAccessors
+  - anchor: User::GeneratedStoreAccessors
     annotations:
     - "# @type instance: User & User::GeneratedStoreAccessors"
 sig/generated/steep_concurrent_runtime/concurrent/collection/map/non_concurrent_map_backend.rb:
   modules:
-  - anchor: NonConcurrentMapBackend
+  - anchor: Concurrent::Collection::NonConcurrentMapBackend
     defs:
       initialize_copy: Concurrent::Map
 sig/generated/steep_concurrent_runtime/concurrent/utility/engine.rb:
   modules:
-  - anchor: EngineDetector
+  - anchor: Concurrent::Utility::EngineDetector
     annotations:
     - "# @type instance: singleton(Concurrent)"
 sig/generated/steep_controller_runtime/action_controller/metal/http_authentication.rb:
   modules:
-  - anchor: ControllerMethods
+  - anchor: ActionController::HttpAuthentication::Token::ControllerMethods
     annotations:
     - "# @type instance: ActionController::Base & ActionController::HttpAuthentication::Token::ControllerMethods"
 sig/generated/steep_current_runtime/current.rb:
   modules:
-  - anchor: GeneratedAttributeMethods
+  - anchor: Current::GeneratedAttributeMethods
     annotations:
     - "# @type instance: Current & Current::GeneratedAttributeMethods"
 sig/generated/steep_devise_runtime/devise_scoped_helpers.rb:
@@ -792,36 +795,36 @@ sig/generated/steep_devise_runtime/devise_scoped_helpers.rb:
     - "# @type instance: ActionController::Base & DeviseScopedHelpers"
 sig/generated/steep_string_evals/app/models/example108.rb:
   modules:
-  - anchor: GeneratedReaders
+  - anchor: Example108::Gauge::GeneratedReaders
     annotations:
     - "# @type instance: Example108::Gauge & Example108::Gauge::GeneratedReaders"
 sig/generated/steep_string_evals/app/models/example109.rb:
   modules:
-  - anchor: GeneratedRelationMethods
+  - anchor: Example109::Post::GeneratedRelationMethods
     annotations:
     - "# @type instance: Example109::Post & Example109::Post::GeneratedRelationMethods"
 sig/generated/steep_string_evals/app/models/example110.rb:
   modules:
-  - anchor: GeneratedOptionReaders
+  - anchor: Example110::Dial::GeneratedOptionReaders
     annotations:
     - "# @type instance: Example110::Dial & Example110::Dial::GeneratedOptionReaders"
 sig/generated/steep_string_evals/app/models/example60/labels.rb:
   modules:
-  - anchor: Labels
+  - anchor: Example60::Labels
     annotations:
     - "# @type instance: Example60 & Example60::Labels"
 sig/generated/steep_string_evals/app/models/example89.rb:
   modules:
-  - anchor: GeneratedMethods
+  - anchor: Example89::Widget::GeneratedMethods
     annotations:
     - "# @type instance: Example89::Widget & Example89::Widget::GeneratedMethods"
 sig/generated/steep_string_evals/app/models/example90.rb:
   modules:
-  - anchor: GeneratedAssociationMethods
+  - anchor: Example90::Post::GeneratedAssociationMethods
     annotations:
     - "# @type instance: Example90::Post & Example90::Post::GeneratedAssociationMethods"
 sig/generated/steep_string_evals/app/models/example91.rb:
   modules:
-  - anchor: GeneratedAssociationMethods
+  - anchor: Example91::Post::GeneratedAssociationMethods
     annotations:
     - "# @type instance: Example91::Post & Example91::Post::GeneratedAssociationMethods"

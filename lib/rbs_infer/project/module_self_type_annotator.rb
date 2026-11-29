@@ -24,7 +24,7 @@ module RbsInfer
       # @param mixin_index [MixinIndex, nil] the `include`s written in the sources
       # @param invoker_self_types [InvokerSelfTypes, nil] narrows the module-wide
       #   answer to the hosts that call each method; omitted, no `defs` is emitted
-      # @return [Hash, nil] `{ "anchor" => leaf, "annotations" => [lines] }` plus
+      # @return [Hash, nil] `{ "anchor" => module_name, "annotations" => [lines] }` plus
       #   `"defs" => { method => type }` where a method narrows, or nil when
       #   nothing says what the module is mixed into.
       def entry_for(module_name:, source:, mixin_index: nil, invoker_self_types: nil)
@@ -33,7 +33,7 @@ module RbsInfer
         hosts, extenders = mixins_of(module_name, mixin_index)
         return nil if hosts.empty? && extenders.empty?
 
-        anchor = module_name.split("::").last
+        anchor = module_name
         instance = instance_type(module_name, hosts, extenders)
 
         entry = { "anchor" => anchor, "annotations" => ["# @type instance: #{instance}"] }
@@ -170,16 +170,16 @@ module RbsInfer
         names
       end
 
-      def find_scope(node, anchor)
+      def find_scope(node, anchor, nesting = nil)
         return nil unless node.is_a?(Prism::Node)
 
-        if (node.is_a?(Prism::ModuleNode) || node.is_a?(Prism::ClassNode)) &&
-           node.constant_path.respond_to?(:name) && node.constant_path.name.to_s == anchor
-          return node
+        if node.is_a?(Prism::ModuleNode) || node.is_a?(Prism::ClassNode)
+          nesting = [nesting, node.constant_path.slice.delete_prefix("::")].compact.join("::")
+          return node if nesting == anchor || nesting.end_with?("::#{anchor}")
         end
 
         node.compact_child_nodes.each do |child|
-          found = find_scope(child, anchor)
+          found = find_scope(child, anchor, nesting)
           return found if found
         end
         nil

@@ -55,7 +55,7 @@ RSpec.describe RbsInfer::Project::ModuleSelfTypeGenerator do
       table = YAML.safe_load_file(out)
 
       mod = table.fetch("app/models/search/record/sqlite.rb")["modules"].first
-      expect(mod["anchor"]).to eq("SQLite")
+      expect(mod["anchor"]).to eq("Search::Record::SQLite")
       expect(mod["annotations"]).to include(
         "# @type instance: Search::Record & Search::Record::SQLite"
       )
@@ -123,7 +123,7 @@ RSpec.describe RbsInfer::Project::ModuleSelfTypeGenerator do
       entry = described_class.new(app_dir: dir).build_table.fetch("app/models/post/taggable.rb")
 
       # self-type annotations and the block @implements coexist in one entry.
-      expect(entry["modules"].first["anchor"]).to eq("Taggable")
+      expect(entry["modules"].first["anchor"]).to eq("Post::Taggable")
       expect(entry["blocks"]).to eq(
         [{
           "call" => "class_methods",

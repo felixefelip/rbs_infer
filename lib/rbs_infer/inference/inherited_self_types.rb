@@ -42,14 +42,9 @@ module RbsInfer
         end
       end
 
-      # The same answer as sidecar entries, anchored on the class's leaf name. A
-      # leaf two classes of the file share is left out: the anchor could not tell
-      # them apart.
+      # The same answer as sidecar entries, anchored on the class's name.
       def entries_for(root)
-        leaves = ClassBodies.collect(root).keys.map { |name| leaf(name) }.tally
-        narrowed(root).filter_map do |name, defs|
-          { "anchor" => leaf(name), "defs" => defs } if leaves[leaf(name)] == 1
-        end
+        narrowed(root).map { |name, defs| { "anchor" => name, "defs" => defs } }
       end
 
       # `{ "Zoo::Animal#introduce" => "Dog" }`.
@@ -237,8 +232,6 @@ module RbsInfer
       end
 
       def names(self_type) = self_type.split(" | ")
-
-      def leaf(name) = name.split("::").last
 
       def relative(type_name) = type_name.to_s.delete_prefix("::")
 
