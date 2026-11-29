@@ -91,12 +91,10 @@ module RbsInfer::Project
     def instance_type(path:, module_name:, source:, mixin_index: nil)
       return nil if module_name.nil? || module_name.empty?
 
-      anchor = module_name.split("::").last
-
       type = @annotators.filter_map do |annotator|
         entries_from(annotator, path: path, module_name: module_name, source: source, mixin_index: mixin_index,
                                 invoker_self_types: nil)
-          .select { |entry| entry["anchor"] == anchor }
+          .select { |entry| entry["anchor"] == module_name }
           .flat_map { |entry| entry["annotations"] }
           .filter_map { |line| line[INSTANCE_ANNOTATION, :type] }
           .first

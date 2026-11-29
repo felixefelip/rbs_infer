@@ -20192,11 +20192,11 @@ receivers:
   app/models/example109.rb:291:10:
   - "::Example109::Associations::Association"
   app/models/example109.rb:297:8:
-  - "::Example109::Associations::CollectionAssociation"
+  - "::Example109::Associations::HasManyAssociation"
   app/models/example109.rb:299:35:
   - singleton(::Example109::Associations::CollectionProxy)
   app/models/example109.rb:299:42:
-  - "::Example109::Associations::CollectionAssociation"
+  - "::Example109::Associations::HasManyAssociation"
   app/models/example109.rb:29:20:
   - ":comments"
   app/models/example109.rb:320:23:
@@ -53052,6 +53052,32 @@ exits:
             class: "::Concurrent::Map[untyped, untyped]"
             ivars: {}
   Example109::Associations::Builder::Association.build:
+    ? "(self, :comments, nil, ::Hash[untyped, untyped]) with {::Example109::Base{@_type_candidates_cache:
+      ::Concurrent::Map[untyped, untyped]{@backend: {  }, @default_proc: nil}, @generated_relation_methods:
+      nil}}"
+    : ivars: {}
+      classes:
+        "::Example109::Base":
+          "@_type_candidates_cache":
+            class: "::Concurrent::Map[untyped, untyped]"
+            ivars:
+              "@backend": "{  }"
+              "@default_proc": nil
+          "@generated_relation_methods": nil
+    ? "(self, :comments, nil, ::Hash[untyped, untyped]) with {::Example109::Base{@_type_candidates_cache:
+      ::Concurrent::Map[untyped, untyped]{}, @generated_relation_methods: nil}}"
+    : ivars: {}
+      classes:
+        "::Example109::Base":
+          "@_type_candidates_cache":
+            class: "::Concurrent::Map[untyped, untyped]"
+            ivars: {}
+          "@generated_relation_methods": nil
+    "(self, :comments, nil, ::Hash[untyped, untyped]) with {::Example109::Base{@generated_relation_methods: nil}}":
+      ivars: {}
+      classes:
+        "::Example109::Base":
+          "@generated_relation_methods": nil
     ? '(singleton(::Example109::Post), :comments, nil, {  }) on singleton(::Example109::Associations::Builder::HasMany)
       with {::ActiveSupport::Inflector::Inflections{@__instance__: ::Concurrent::Map[untyped,
       untyped]{@backend: { :en => ::ActiveSupport::Inflector::Inflections{@acronyms:
@@ -54555,6 +54581,11 @@ exits:
           "@__rbs_infer__main": nil
         "::Example109::Post":
           "@generated_relation_methods": singleton(::Example109::Post::GeneratedRelationMethods)
+    "(singleton(::Example109::Post), ::Example109::Reflection::HasManyReflection) with {::Thread{@__rbs_infer__main: nil}}":
+      ivars: {}
+      classes:
+        "::Thread":
+          "@__rbs_infer__main": nil
     ? '(singleton(::Example109::Post), ::Example109::Reflection::HasManyReflection{@association_foreign_key:
       nil, @association_primary_key: nil, @class_name: nil, @counter_cache_column:
       nil, @foreign_key: nil, @foreign_type: nil, @inverse_of: nil, @inverse_which_updates_counter_cache:
@@ -55613,6 +55644,24 @@ exits:
         "::Example109::Post":
           "@generated_relation_methods": singleton(::Example109::Post::GeneratedRelationMethods)
       keeps_self: true
+    ? "(singleton(::Example109::Post), ::Example109::Reflection::HasManyReflection)
+      on singleton(::Example109::Associations::Builder::CollectionAssociation) with
+      {::Example117::Catalog{@lookups: {  }}, ::Example118::Catalog{@lookups: {  }},
+      ::Example121::Catalog{@lookups: {  }}, ::Example123::Catalog{@lookups: {  }},
+      ::Thread{@__rbs_infer__main: nil}}"
+    : ivars: {}
+      classes:
+        "::Example117::Catalog":
+          "@lookups": "{  }"
+        "::Example118::Catalog":
+          "@lookups": "{  }"
+        "::Example121::Catalog":
+          "@lookups": "{  }"
+        "::Example123::Catalog":
+          "@lookups": "{  }"
+        "::Thread":
+          "@__rbs_infer__main": nil
+      keeps_self: true
     ? '(singleton(::Example109::Post), ::Example109::Reflection::HasManyReflection)
       on singleton(::Example109::Associations::Builder::HasMany) with {::ActiveSupport::Inflector::Inflections{@__instance__:
       ::Concurrent::Map[untyped, untyped]{@backend: { :en => ::ActiveSupport::Inflector::Inflections{@acronyms:
@@ -56158,6 +56207,23 @@ exits:
           "@__rbs_infer__main": nil
         "::Example109::Post":
           "@generated_relation_methods": singleton(::Example109::Post::GeneratedRelationMethods)
+      keeps_self: true
+    ? "(singleton(::Example109::Post), ::Example109::Reflection::HasManyReflection)
+      with {::Example117::Catalog{@lookups: {  }}, ::Example118::Catalog{@lookups:
+      {  }}, ::Example121::Catalog{@lookups: {  }}, ::Example123::Catalog{@lookups:
+      {  }}, ::Thread{@__rbs_infer__main: nil}}"
+    : ivars: {}
+      classes:
+        "::Example117::Catalog":
+          "@lookups": "{  }"
+        "::Example118::Catalog":
+          "@lookups": "{  }"
+        "::Example121::Catalog":
+          "@lookups": "{  }"
+        "::Example123::Catalog":
+          "@lookups": "{  }"
+        "::Thread":
+          "@__rbs_infer__main": nil
       keeps_self: true
     ? '(singleton(::Example109::Post), ::Example109::Reflection::HasManyReflection{@association_foreign_key:
       nil, @association_primary_key: nil, @class_name: nil, @counter_cache_column:
@@ -58962,6 +59028,22 @@ exits:
           "@__rbs_infer__main": nil
         "::Example109::Post":
           "@generated_relation_methods": singleton(::Example109::Post::GeneratedRelationMethods)
+    ? "(singleton(::Example109::Post), ::Example109::Reflection::HasManyReflection)
+      with {::Example117::Catalog{@lookups: {  }}, ::Example118::Catalog{@lookups:
+      {  }}, ::Example121::Catalog{@lookups: {  }}, ::Example123::Catalog{@lookups:
+      {  }}, ::Thread{@__rbs_infer__main: nil}}"
+    : ivars: {}
+      classes:
+        "::Example117::Catalog":
+          "@lookups": "{  }"
+        "::Example118::Catalog":
+          "@lookups": "{  }"
+        "::Example121::Catalog":
+          "@lookups": "{  }"
+        "::Example123::Catalog":
+          "@lookups": "{  }"
+        "::Thread":
+          "@__rbs_infer__main": nil
     ? '(singleton(::Example109::Post), ::Example109::Reflection::HasManyReflection{@association_foreign_key:
       nil, @association_primary_key: nil, @class_name: nil, @counter_cache_column:
       nil, @foreign_key: nil, @foreign_type: nil, @inverse_of: nil, @inverse_which_updates_counter_cache:
@@ -61184,8 +61266,7 @@ exits:
       {  }}, ::Example121::Catalog{@lookups: {  }}, ::Example123::Catalog{@lookups:
       {  }}, ::Example13::Registry{@registry_instance: nil}, ::Thread{@__rbs_infer__main:
       nil}}'
-    : ivars:
-        "@generated_relation_methods": nil
+    : ivars: {}
       classes:
         "::Example102::Locales":
           "@fallback_chains": nil
@@ -61248,8 +61329,7 @@ exits:
       ::Example121::Catalog{@lookups: {  }}, ::Example123::Catalog{@lookups: {  }},
       ::Example13::Registry{@registry_instance: nil}, ::Thread{@__rbs_infer__main:
       nil}}'
-    : ivars:
-        "@generated_relation_methods": nil
+    : ivars: {}
       classes:
         "::Current":
           "@__rbs_infer_instance": nil
@@ -61313,8 +61393,7 @@ exits:
       {  }}, ::Example121::Catalog{@lookups: {  }}, ::Example123::Catalog{@lookups:
       {  }}, ::Example13::Registry{@registry_instance: nil}, ::Thread{@__rbs_infer__main:
       nil}}'
-    : ivars:
-        "@generated_relation_methods": nil
+    : ivars: {}
       classes:
         "::Example102::Locales":
           "@fallback_chains": nil
@@ -61351,8 +61430,7 @@ exits:
       {  }}, ::Example118::Catalog{@lookups: {  }}, ::Example121::Catalog{@lookups:
       {  }}, ::Example123::Catalog{@lookups: {  }}, ::Example13::Registry{@registry_instance:
       nil}, ::Thread{@__rbs_infer__main: nil}}"
-    : ivars:
-        "@generated_relation_methods": nil
+    : ivars: {}
       classes:
         "::Example102::Locales":
           "@fallback_chains": nil
@@ -61381,8 +61459,7 @@ exits:
       nil}, ::Example117::Catalog{@lookups: {  }}, ::Example118::Catalog{@lookups:
       {  }}, ::Example121::Catalog{@lookups: {  }}, ::Example123::Catalog{@lookups:
       {  }}, ::Thread{@__rbs_infer__main: nil}}"
-    : ivars:
-        "@generated_relation_methods": nil
+    : ivars: {}
       classes:
         "::Example117::Catalog":
           "@lookups": "{  }"
@@ -61699,7 +61776,8 @@ exits:
       classes:
         "::Example102::Locales":
           "@fallback_chains": nil
-        "::Example109::Comment": {}
+        "::Example109::Comment":
+          "@generated_relation_methods": nil
         "::Example109::Post":
           "@_type_candidates_cache":
             class: "::Concurrent::Map[untyped, untyped]"
@@ -61749,7 +61827,8 @@ exits:
       classes:
         "::Example102::Locales":
           "@fallback_chains": nil
-        "::Example109::Comment": {}
+        "::Example109::Comment":
+          "@generated_relation_methods": nil
         "::Example109::Post":
           "@_type_candidates_cache":
             class: "::Concurrent::Map[untyped, untyped]"
@@ -61772,7 +61851,8 @@ exits:
       classes:
         "::Example102::Locales":
           "@fallback_chains": nil
-        "::Example109::Comment": {}
+        "::Example109::Comment":
+          "@generated_relation_methods": nil
         "::Example109::Post":
           "@_type_candidates_cache":
             class: "::Concurrent::Map[untyped, untyped]"
@@ -61824,7 +61904,8 @@ exits:
       classes:
         "::Example102::Locales":
           "@fallback_chains": nil
-        "::Example109::Comment": {}
+        "::Example109::Comment":
+          "@generated_relation_methods": nil
         "::Example109::Post":
           "@_type_candidates_cache":
             class: "::Concurrent::Map[untyped, untyped]"
@@ -61877,7 +61958,13 @@ exits:
       classes:
         "::Example102::Locales":
           "@fallback_chains": nil
-        "::Example109::Comment": {}
+        "::Example109::Comment":
+          "@_type_candidates_cache":
+            class: "::Concurrent::Map[untyped, untyped]"
+            ivars:
+              "@backend": "{  }"
+              "@default_proc": nil
+          "@generated_relation_methods": nil
         "::Example109::Post":
           "@_type_candidates_cache":
             class: "::Concurrent::Map[untyped, untyped]"
@@ -61903,7 +61990,8 @@ exits:
       classes:
         "::Example102::Locales":
           "@fallback_chains": nil
-        "::Example109::Comment": {}
+        "::Example109::Comment":
+          "@generated_relation_methods": nil
         "::Example109::Post":
           "@_type_candidates_cache":
             class: "::Concurrent::Map[untyped, untyped]"
@@ -62036,6 +62124,51 @@ exits:
               "@backend": '{ "Comment" => ::String }'
               "@default_proc": nil
     ? "(singleton(::Example109::Comment), ::Example109::Associations::HasManyAssociation{})
+      with {::Example109::Comment{@generated_relation_methods: nil}, ::Example109::Post{@_type_candidates_cache:
+      ::Concurrent::Map[untyped, untyped]{}}}"
+    : ivars: {}
+      classes:
+        "::Example109::Comment":
+          "@generated_relation_methods": nil
+        "::Example109::Post":
+          "@_type_candidates_cache":
+            class: "::Concurrent::Map[untyped, untyped]"
+            ivars: {}
+    ? "(singleton(::Example109::Comment), self) on singleton(::Example109::Associations::CollectionProxy)
+      with {::Example109::Comment{@_type_candidates_cache: ::Concurrent::Map[untyped,
+      untyped]{@backend: {  }, @default_proc: nil}, @generated_relation_methods: nil},
+      ::Example109::Post{@_type_candidates_cache: ::Concurrent::Map[untyped, untyped]{@backend:
+      {  }, @default_proc: nil}}}"
+    : ivars: {}
+      classes:
+        "::Example109::Comment":
+          "@_type_candidates_cache":
+            class: "::Concurrent::Map[untyped, untyped]"
+            ivars:
+              "@backend": "{  }"
+              "@default_proc": nil
+          "@generated_relation_methods": nil
+        "::Example109::Post":
+          "@_type_candidates_cache":
+            class: "::Concurrent::Map[untyped, untyped]"
+            ivars:
+              "@backend": "{  }"
+              "@default_proc": nil
+    ? '(singleton(::Example109::Comment), self) on singleton(::Example109::Associations::CollectionProxy)
+      with {::Example109::Comment{@generated_relation_methods: nil}, ::Example109::Post{@_type_candidates_cache:
+      ::Concurrent::Map[untyped, untyped]{@backend: { "Comment" => ::String }, @default_proc:
+      nil}}}'
+    : ivars: {}
+      classes:
+        "::Example109::Comment":
+          "@generated_relation_methods": nil
+        "::Example109::Post":
+          "@_type_candidates_cache":
+            class: "::Concurrent::Map[untyped, untyped]"
+            ivars:
+              "@backend": '{ "Comment" => ::String }'
+              "@default_proc": nil
+    ? "(singleton(::Example109::Comment), self) on singleton(::Example109::Associations::CollectionProxy)
       with {::Example109::Comment{@generated_relation_methods: nil}, ::Example109::Post{@_type_candidates_cache:
       ::Concurrent::Map[untyped, untyped]{}}}"
     : ivars: {}
@@ -62221,6 +62354,18 @@ exits:
       ivars: {}
       classes:
         "::Example109::Comment":
+          "@generated_relation_methods": nil
+    ? "(singleton(::Example109::Comment), singleton(::Example109::Associations::CollectionProxy))
+      with {::Example109::Comment{@_type_candidates_cache: ::Concurrent::Map[untyped,
+      untyped]{@backend: {  }, @default_proc: nil}, @generated_relation_methods: nil}}"
+    : ivars: {}
+      classes:
+        "::Example109::Comment":
+          "@_type_candidates_cache":
+            class: "::Concurrent::Map[untyped, untyped]"
+            ivars:
+              "@backend": "{  }"
+              "@default_proc": nil
           "@generated_relation_methods": nil
     ? "(singleton(::Example109::Comment), singleton(::Example109::Associations::CollectionProxy))
       with {::Example109::Comment{@generated_relation_methods: nil}}"

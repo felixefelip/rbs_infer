@@ -128,7 +128,7 @@ RSpec.describe RbsInfer::Project::SelfTypeAnnotators do
     # `(A & B x) -> void` is not, so the type has to be usable in both.
     it "reads the instance annotation the module would have been given" do
       described_class.register(
-        fake_annotator(seen: [], entries: [entry("Entropic",
+        fake_annotator(seen: [], entries: [entry("Card::Entropic",
                                                  "# @type self: singleton(Card) & singleton(Card::Entropic)",
                                                  "# @type instance: Card & Card::Entropic")])
       )
@@ -153,7 +153,7 @@ RSpec.describe RbsInfer::Project::SelfTypeAnnotators do
 
     it "is nil for an entry that carries no instance line" do
       described_class.register(
-        fake_annotator(seen: [], entries: [entry("Entropic", "# @type self: singleton(Card)")])
+        fake_annotator(seen: [], entries: [entry("Card::Entropic", "# @type self: singleton(Card)")])
       )
 
       expect(described_class.instance_type(path: "x.rb", module_name: "Card::Entropic", source: "")).to be_nil
