@@ -162,7 +162,8 @@ module RbsInfer::Inference
       # the synthetic name win filed the type under `user` while the signature said
       # `value`, so the substitution missed and the param stayed `untyped` even
       # though the call-site had been read correctly.
-      target_methods = attr_writer_methods(members).merge(target_method_params(parsed_target))
+      declared = TargetDefParams.new(target_class: @target_class, parsed_target: parsed_target)
+      target_methods = attr_writer_methods(members).merge(declared.by_name)
       return {} if target_methods.empty?
 
       block_methods = members.select { |m| BlockSignatureResolver.untyped_block_return?(m) }.map(&:name).to_set
@@ -186,8 +187,8 @@ module RbsInfer::Inference
         # felixefelip/rbs_infer#414: the subclasses whose own method's `super`
         # reaches one of the target's.
         inherited_supers: inherited_supers,
-        init_positional_params: init_positional_params(parsed_target),
-        target_methods: target_methods,
+        init_positional_params: declared.initialize_positionals,
+        target_methods: attr_writer_methods(members).merge(declared.by_key),
         steep_bridge: @steep_bridge,
         # felixefelip/rbs_infer#155: the methods whose block return is still open
         # — the ones worth collecting call-site blocks for.
@@ -267,12 +268,13 @@ module RbsInfer::Inference
     # `Kid.new(:posts)` need not spell `Base` to run `Base#initialize`.
     def find_new_calls(parsed_target)
       reach = inherited_reach.reach("initialize")
+      declared = TargetDefParams.new(target_class: @target_class, parsed_target: parsed_target)
       analyzer = CallerFileAnalyzer.new(
         target_class: @target_class,
         method_type_resolver: @method_type_resolver,
         target_file: @target_file,
-        init_positional_params: init_positional_params(parsed_target),
-        target_methods: target_method_params(parsed_target),
+        init_positional_params: declared.initialize_positionals,
+        target_methods: declared.by_name,
         steep_bridge: @steep_bridge,
         mixin_index: @mixin_index,
         invoker_self_types: @invoker_self_types,
@@ -304,60 +306,6 @@ module RbsInfer::Inference
     end
 
     # ─── What the target declares, for matching the call sites ─────────
-
-    # The parameter names of each target-class method:
-    # `{ "notify" => ["user", "message"] }`.
-    #
-    # Keywords come AFTER positionals: `NewCallCollector::CallArguments#for_params` maps
-    # positional args by index (which can only reach the requireds+optionals
-    # prefix) and kwargs by name, so the order preserves the positional mapping.
-    #
-    # A rest param sits between the two, where its index is, marked by
-    # `RestParamMarker` — see there for what the marker is and why it travels
-    # in the list itself.
-    def target_method_params(parsed_target)
-      return {} unless parsed_target
-
-      collector = RbsInfer::AST::DefCollector.new(target_class: @target_class)
-      parsed_target.tree.accept(collector)
-
-      methods = {}
-      collector.defs.each do |defn|
-        next if defn.name == :initialize
-
-        params = defn.parameters
-        next unless params
-
-        names = []
-        params.requireds.each { |p| names << p.name.to_s if p.respond_to?(:name) } if params.respond_to?(:requireds)
-        params.optionals.each { |p| names << p.name.to_s if p.respond_to?(:name) } if params.respond_to?(:optionals)
-        rest = RestParamMarker.name_from(params)
-        names << RestParamMarker.mark(rest) if rest
-        params.keywords.each { |p| names << p.name.to_s if p.respond_to?(:name) } if params.respond_to?(:keywords)
-        names.concat(RestParamMarker.keyword_markers(params))
-        methods[defn.name.to_s] = names unless names.empty?
-      end
-      methods
-    end
-
-    # The positional parameter names of the target's `initialize`.
-    def init_positional_params(parsed_target)
-      return [] unless parsed_target
-
-      collector = RbsInfer::AST::DefCollector.new(target_class: @target_class)
-      parsed_target.tree.accept(collector)
-
-      init_def = collector.defs.find { |d| d.name == :initialize }
-      return [] unless init_def&.parameters
-
-      params = init_def.parameters
-      names = []
-      params.requireds.each { |p| names << p.name.to_s if p.respond_to?(:name) } if params.respond_to?(:requireds)
-      params.optionals.each { |p| names << p.name.to_s if p.respond_to?(:name) } if params.respond_to?(:optionals)
-      rest = RestParamMarker.name_from(params)
-      names << RestParamMarker.mark(rest) if rest
-      names
-    end
 
     # `attr_accessor`/`attr_writer :x` defines an `x=` method, so an external
     # `receiver.x = value` is just a call to it. Expose those writers as
