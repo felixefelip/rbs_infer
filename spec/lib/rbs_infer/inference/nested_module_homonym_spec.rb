@@ -99,4 +99,34 @@ RSpec.describe "two nested modules declaring the same method name" do
 
     expect(rbs).to include('def self.stamp: ("hi" value)')
   end
+
+  it "maps a call onto the parameters of the homonym it reaches, not the one declared last" do
+    target = write("app/wrap.rb", <<~RUBY)
+      class Wrap
+        module Beta
+          def self.stamp(value)
+            value
+          end
+        end
+
+        module Alpha
+          def stamp(model, extra)
+            model
+          end
+        end
+      end
+    RUBY
+    write("app/caller.rb", <<~RUBY)
+      class Caller
+        def run
+          Wrap::Beta.stamp("hi")
+        end
+      end
+    RUBY
+    write_signatures
+
+    rbs = RbsInfer::Analyzer.new(target_class: "Wrap", target_file: target, source_files: Dir["app/*.rb"]).generate_rbs
+
+    expect(rbs).to include('def self.stamp: ("hi" value)')
+  end
 end

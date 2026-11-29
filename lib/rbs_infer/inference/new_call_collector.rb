@@ -144,7 +144,7 @@ module RbsInfer::Inference
         if @target_methods.key?(method_name)
           receiver_type = @types.receiver_type(node.receiver)
           @receivers.keys_by_branch(receiver_type, method_name, namespace: @scope.constant_scope).each do |key, branches|
-            args = extract_cross_class_args_for(node, method_name, branches)
+            args = extract_cross_class_args_for(node, key, method_name, branches)
             @method_call_usages[key] << args unless args.empty?
           end
         end
@@ -188,7 +188,7 @@ module RbsInfer::Inference
           @method_call_usages[method_name] << args unless args.empty?
         elsif !written_in_target? && (receiver_type = @types.bare_call_self)
           @receivers.keys_by_branch(receiver_type, method_name, namespace: @scope.constant_scope).each do |key, branches|
-            args = extract_cross_class_args_for(node, method_name, branches)
+            args = extract_cross_class_args_for(node, key, method_name, branches)
             @method_call_usages[key] << args unless args.empty?
           end
         end
@@ -268,8 +268,9 @@ module RbsInfer::Inference
       node.arguments || RestParamMarker.keyword_in(@target_methods[node.name.to_s] || [])
     end
 
-    def extract_cross_class_args_for(node, method_name, branches)
-      @scope.with_self_condition(self_condition(node, branches)) { @arguments.for_params(node, @target_methods[method_name]) }
+    def extract_cross_class_args_for(node, key, method_name, branches)
+      params = @target_methods.fetch(key) { @target_methods[method_name] }
+      @scope.with_self_condition(self_condition(node, branches)) { @arguments.for_params(node, params) }
     end
 
     # `[parameter index, branch]`, or nil when the pairing cannot be stated.
