@@ -132,6 +132,22 @@ RSpec.describe RbsInfer::Project::StringEvalSidecar do
     end
   end
 
+  it "reads the call sites of a sidecar whose folds are keyed by the eval as written" do
+    with_sidecar(<<~YAML) do |sidecar|
+      ---
+      version: 4
+      call_sites:
+        app/models/article.rb:7:2:
+        - def content; end
+      folded:
+      - 'app/models/concerns/rich_text.rb:class_eval "def \#{name}; end"'
+    YAML
+      chunks = sidecar.sources_for(path: "app/models/article.rb", line: 7, column: 2)
+
+      expect(chunks.map(&:source)).to eq(["def content; end"])
+    end
+  end
+
   it "declines a chunk whose target it cannot read" do
     with_sidecar(<<~YAML) do |sidecar|
       ---

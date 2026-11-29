@@ -41,10 +41,11 @@ module RbsInfer::Project
     # caller's own self. 2 lets a chunk NAME its class, which is what a receiver
     # like `Target.class_eval "…"` knows and the lexical rule cannot
     # (felixefelip/steep#175). 3 adds `kind: module` to a target declared as a
-    # module, which a reopen has to spell as one (felixefelip/steep#208). All
-    # are read: a bare string is a chunk with no target, which is exactly what 1
-    # meant.
-    SCHEMA_VERSIONS = [1, 2, 3].freeze
+    # module, which a reopen has to spell as one (felixefelip/steep#208). 4 keys
+    # `folded`, which this does not read, by the eval as written
+    # (felixefelip/steep#781). All are read: a bare string is a chunk with no
+    # target, which is exactly what 1 meant.
+    SCHEMA_VERSIONS = [1, 2, 3, 4].freeze
     SCHEMA_VERSION = SCHEMA_VERSIONS.last
 
     # One thing a call site defines. `target` is the class it lands on, or nil
