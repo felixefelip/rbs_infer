@@ -1,5 +1,5 @@
 ---
-version: 3
+version: 4
 call_sites:
   app/controllers/application_controller.rb:22:4:
   -
@@ -560,40 +560,57 @@ call_sites:
   -
   -
 folded:
-- app/models/example102.rb:84:6
-- app/models/example104.rb:40:4
-- app/models/example108.rb:60:24
-- app/models/example109.rb:368:16
-- app/models/example109.rb:376:16
-- app/models/example109.rb:442:16
-- app/models/example109.rb:452:16
-- app/models/example110.rb:26:31
-- app/models/example116.rb:22:4
-- app/models/example71.rb:101:11
-- app/models/example71.rb:26:11
-- app/models/example71.rb:34:13
-- app/models/example71.rb:43:13
-- app/models/example71.rb:47:13
-- app/models/example71.rb:71:11
-- app/models/example75.rb:72:6
-- app/models/example77.rb:37:12
-- app/models/example79.rb:25:6
-- app/models/example80.rb:39:12
-- app/models/example83.rb:37:12
-- app/models/example83.rb:41:12
-- app/models/example84.rb:35:12
-- app/models/example85.rb:54:4
-- app/models/example86.rb:46:4
-- app/models/example87.rb:51:12
-- app/models/example88.rb:42:6
-- app/models/example89.rb:31:24
-- app/models/example89.rb:35:6
-- app/models/example90.rb:28:36
-- app/models/example91.rb:35:14
-- app/models/example92.rb:45:6
-- app/models/example93.rb:55:6
-- app/models/example94.rb:48:6
-- sig/generated/steep_actiontext_runtime/attribute.rb:20:8
-- sig/generated/steep_actiontext_runtime/attribute.rb:31:10
-- sig/generated/steep_actiontext_runtime/attribute.rb:37:10
-- sig/generated/steep_activesupport_runtime/delegation.rb:170:14
+- 'app/models/example102.rb:class_eval "def #{Inflector.singularize(name.to_s)}_ids;
+  []; end"'
+- 'app/models/example104.rb:class_eval "def #{singularize(name.to_s)}_ids; []; end"'
+- 'app/models/example108.rb:generated_readers.class_eval "def #{name}; 1; end"'
+- 'app/models/example109.rb:mixin.class_eval <<-CODE, __FILE__, __LINE__ + 1 def #{name.to_s.singularize}_ids
+  association(:#{name}).ids_reader end'
+- 'app/models/example109.rb:mixin.class_eval <<-CODE, __FILE__, __LINE__ + 1 def #{name.to_s.singularize}_ids=(ids)
+  association(:#{name}).ids_writer(ids) end'
+- 'app/models/example109.rb:mixin.class_eval <<-CODE, __FILE__, __LINE__ + 1 def #{name}
+  association(:#{name}).reader end'
+- 'app/models/example109.rb:mixin.class_eval <<-CODE, __FILE__, __LINE__ + 1 def #{name}=(value)
+  association(:#{name}).writer(value) end'
+- 'app/models/example110.rb:generated_option_readers.class_eval "def #{name}; 1; end"'
+- 'app/models/example116.rb:class_eval "def #{label_for(key)}_label; :labeled; end"'
+- 'app/models/example71.rb:Target.class_eval "def #{name}; :constant; end"'
+- app/models/example71.rb:Target.class_eval "def from_fix_string; 0; end"
+- 'app/models/example71.rb:self.class_eval "def #{name}; :inherited; end"'
+- 'app/models/example71.rb:self.class_eval "def #{name}; :mixed; end"'
+- 'app/models/example71.rb:self.class_eval "def #{name}; :self; end"'
+- 'app/models/example71.rb:target.class_eval "def #{name}; :local; end"'
+- 'app/models/example75.rb:class_eval [ "def #{method}", " #{receiver}.#{method}",
+  "end" ].join(";")'
+- 'app/models/example77.rb:owner.class_eval [ "def #{method}(#{argument})", " self.class.#{method}(#{argument})",
+  "end" ].join(";")'
+- 'app/models/example79.rb:class_eval ["def #{method}", "end"].join(";")'
+- app/models/example80.rb:owner.module_eval(method_def.join(";"))
+- 'app/models/example83.rb:model.class_eval "def #{name}; :direct; end"'
+- 'app/models/example83.rb:model.class_eval "def #{reflection.name}; :stored; end"'
+- 'app/models/example84.rb:model.class_eval "def #{reflection.name}; :renamed; end"'
+- 'app/models/example85.rb:class_eval "def #{singularize(name.to_s)}_ids; []; end"'
+- 'app/models/example86.rb:class_eval "def #{box.value}; :stamped; end"'
+- 'app/models/example87.rb:model.class_eval "def #{reflection.name}; :many; end"'
+- 'app/models/example88.rb:class_eval "def #{Inflector.singularize(name.to_s)}_ids;
+  []; end"'
+- 'app/models/example89.rb:class_eval "def #{name}; 1; end"'
+- 'app/models/example89.rb:generated_methods.class_eval "def #{name}; 1; end"'
+- 'app/models/example90.rb:generated_association_methods.class_eval "def #{name};
+  1; end"'
+- 'app/models/example91.rb:mixin.class_eval "def #{name}; 1; end"'
+- 'app/models/example92.rb:class_eval "def #{Inflector.singularize(name.to_s)}_ids;
+  []; end"'
+- 'app/models/example93.rb:class_eval "def #{Inflector.singularize(name.to_s)}_ids;
+  []; end"'
+- 'app/models/example94.rb:class_eval "def #{name}_label = :#{lookup(name).label}"'
+- 'sig/generated/steep_actiontext_runtime/attribute.rb:class_eval <<-CODE, __FILE__,
+  __LINE__ + 1 def #{name} rich_text_#{name} || build_rich_text_#{name} end def #{name}?
+  rich_text_#{name}.present? end'
+- 'sig/generated/steep_actiontext_runtime/attribute.rb:class_eval <<-CODE, __FILE__,
+  __LINE__ + 1 def #{name}=(body) if body.present? self.#{name}.body = body else if
+  #{name}? self.#{name}.body = body self.#{name}.mark_for_destruction end end end'
+- 'sig/generated/steep_actiontext_runtime/attribute.rb:class_eval <<-CODE, __FILE__,
+  __LINE__ + 1 def #{name}=(body) self.#{name}.body = body end'
+- sig/generated/steep_activesupport_runtime/delegation.rb:owner.module_eval(method_def.join(";"),
+  file, line)
