@@ -12,6 +12,29 @@ module Example109
     def clear_reflections_cache: () -> nil
   end
 
+  module Delegation
+    def self.delegated_classes: () -> Array[(singleton(Example109::Relation) | singleton(Example109::Associations::CollectionProxy))]
+  end
+
+  module Delegation::DelegateCache
+    @relation_delegate_cache: Hash[untyped, untyped]?
+
+    def relation_delegate_class: (untyped klass) -> untyped
+    def initialize_relation_delegate_cache: () -> Array[(singleton(Example109::Relation) | singleton(Example109::Associations::CollectionProxy))]
+    def inherited: (untyped child_class) -> untyped
+  end
+
+  module Delegation::ClassSpecificRelation
+  end
+
+  module Delegation::ClassMethods
+    def create: (singleton(Example109::Comment) model, *untyped, **untyped) ?{ (*untyped) -> untyped } -> untyped
+
+    private
+
+    def relation_class_for: (untyped model) -> untyped
+  end
+
   module Associations
   end
 
@@ -141,11 +164,24 @@ module Example109
 end
 
 module Example109
-  module Associations
-    class CollectionProxy
-      def self.create: (singleton(Example109::Comment) klass, Example109::Associations::HasManyAssociation association) -> Example109::Associations::CollectionProxy
+  class Relation
+    @values: Hash[untyped, untyped]
 
-      def initialize: (untyped klass, untyped association) -> void
+    extend Delegation::ClassMethods
+
+    alias klass model
+
+    attr_reader model: untyped
+    attr_reader loaded: false
+
+    def initialize: (untyped model, ?values: Hash[untyped, untyped]) -> void
+  end
+end
+
+module Example109
+  module Associations
+    class CollectionProxy < Relation
+      def initialize: (untyped klass, untyped association, **untyped) -> void
     end
   end
 end
@@ -170,8 +206,6 @@ end
 module Example109
   module Associations
     class CollectionAssociation < Association
-      @proxy: Example109::Associations::CollectionProxy?
-
       def reader: () -> Example109::Associations::CollectionProxy
     end
   end
@@ -239,6 +273,7 @@ module Example109
   class Base
     @association_cache: Hash[:comments, Example109::Associations::HasManyAssociation]
 
+    extend Delegation::DelegateCache
     extend Core::ClassMethods
     extend Reflection::ClassMethods
     extend Associations::ClassMethods

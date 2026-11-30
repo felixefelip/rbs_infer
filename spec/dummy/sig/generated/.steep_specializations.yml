@@ -11531,6 +11531,22 @@ methods:
     ? "(self, :_reflections, :__class_attr__reflections, ::Hash[:comments, ::Example109::Reflection::HasManyReflection{@association_foreign_key:
       nil, @association_primary_key: nil, @class_name: nil, @counter_cache_column:
       nil, @foreign_key: nil, @foreign_type: nil, @inverse_of: nil, @inverse_which_updates_counter_cache:
+      nil, @inverse_which_updates_counter_cache_defined: ::FalseClass, @join_table:
+      nil, @klass: nil, @name: ::Symbol, @options: {  }, @type: nil}]) with {::Example109::Base{@_type_candidates_cache:
+      ::Concurrent::Map[untyped, untyped]{}, @generated_relation_methods: singleton(::Example109::Post::GeneratedRelationMethods)},
+      ::Example109::Post{@_type_candidates_cache: ::Concurrent::Map[untyped, untyped]{},
+      @generated_relation_methods: singleton(::Example109::Post::GeneratedRelationMethods)}}"
+    : '"__class_attr__reflections="'
+    ? "(self, :_reflections, :__class_attr__reflections, ::Hash[:comments, ::Example109::Reflection::HasManyReflection{@association_foreign_key:
+      nil, @association_primary_key: nil, @class_name: nil, @counter_cache_column:
+      nil, @foreign_key: nil, @foreign_type: nil, @inverse_of: nil, @inverse_which_updates_counter_cache:
+      nil, @inverse_which_updates_counter_cache_defined: ::FalseClass, @join_table:
+      nil, @klass: nil, @name: ::Symbol, @options: {  }, @type: nil}]) with {::Example109::Post{@_type_candidates_cache:
+      ::Concurrent::Map[untyped, untyped]{}, @generated_relation_methods: singleton(::Example109::Post::GeneratedRelationMethods)}}"
+    : '"__class_attr__reflections="'
+    ? "(self, :_reflections, :__class_attr__reflections, ::Hash[:comments, ::Example109::Reflection::HasManyReflection{@association_foreign_key:
+      nil, @association_primary_key: nil, @class_name: nil, @counter_cache_column:
+      nil, @foreign_key: nil, @foreign_type: nil, @inverse_of: nil, @inverse_which_updates_counter_cache:
       nil, @inverse_which_updates_counter_cache_defined: false, @join_table: nil,
       @klass: nil, @name: :comments, @options: {  }, @type: nil}]) with {::Example109::Base{@_type_candidates_cache:
       ::Concurrent::Map[untyped, untyped]{@backend: {  }, @default_proc: nil}, @generated_relation_methods:
@@ -11592,6 +11608,23 @@ methods:
       nil, @inverse_which_updates_counter_cache_defined: false, @join_table: nil,
       @klass: nil, @name: :comments, @options: {  }}]) with {::Example109::Post{@_type_candidates_cache:
       ::Concurrent::Map[untyped, untyped]{}, @generated_relation_methods: singleton(::Example109::Post::GeneratedRelationMethods)}}"
+    : '"__class_attr__reflections="'
+    ? "(self, :_reflections, :__class_attr__reflections, ::Hash[:comments, ::Example109::Reflection::HasManyReflection{@name:
+      ::Symbol}]) with {::Example109::Base{@_type_candidates_cache: ::Concurrent::Map[untyped,
+      untyped]{}, @generated_relation_methods: singleton(::Example109::Post::GeneratedRelationMethods)},
+      ::Example109::Post{@_type_candidates_cache: ::Concurrent::Map[untyped, untyped]{},
+      @generated_relation_methods: singleton(::Example109::Post::GeneratedRelationMethods)}}"
+    : '"__class_attr__reflections="'
+    ? "(self, :_reflections, :__class_attr__reflections, ::Hash[:comments, ::Example109::Reflection::HasManyReflection{@name:
+      ::Symbol}]) with {::Example109::Post{@_type_candidates_cache: ::Concurrent::Map[untyped,
+      untyped]{}, @generated_relation_methods: singleton(::Example109::Post::GeneratedRelationMethods)}}"
+    : '"__class_attr__reflections="'
+    ? "(self, :_reflections, :__class_attr__reflections, ::Hash[:comments, ::Example109::Reflection::HasManyReflection{@name:
+      :comments}]) with {::Example109::Base{@generated_relation_methods: singleton(::Example109::Post::GeneratedRelationMethods)},
+      ::Example109::Post{@generated_relation_methods: singleton(::Example109::Post::GeneratedRelationMethods)}}"
+    : '"__class_attr__reflections="'
+    ? "(self, :_reflections, :__class_attr__reflections, ::Hash[:comments, ::Example109::Reflection::HasManyReflection{@name:
+      :comments}]) with {::Example109::Post{@generated_relation_methods: singleton(::Example109::Post::GeneratedRelationMethods)}}"
     : '"__class_attr__reflections="'
     "(self, :_reflections, :__class_attr__reflections, untyped)": '"__class_attr__reflections="'
     "(self, :plural_names, :__class_attr_plural_names, untyped)": '"__class_attr_plural_names="'
@@ -12134,10 +12167,10 @@ methods:
         "@foreign_type": nil
         "@inverse_of": nil
         "@inverse_which_updates_counter_cache": nil
-        "@inverse_which_updates_counter_cache_defined": 'false'
+        "@inverse_which_updates_counter_cache_defined": "::FalseClass"
         "@join_table": nil
         "@klass": nil
-        "@name": ":comments"
+        "@name": "::Symbol"
         "@options": "{  }"
         "@type": nil
     ? "(singleton(::Example109::Post), :comments, nil, {  }) on singleton(::Example109::Associations::Builder::HasMany)
@@ -13247,6 +13280,18 @@ methods:
       @klass: nil, @name: :comments, @options: {  }}) on singleton(::Example109::Associations::Builder::HasMany)
       with {::Thread{@__rbs_infer__main: nil}}"
     : ":comment_ids="
+    ? "(singleton(::Example109::Post), ::Example109::Reflection::HasManyReflection{@name:
+      :comments}) on singleton(::Example109::Associations::Builder::HasMany) with
+      {::ActiveSupport::Inflector::Inflections{@__instance__: ::Concurrent::Map[untyped,
+      untyped]{}}, ::Example102::Locales{@fallback_chains: nil}, ::Example109::Post{@_type_candidates_cache:
+      ::Concurrent::Map[untyped, untyped]{}, @generated_relation_methods: nil}, ::Thread{@__rbs_infer__main:
+      nil}}"
+    : ":comment_ids="
+    ? "(singleton(::Example109::Post), ::Example109::Reflection::HasManyReflection{@name:
+      :comments}) on singleton(::Example109::Associations::Builder::HasMany) with
+      {::Example109::Post{@generated_relation_methods: nil}, ::Thread{@__rbs_infer__main:
+      nil}}"
+    : ":comment_ids="
   Example109::Associations::Builder::CollectionAssociation.define_extensions:
     "(self, :comments)": nil
     "(singleton(::Example109::Post), :comments)": nil
@@ -13908,6 +13953,15 @@ methods:
     ? "({ :comments => ::Example109::Reflection::HasManyReflection{@association_foreign_key:
       nil, @association_primary_key: nil, @class_name: nil, @counter_cache_column:
       nil, @foreign_key: nil, @foreign_type: nil, @inverse_of: nil, @inverse_which_updates_counter_cache:
+      nil, @inverse_which_updates_counter_cache_defined: ::FalseClass, @join_table:
+      nil, @klass: nil, @name: ::Symbol, @options: {  }, @type: nil} }) with {@_type_candidates_cache:
+      ::Concurrent::Map[untyped, untyped]{}, @generated_relation_methods: singleton(::Example109::Post::GeneratedRelationMethods),
+      ::Example109::Post{@_type_candidates_cache: ::Concurrent::Map[untyped, untyped]{},
+      @generated_relation_methods: singleton(::Example109::Post::GeneratedRelationMethods)}}"
+    : ({ :comments => ::Example109::Reflection::HasManyReflection } | "__class_attr__reflections=")
+    ? "({ :comments => ::Example109::Reflection::HasManyReflection{@association_foreign_key:
+      nil, @association_primary_key: nil, @class_name: nil, @counter_cache_column:
+      nil, @foreign_key: nil, @foreign_type: nil, @inverse_of: nil, @inverse_which_updates_counter_cache:
       nil, @inverse_which_updates_counter_cache_defined: false, @join_table: nil,
       @klass: nil, @name: :comments, @options: {  }, @type: nil} }) with {@_type_candidates_cache:
       ::Concurrent::Map[untyped, untyped]{@backend: {  }, @default_proc: nil}, @generated_relation_methods:
@@ -13941,6 +13995,15 @@ methods:
       ::Example109::Post{@_type_candidates_cache: ::Concurrent::Map[untyped, untyped]{},
       @generated_relation_methods: singleton(::Example109::Post::GeneratedRelationMethods)}}"
     : ({ :comments => ::Example109::Reflection::HasManyReflection } | "__class_attr__reflections=")
+    ? "({ :comments => ::Example109::Reflection::HasManyReflection{@name: ::Symbol}
+      }) with {@_type_candidates_cache: ::Concurrent::Map[untyped, untyped]{}, @generated_relation_methods:
+      singleton(::Example109::Post::GeneratedRelationMethods), ::Example109::Post{@_type_candidates_cache:
+      ::Concurrent::Map[untyped, untyped]{}, @generated_relation_methods: singleton(::Example109::Post::GeneratedRelationMethods)}}"
+    : ({ :comments => ::Example109::Reflection::HasManyReflection } | "__class_attr__reflections=")
+    ? "({ :comments => ::Example109::Reflection::HasManyReflection{@name: :comments}
+      }) with {@generated_relation_methods: singleton(::Example109::Post::GeneratedRelationMethods),
+      ::Example109::Post{@generated_relation_methods: singleton(::Example109::Post::GeneratedRelationMethods)}}"
+    : ({ :comments => ::Example109::Reflection::HasManyReflection } | "__class_attr__reflections=")
   Example109::Base.__class_attr_pluralize_table_names:
     "()": "::TrueClass"
     ? "() with {@_type_candidates_cache: ::Concurrent::Map[untyped, untyped]{@backend:
@@ -13967,6 +14030,21 @@ methods:
     "() on singleton(::Example109::Post) with {@generated_relation_methods: singleton(::Example109::Post::GeneratedRelationMethods)}": "{
       :comments => ::Example109::Reflection::HasManyReflection }"
   Example109::Base._reflections=:
+    ? "({ :comments => ::Example109::Reflection::HasManyReflection{@association_foreign_key:
+      nil, @association_primary_key: nil, @class_name: nil, @counter_cache_column:
+      nil, @foreign_key: nil, @foreign_type: nil, @inverse_of: nil, @inverse_which_updates_counter_cache:
+      nil, @inverse_which_updates_counter_cache_defined: ::FalseClass, @join_table:
+      nil, @klass: nil, @name: ::Symbol, @options: {  }, @type: nil} }) on singleton(::Example109::Post)
+      with {@_type_candidates_cache: ::Concurrent::Map[untyped, untyped]{}, @generated_relation_methods:
+      singleton(::Example109::Post::GeneratedRelationMethods)}"
+    : "{ :comments => ::Example109::Reflection::HasManyReflection }"
+    ? "({ :comments => ::Example109::Reflection::HasManyReflection{@association_foreign_key:
+      nil, @association_primary_key: nil, @class_name: nil, @counter_cache_column:
+      nil, @foreign_key: nil, @foreign_type: nil, @inverse_of: nil, @inverse_which_updates_counter_cache:
+      nil, @inverse_which_updates_counter_cache_defined: ::FalseClass, @join_table:
+      nil, @klass: nil, @name: ::Symbol, @options: {  }, @type: nil} }) with {@_type_candidates_cache:
+      ::Concurrent::Map[untyped, untyped]{}, @generated_relation_methods: singleton(::Example109::Post::GeneratedRelationMethods)}"
+    : "{ :comments => ::Example109::Reflection::HasManyReflection }"
     ? "({ :comments => ::Example109::Reflection::HasManyReflection{@association_foreign_key:
       nil, @association_primary_key: nil, @class_name: nil, @counter_cache_column:
       nil, @foreign_key: nil, @foreign_type: nil, @inverse_of: nil, @inverse_which_updates_counter_cache:
@@ -14026,6 +14104,20 @@ methods:
       nil, @inverse_which_updates_counter_cache_defined: false, @join_table: nil,
       @klass: nil, @name: :comments, @options: {  }} }) with {@_type_candidates_cache:
       ::Concurrent::Map[untyped, untyped]{}, @generated_relation_methods: singleton(::Example109::Post::GeneratedRelationMethods)}"
+    : "{ :comments => ::Example109::Reflection::HasManyReflection }"
+    ? "({ :comments => ::Example109::Reflection::HasManyReflection{@name: ::Symbol}
+      }) on singleton(::Example109::Post) with {@_type_candidates_cache: ::Concurrent::Map[untyped,
+      untyped]{}, @generated_relation_methods: singleton(::Example109::Post::GeneratedRelationMethods)}"
+    : "{ :comments => ::Example109::Reflection::HasManyReflection }"
+    ? "({ :comments => ::Example109::Reflection::HasManyReflection{@name: ::Symbol}
+      }) with {@_type_candidates_cache: ::Concurrent::Map[untyped, untyped]{}, @generated_relation_methods:
+      singleton(::Example109::Post::GeneratedRelationMethods)}"
+    : "{ :comments => ::Example109::Reflection::HasManyReflection }"
+    ? "({ :comments => ::Example109::Reflection::HasManyReflection{@name: :comments}
+      }) on singleton(::Example109::Post) with {@generated_relation_methods: singleton(::Example109::Post::GeneratedRelationMethods)}"
+    : "{ :comments => ::Example109::Reflection::HasManyReflection }"
+    ? "({ :comments => ::Example109::Reflection::HasManyReflection{@name: :comments}
+      }) with {@generated_relation_methods: singleton(::Example109::Post::GeneratedRelationMethods)}"
     : "{ :comments => ::Example109::Reflection::HasManyReflection }"
   Example109::Base.compute_type:
     ("::Comment"): singleton(::Comment)
@@ -14133,6 +14225,15 @@ methods:
     ? "({ :comments => ::Example109::Reflection::HasManyReflection{@association_foreign_key:
       nil, @association_primary_key: nil, @class_name: nil, @counter_cache_column:
       nil, @foreign_key: nil, @foreign_type: nil, @inverse_of: nil, @inverse_which_updates_counter_cache:
+      nil, @inverse_which_updates_counter_cache_defined: ::FalseClass, @join_table:
+      nil, @klass: nil, @name: ::Symbol, @options: {  }, @type: nil} }) with {@_type_candidates_cache:
+      ::Concurrent::Map[untyped, untyped]{}, @generated_relation_methods: singleton(::Example109::Post::GeneratedRelationMethods),
+      ::Example109::Post{@_type_candidates_cache: ::Concurrent::Map[untyped, untyped]{},
+      @generated_relation_methods: singleton(::Example109::Post::GeneratedRelationMethods)}}"
+    : ({ :comments => ::Example109::Reflection::HasManyReflection } | "__class_attr__reflections=")
+    ? "({ :comments => ::Example109::Reflection::HasManyReflection{@association_foreign_key:
+      nil, @association_primary_key: nil, @class_name: nil, @counter_cache_column:
+      nil, @foreign_key: nil, @foreign_type: nil, @inverse_of: nil, @inverse_which_updates_counter_cache:
       nil, @inverse_which_updates_counter_cache_defined: false, @join_table: nil,
       @klass: nil, @name: :comments, @options: {  }, @type: nil} }) with {@_type_candidates_cache:
       ::Concurrent::Map[untyped, untyped]{@backend: {  }, @default_proc: nil}, @generated_relation_methods:
@@ -14166,7 +14267,23 @@ methods:
       ::Example109::Post{@_type_candidates_cache: ::Concurrent::Map[untyped, untyped]{},
       @generated_relation_methods: singleton(::Example109::Post::GeneratedRelationMethods)}}"
     : ({ :comments => ::Example109::Reflection::HasManyReflection } | "__class_attr__reflections=")
+    ? "({ :comments => ::Example109::Reflection::HasManyReflection{@name: ::Symbol}
+      }) with {@_type_candidates_cache: ::Concurrent::Map[untyped, untyped]{}, @generated_relation_methods:
+      singleton(::Example109::Post::GeneratedRelationMethods), ::Example109::Post{@_type_candidates_cache:
+      ::Concurrent::Map[untyped, untyped]{}, @generated_relation_methods: singleton(::Example109::Post::GeneratedRelationMethods)}}"
+    : ({ :comments => ::Example109::Reflection::HasManyReflection } | "__class_attr__reflections=")
+    ? "({ :comments => ::Example109::Reflection::HasManyReflection{@name: :comments}
+      }) with {@generated_relation_methods: singleton(::Example109::Post::GeneratedRelationMethods),
+      ::Example109::Post{@generated_relation_methods: singleton(::Example109::Post::GeneratedRelationMethods)}}"
+    : ({ :comments => ::Example109::Reflection::HasManyReflection } | "__class_attr__reflections=")
   Example109::Reflection.add_reflection:
+    ? "(singleton(::Example109::Post), :comments, ::Example109::Reflection::HasManyReflection{@association_foreign_key:
+      nil, @association_primary_key: nil, @class_name: nil, @counter_cache_column:
+      nil, @foreign_key: nil, @foreign_type: nil, @inverse_of: nil, @inverse_which_updates_counter_cache:
+      nil, @inverse_which_updates_counter_cache_defined: ::FalseClass, @join_table:
+      nil, @klass: nil, @name: ::Symbol, @options: {  }, @type: nil}) with {::Example109::Post{@_type_candidates_cache:
+      ::Concurrent::Map[untyped, untyped]{}, @generated_relation_methods: singleton(::Example109::Post::GeneratedRelationMethods)}}"
+    : "{ :comments => ::Example109::Reflection::HasManyReflection }"
     ? "(singleton(::Example109::Post), :comments, ::Example109::Reflection::HasManyReflection{@association_foreign_key:
       nil, @association_primary_key: nil, @class_name: nil, @counter_cache_column:
       nil, @foreign_key: nil, @foreign_type: nil, @inverse_of: nil, @inverse_which_updates_counter_cache:
@@ -14195,6 +14312,13 @@ methods:
       nil, @inverse_which_updates_counter_cache_defined: false, @join_table: nil,
       @klass: nil, @name: :comments, @options: {  }}) with {::Example109::Post{@_type_candidates_cache:
       ::Concurrent::Map[untyped, untyped]{}, @generated_relation_methods: singleton(::Example109::Post::GeneratedRelationMethods)}}"
+    : "{ :comments => ::Example109::Reflection::HasManyReflection }"
+    ? "(singleton(::Example109::Post), :comments, ::Example109::Reflection::HasManyReflection{@name:
+      ::Symbol}) with {::Example109::Post{@_type_candidates_cache: ::Concurrent::Map[untyped,
+      untyped]{}, @generated_relation_methods: singleton(::Example109::Post::GeneratedRelationMethods)}}"
+    : "{ :comments => ::Example109::Reflection::HasManyReflection }"
+    ? "(singleton(::Example109::Post), :comments, ::Example109::Reflection::HasManyReflection{@name:
+      :comments}) with {::Example109::Post{@generated_relation_methods: singleton(::Example109::Post::GeneratedRelationMethods)}}"
     : "{ :comments => ::Example109::Reflection::HasManyReflection }"
   Example109::Reflection.create:
     "(:has_many, :comments, ::Proc, {  }, singleton(::Example109::Post))":
@@ -14949,64 +15073,6 @@ methods:
         "@options": nil
         "@plural_name": nil
         "@scope": nil
-    "(:comments, ::Proc, ::Hash[untyped, untyped], singleton(::Example109::Post))":
-      class: "::Example109::Reflection::AssociationReflection"
-      ivars:
-        "@active_record": nil
-        "@association_foreign_key": nil
-        "@association_primary_key": nil
-        "@class_name": nil
-        "@counter_cache_column": nil
-        "@foreign_key": nil
-        "@inverse_of": nil
-        "@inverse_which_updates_counter_cache": nil
-        "@inverse_which_updates_counter_cache_defined": nil
-        "@join_table": nil
-        "@klass": nil
-        "@name": nil
-        "@options": nil
-        "@plural_name": nil
-        "@scope": nil
-    ? "(:comments, ::Proc, ::Hash[untyped, untyped], singleton(::Example109::Post))
-      with {::Example109::Post{@_type_candidates_cache: ::Concurrent::Map[untyped,
-      untyped]{@backend: {  }, @default_proc: nil}}}"
-    : class: "::Example109::Reflection::AssociationReflection"
-      ivars:
-        "@active_record": nil
-        "@association_foreign_key": nil
-        "@association_primary_key": nil
-        "@class_name": nil
-        "@counter_cache_column": nil
-        "@foreign_key": nil
-        "@inverse_of": nil
-        "@inverse_which_updates_counter_cache": nil
-        "@inverse_which_updates_counter_cache_defined": nil
-        "@join_table": nil
-        "@klass": nil
-        "@name": nil
-        "@options": nil
-        "@plural_name": nil
-        "@scope": nil
-    ? "(:comments, ::Proc, ::Hash[untyped, untyped], singleton(::Example109::Post))
-      with {::Example109::Post{@_type_candidates_cache: ::Concurrent::Map[untyped,
-      untyped]{}}}"
-    : class: "::Example109::Reflection::AssociationReflection"
-      ivars:
-        "@active_record": nil
-        "@association_foreign_key": nil
-        "@association_primary_key": nil
-        "@class_name": nil
-        "@counter_cache_column": nil
-        "@foreign_key": nil
-        "@inverse_of": nil
-        "@inverse_which_updates_counter_cache": nil
-        "@inverse_which_updates_counter_cache_defined": nil
-        "@join_table": nil
-        "@klass": nil
-        "@name": nil
-        "@options": nil
-        "@plural_name": nil
-        "@scope": nil
     "(:comments, ::Proc, {  }, singleton(::Example109::Post))":
       class: "::Example109::Reflection::AssociationReflection"
       ivars:
@@ -15444,69 +15510,6 @@ methods:
       nil, @inverse_which_updates_counter_cache_defined: false, @name: :comments}"
     : "::Hash[untyped, untyped]"
   Example109::Reflection::ThroughReflection.new:
-    ? "(::Example109::Reflection::HasManyReflection{@active_record: nil, @association_foreign_key:
-      nil, @association_primary_key: nil, @class_name: nil, @counter_cache_column:
-      nil, @foreign_key: nil, @inverse_of: nil, @inverse_which_updates_counter_cache:
-      nil, @inverse_which_updates_counter_cache_defined: nil, @join_table: nil, @klass:
-      nil, @name: nil, @options: nil, @plural_name: nil, @scope: nil}) with {::Example109::Comment{@_type_candidates_cache:
-      ::Concurrent::Map[untyped, untyped]{@backend: {  }, @default_proc: nil}, @generated_relation_methods:
-      nil}}"
-    : class: "::Example109::Reflection::ThroughReflection"
-      ivars:
-        "@class_name": nil
-        "@counter_cache_column": nil
-        "@delegate_reflection":
-          class: "::Example109::Reflection::HasManyReflection"
-          ivars:
-            "@active_record": nil
-            "@association_foreign_key": nil
-            "@association_primary_key": nil
-            "@class_name": nil
-            "@counter_cache_column": nil
-            "@foreign_key": nil
-            "@inverse_of": nil
-            "@inverse_which_updates_counter_cache": nil
-            "@inverse_which_updates_counter_cache_defined": nil
-            "@join_table": nil
-            "@klass": nil
-            "@name": nil
-            "@options": nil
-            "@plural_name": nil
-            "@scope": nil
-        "@inverse_of": nil
-        "@inverse_which_updates_counter_cache": nil
-        "@inverse_which_updates_counter_cache_defined": 'false'
-    ? "(::Example109::Reflection::HasManyReflection{@active_record: nil, @association_foreign_key:
-      nil, @association_primary_key: nil, @class_name: nil, @counter_cache_column:
-      nil, @foreign_key: nil, @inverse_of: nil, @inverse_which_updates_counter_cache:
-      nil, @inverse_which_updates_counter_cache_defined: nil, @join_table: nil, @klass:
-      nil, @name: nil, @options: nil, @plural_name: nil, @scope: nil}) with {::Example109::Comment{@generated_relation_methods:
-      nil}}"
-    : class: "::Example109::Reflection::ThroughReflection"
-      ivars:
-        "@class_name": nil
-        "@counter_cache_column": nil
-        "@delegate_reflection":
-          class: "::Example109::Reflection::HasManyReflection"
-          ivars:
-            "@active_record": nil
-            "@association_foreign_key": nil
-            "@association_primary_key": nil
-            "@class_name": nil
-            "@counter_cache_column": nil
-            "@foreign_key": nil
-            "@inverse_of": nil
-            "@inverse_which_updates_counter_cache": nil
-            "@inverse_which_updates_counter_cache_defined": nil
-            "@join_table": nil
-            "@klass": nil
-            "@name": nil
-            "@options": nil
-            "@plural_name": nil
-            "@scope": nil
-        "@inverse_of": nil
-        "@inverse_which_updates_counter_cache": nil
-        "@inverse_which_updates_counter_cache_defined": 'false'
     ? "(::Example109::Reflection::HasManyReflection{@association_foreign_key: nil,
       @association_primary_key: nil, @class_name: nil, @counter_cache_column: nil,
       @foreign_key: nil, @foreign_type: nil, @inverse_of: nil, @inverse_which_updates_counter_cache:
@@ -15598,7 +15601,20 @@ methods:
         "@inverse_of": nil
         "@inverse_which_updates_counter_cache": nil
         "@inverse_which_updates_counter_cache_defined": 'false'
-    "(::Example109::Reflection::HasManyReflection{@name: :comments})":
+    ? "(::Example109::Reflection::HasManyReflection{@name: :comments}) with {::Example109::Post{@_type_candidates_cache:
+      ::Concurrent::Map[untyped, untyped]{}, @generated_relation_methods: nil}}"
+    : class: "::Example109::Reflection::ThroughReflection"
+      ivars:
+        "@class_name": nil
+        "@counter_cache_column": nil
+        "@delegate_reflection":
+          class: "::Example109::Reflection::HasManyReflection"
+          ivars:
+            "@name": ":comments"
+        "@inverse_of": nil
+        "@inverse_which_updates_counter_cache": nil
+        "@inverse_which_updates_counter_cache_defined": 'false'
+    "(::Example109::Reflection::HasManyReflection{@name: :comments}) with {::Example109::Post{@generated_relation_methods: nil}}":
       class: "::Example109::Reflection::ThroughReflection"
       ivars:
         "@class_name": nil
@@ -17185,7 +17201,9 @@ methods:
     "(singleton(::Example101::Post)) on singleton(::Example101::Assoc::ClassMethods)": singleton(::Example101::Post)
     "(singleton(::Example109::Base)) on singleton(::Example109::Associations::ClassMethods)": singleton(::Example109::Base)
     "(singleton(::Example109::Base)) on singleton(::Example109::Core::ClassMethods)": singleton(::Example109::Base)
+    "(singleton(::Example109::Base)) on singleton(::Example109::Delegation::DelegateCache)": singleton(::Example109::Base)
     "(singleton(::Example109::Base)) on singleton(::Example109::Reflection::ClassMethods)": singleton(::Example109::Base)
+    "(singleton(::Example109::Relation)) on singleton(::Example109::Delegation::ClassMethods)": singleton(::Example109::Relation)
     "(singleton(::Example22::Bar)) on singleton(::Example22::Foo)": singleton(::Example22::Bar)
     "(singleton(::Example23::Bar)) on singleton(::Example23::Foo)": singleton(::Example23::Bar)
     "(singleton(::Example23::BarOther)) on singleton(::Example23::Foo)": singleton(::Example23::BarOther)
@@ -17313,6 +17331,7 @@ methods:
     "(singleton(::Current::GeneratedAttributeMethods)) with {@__rbs_infer_instance: nil}": self
     "(singleton(::Example108::Gauge::GeneratedReaders)) on singleton(::Example108::Gauge) with {@generated_readers: nil}": self
     "(singleton(::Example108::Gauge::GeneratedReaders)) with {@generated_readers: nil}": self
+    "(singleton(::Example109::Delegation::ClassSpecificRelation)) with {@generated_relation_methods: nil}": self
     ? "(singleton(::Example109::Post::GeneratedRelationMethods)) on singleton(::Example109::Post)
       with {@_type_candidates_cache: ::Concurrent::Map[untyped, untyped]{@backend:
       {  }, @default_proc: nil}, @generated_relation_methods: nil}"
@@ -17376,6 +17395,9 @@ methods:
       singleton(::Example91::Post::GeneratedAssociationMethods)}"
     : self
   Module#private_constant:
+    "(::String) on singleton(::Example109::Comment) with {@generated_relation_methods: nil}": self
+    "(::String) on singleton(::Example109::Post) with {@generated_relation_methods: nil}": self
+    "(::String) with {@generated_relation_methods: nil}": self
     ? "(:GeneratedRelationMethods) on singleton(::Example109::Post) with {@_type_candidates_cache:
       ::Concurrent::Map[untyped, untyped]{@backend: {  }, @default_proc: nil}, @generated_relation_methods:
       nil}"
@@ -18467,40 +18489,41 @@ declarations:
   IncludedHook::Slots#stamp=: '"value"'
   Module#extend_object: "(singleton(::FilterConfiguration) | singleton(::Commentable)
     | singleton(::Test::Filtrable) | singleton(::Eventable) | singleton(::Example101::Assoc)
-    | singleton(::Example109::Base) | singleton(::Example22::Bar) | singleton(::Example23::Baz)
-    | singleton(::Example23::Bar) | singleton(::Example23::BarOther) | singleton(::Example24::Baz)
-    | singleton(::Example24::Bar) | singleton(::Example24::BarOther) | singleton(::Example25::Baz)
-    | singleton(::Example25::BazOther) | singleton(::Example25::Bar) | singleton(::Example25::BarOther)
-    | singleton(::Example26::Baz) | singleton(::Example26::BazOther) | singleton(::Example26::Bar)
-    | singleton(::Example26::BarOther) | singleton(::Example27::Baz) | singleton(::Example27::Bar)
-    | singleton(::Example28::Baz) | singleton(::Example28::Bar) | singleton(::Example29::Baz)
-    | singleton(::Example29::Bar) | singleton(::Example29::BazOther) | singleton(::Example29::BarOther)
-    | singleton(::Example31::Baz) | singleton(::Example31::Bar) | singleton(::Example32::Baz)
-    | singleton(::Example32::Bar) | singleton(::Example33::Baz) | singleton(::Example33::Bar)
-    | singleton(::Example33::BazOther) | singleton(::Example33::BarOther) | singleton(::Example34::Baz)
-    | singleton(::Example34::Bar) | singleton(::Example37::Baz) | singleton(::Example37::Bar)
-    | singleton(::Example38::Baz) | singleton(::Example38::BazOther) | singleton(::Example38::Bar)
-    | singleton(::Example39::Baz) | singleton(::Example39::Bar) | singleton(::Example40::Baz)
-    | singleton(::Example40::BazOther) | singleton(::Example40::Bar) | singleton(::Example41::Baz)
-    | singleton(::Example41::Bar) | singleton(::Example42::Baz) | singleton(::Example42::Bar)
-    | singleton(::Example42::BarOther) | singleton(::Example43::Baz) | singleton(::Example43::BazOther)
-    | singleton(::Example43::Bar) | singleton(::Example43::BarOther) | singleton(::Example43::BarOther2)
-    | singleton(::Example44::Baz) | singleton(::Example44::Bar) | singleton(::Example44::BarOther)
-    | singleton(::Example45::Baz) | singleton(::Example47::Baz) | singleton(::Example47::Bar)
-    | singleton(::Example48::Bar) | singleton(::Example48::Baz) | singleton(::Example49::Bar)
-    | singleton(::Example50::Baz) | singleton(::Example50::Bar) | singleton(::Example51::Baz)
-    | singleton(::Example52::Bar) | singleton(::Example52::Baz) | singleton(::Example53::Bar)
-    | singleton(::Example53::Baz) | singleton(::Example54::Bar) | singleton(::Example54::Baz)
-    | singleton(::Example55::Baz) | singleton(::Example55::Bar) | singleton(::Example57::Fields)
-    | singleton(::Example57Windowed) | singleton(::Example58::Defaults) | singleton(::Example59::Naming)
-    | singleton(::Example60::Labels) | singleton(::Example62::Shared) | singleton(::Example62::Middle)
-    | singleton(::Example66Override) | singleton(::Example71::Mixed) | singleton(::Example90::Base)
-    | singleton(::Example91::Base) | singleton(::IncludedHook::Sugared) | singleton(::IncludedHook::Homespun)
-    | singleton(::Post::Commentable) | singleton(::Post::Exportable) | singleton(::Post::Notifiable)
-    | singleton(::Post::Taggable) | singleton(::Post) | singleton(::User::Displayable)
-    | singleton(::User::Notifiable) | singleton(::User::Recoverable) | singleton(::Vault::Totaled)
-    | singleton(::Widget::Closeable) | singleton(::Widget::Publishable) | singleton(::ActionText::Attribute)
-    | singleton(::ActiveSupport::Inflector) | singleton(::Concurrent))"
+    | singleton(::Example109::Relation) | singleton(::Example109::Base) | singleton(::Example22::Bar)
+    | singleton(::Example23::Baz) | singleton(::Example23::Bar) | singleton(::Example23::BarOther)
+    | singleton(::Example24::Baz) | singleton(::Example24::Bar) | singleton(::Example24::BarOther)
+    | singleton(::Example25::Baz) | singleton(::Example25::BazOther) | singleton(::Example25::Bar)
+    | singleton(::Example25::BarOther) | singleton(::Example26::Baz) | singleton(::Example26::BazOther)
+    | singleton(::Example26::Bar) | singleton(::Example26::BarOther) | singleton(::Example27::Baz)
+    | singleton(::Example27::Bar) | singleton(::Example28::Baz) | singleton(::Example28::Bar)
+    | singleton(::Example29::Baz) | singleton(::Example29::Bar) | singleton(::Example29::BazOther)
+    | singleton(::Example29::BarOther) | singleton(::Example31::Baz) | singleton(::Example31::Bar)
+    | singleton(::Example32::Baz) | singleton(::Example32::Bar) | singleton(::Example33::Baz)
+    | singleton(::Example33::Bar) | singleton(::Example33::BazOther) | singleton(::Example33::BarOther)
+    | singleton(::Example34::Baz) | singleton(::Example34::Bar) | singleton(::Example37::Baz)
+    | singleton(::Example37::Bar) | singleton(::Example38::Baz) | singleton(::Example38::BazOther)
+    | singleton(::Example38::Bar) | singleton(::Example39::Baz) | singleton(::Example39::Bar)
+    | singleton(::Example40::Baz) | singleton(::Example40::BazOther) | singleton(::Example40::Bar)
+    | singleton(::Example41::Baz) | singleton(::Example41::Bar) | singleton(::Example42::Baz)
+    | singleton(::Example42::Bar) | singleton(::Example42::BarOther) | singleton(::Example43::Baz)
+    | singleton(::Example43::BazOther) | singleton(::Example43::Bar) | singleton(::Example43::BarOther)
+    | singleton(::Example43::BarOther2) | singleton(::Example44::Baz) | singleton(::Example44::Bar)
+    | singleton(::Example44::BarOther) | singleton(::Example45::Baz) | singleton(::Example47::Baz)
+    | singleton(::Example47::Bar) | singleton(::Example48::Bar) | singleton(::Example48::Baz)
+    | singleton(::Example49::Bar) | singleton(::Example50::Baz) | singleton(::Example50::Bar)
+    | singleton(::Example51::Baz) | singleton(::Example52::Bar) | singleton(::Example52::Baz)
+    | singleton(::Example53::Bar) | singleton(::Example53::Baz) | singleton(::Example54::Bar)
+    | singleton(::Example54::Baz) | singleton(::Example55::Baz) | singleton(::Example55::Bar)
+    | singleton(::Example57::Fields) | singleton(::Example57Windowed) | singleton(::Example58::Defaults)
+    | singleton(::Example59::Naming) | singleton(::Example60::Labels) | singleton(::Example62::Shared)
+    | singleton(::Example62::Middle) | singleton(::Example66Override) | singleton(::Example71::Mixed)
+    | singleton(::Example90::Base) | singleton(::Example91::Base) | singleton(::IncludedHook::Sugared)
+    | singleton(::IncludedHook::Homespun) | singleton(::Post::Commentable) | singleton(::Post::Exportable)
+    | singleton(::Post::Notifiable) | singleton(::Post::Taggable) | singleton(::Post)
+    | singleton(::User::Displayable) | singleton(::User::Notifiable) | singleton(::User::Recoverable)
+    | singleton(::Vault::Totaled) | singleton(::Widget::Closeable) | singleton(::Widget::Publishable)
+    | singleton(::ActionText::Attribute) | singleton(::ActiveSupport::Inflector) |
+    singleton(::Concurrent))"
   Notification::GeneratedStoreAccessors#channel=: '"none"'
   Post::Notifiable#deliver_notification: '{ :body => "post_notification", :from =>
     ::String, :sent_at => ::ActiveSupport::TimeWithZone, :to => untyped }'
@@ -18627,11 +18650,6 @@ selves:
   Class#class_attribute:
   - singleton(::Example109::Post)
   - singleton(::Example110::Options)
-  Class#inherited:
-  - "::Class"
-  - singleton(::Example109::Base)
-  - singleton(::Example116Base)
-  - singleton(::Example126::Base)
   Concurrent::Collection::MriMapBackend#compute_if_absent:
   - "::Concurrent::Map[K, V]"
   Concurrent::Collection::NonConcurrentMapBackend#[]=:
@@ -18770,6 +18788,12 @@ selves:
   - singleton(::Example109::Post)
   Example109::Core::ClassMethods#generated_relation_methods:
   - singleton(::Example109::Post)
+  Example109::Delegation::ClassMethods#create:
+  - singleton(::Example109::Associations::CollectionProxy)
+  Example109::Delegation::ClassMethods#relation_class_for:
+  - singleton(::Example109::Associations::CollectionProxy)
+  Example109::Delegation::DelegateCache#inherited:
+  - singleton(::Example109::Base)
   Example109::Reflection::AssociationReflection#compute_class:
   - "::Example109::Reflection::HasManyReflection"
   Example109::Reflection::AssociationReflection#derive_class_name:
@@ -19054,6 +19078,7 @@ selves:
   - singleton(::ERBUsersShow)
   - singleton(::EvalReopen)
   - singleton(::Example108::Gauge)
+  - singleton(::Example109::Delegation::ClassSpecificRelation)
   - singleton(::Example109::Post)
   - singleton(::Example110::Dial)
   - singleton(::Example13::Registry)
@@ -19088,6 +19113,7 @@ selves:
   - singleton(::DeviseScopedHelpers)
   - singleton(::EvalReopen::Slots)
   - singleton(::Example108::Gauge::GeneratedReaders)
+  - singleton(::Example109::Delegation::ClassSpecificRelation)
   - singleton(::Example109::Post::GeneratedRelationMethods)
   - singleton(::Example110::Dial::GeneratedOptionReaders)
   - singleton(::Example13::Registry::GeneratedAttributes)
@@ -19122,6 +19148,8 @@ selves:
   - singleton(::Enumerize)
   - singleton(::Example109::Associations::ClassMethods)
   - singleton(::Example109::Core::ClassMethods)
+  - singleton(::Example109::Delegation::ClassMethods)
+  - singleton(::Example109::Delegation::DelegateCache)
   - singleton(::Example109::Reflection::ClassMethods)
   - singleton(::Example22::Foo)
   - singleton(::Example23::Foo)
@@ -19171,6 +19199,8 @@ selves:
   - singleton(::Enumerize)
   - singleton(::Example109::Associations::ClassMethods)
   - singleton(::Example109::Core::ClassMethods)
+  - singleton(::Example109::Delegation::ClassMethods)
+  - singleton(::Example109::Delegation::DelegateCache)
   - singleton(::Example109::Reflection::ClassMethods)
   - singleton(::Example22::Foo)
   - singleton(::Example23::Foo)
@@ -19214,6 +19244,7 @@ selves:
   - singleton(::Example91::Core::ClassMethods)
   - singleton(::IncludedHook::HomeMade)
   Module#include:
+  - "::Class"
   - "::Module"
   - singleton(::ActionController::Base)
   - singleton(::ActiveRecord::Base)
@@ -19277,6 +19308,7 @@ selves:
   - singleton(::DeviseScopedHelpers)
   - singleton(::EvalReopen::Slots)
   - singleton(::Example108::Gauge::GeneratedReaders)
+  - singleton(::Example109::Delegation::ClassSpecificRelation)
   - singleton(::Example109::Post::GeneratedRelationMethods)
   - singleton(::Example110::Dial::GeneratedOptionReaders)
   - singleton(::Example13::Registry::GeneratedAttributes)
@@ -19296,6 +19328,7 @@ selves:
   - singleton(::PostsHelper)
   - singleton(::User::GeneratedStoreAccessors)
   Module#private_constant:
+  - singleton(::Example109::Base)
   - singleton(::Example109::Post)
   Notification::GeneratedStoreAccessors#channel:
   - "::Notification"
@@ -19314,7 +19347,9 @@ selves:
   - singleton(::Example101::Assoc)
   - singleton(::Example108::Gauge::GeneratedReaders)
   - singleton(::Example109::Base)
+  - singleton(::Example109::Delegation::ClassSpecificRelation)
   - singleton(::Example109::Post::GeneratedRelationMethods)
+  - singleton(::Example109::Relation)
   - singleton(::Example110::Dial::GeneratedOptionReaders)
   - singleton(::Example13::Registry::GeneratedAttributes)
   - singleton(::Example22::Bar)
@@ -19439,6 +19474,7 @@ selves:
   - singleton(::Eventable)
   - singleton(::Example101::Assoc)
   - singleton(::Example109::Base)
+  - singleton(::Example109::Relation)
   - singleton(::Example22::Bar)
   - singleton(::Example23::Bar)
   - singleton(::Example23::BarOther)
@@ -20069,293 +20105,316 @@ receivers:
   - singleton(::Example108::Settings)
   app/models/example108.rb:65:4:
   - singleton(::Example108::Gauge)
-  app/models/example109.rb:102:19:
-  - "::Example109::Reflection::HasManyReflection"
-  app/models/example109.rb:102:26:
-  - "::Example109::Reflection::HasManyReflection"
-  app/models/example109.rb:106:11:
-  - "::Example109::Reflection::HasManyReflection"
-  app/models/example109.rb:106:25:
-  - singleton(::Example109::Post)
-  app/models/example109.rb:106:30:
-  - '"Example109::Post"'
-  app/models/example109.rb:107:17:
-  - "::Example109::Reflection::HasManyReflection"
-  app/models/example109.rb:110:8:
-  - "::Example109::Reflection::HasManyReflection"
-  app/models/example109.rb:119:10:
-  - "::Example109::Reflection::HasManyReflection"
-  app/models/example109.rb:119:15:
+  app/models/example109.rb:100:32:
+  - "{  }"
+  app/models/example109.rb:102:33:
   - ":comments"
-  app/models/example109.rb:119:20:
+  app/models/example109.rb:102:38:
   - '"comments"'
-  app/models/example109.rb:123:34:
+  app/models/example109.rb:102:55:
+  - ":comments"
+  app/models/example109.rb:106:26:
+  - "::Example109::Reflection::HasManyReflection"
+  app/models/example109.rb:106:33:
+  - "::Hash[untyped, untyped]"
+  app/models/example109.rb:106:50:
+  - "::Example109::Reflection::HasManyReflection"
+  app/models/example109.rb:106:69:
+  - (untyped | "Comment")
+  app/models/example109.rb:110:19:
+  - "::Example109::Reflection::HasManyReflection"
+  app/models/example109.rb:110:26:
+  - "::Example109::Reflection::HasManyReflection"
+  app/models/example109.rb:114:11:
+  - "::Example109::Reflection::HasManyReflection"
+  app/models/example109.rb:114:25:
+  - singleton(::Example109::Post)
+  app/models/example109.rb:114:30:
+  - '"Example109::Post"'
+  app/models/example109.rb:115:17:
+  - "::Example109::Reflection::HasManyReflection"
+  app/models/example109.rb:118:8:
+  - "::Example109::Reflection::HasManyReflection"
+  app/models/example109.rb:127:10:
+  - "::Example109::Reflection::HasManyReflection"
+  app/models/example109.rb:127:15:
+  - ":comments"
+  app/models/example109.rb:127:20:
+  - '"comments"'
+  app/models/example109.rb:131:34:
   - "{  }"
-  app/models/example109.rb:130:38:
+  app/models/example109.rb:138:38:
   - "(::String | ::Symbol)"
-  app/models/example109.rb:132:37:
+  app/models/example109.rb:140:37:
   - "::Hash[untyped, untyped]"
-  app/models/example109.rb:133:36:
+  app/models/example109.rb:141:36:
   - "::Hash[untyped, untyped]"
-  app/models/example109.rb:133:47:
+  app/models/example109.rb:141:47:
   - untyped
-  app/models/example109.rb:136:19:
+  app/models/example109.rb:144:19:
   - "{  }"
-  app/models/example109.rb:148:11:
+  app/models/example109.rb:156:11:
   - "::Example109::Reflection::HasManyReflection"
-  app/models/example109.rb:149:10:
+  app/models/example109.rb:157:10:
   - "::Example109::Reflection::HasManyReflection"
-  app/models/example109.rb:153:18:
+  app/models/example109.rb:161:18:
   - "::Example109::Reflection::HasManyReflection"
-  app/models/example109.rb:155:19:
+  app/models/example109.rb:163:19:
   - "::NameError[untyped]"
-  app/models/example109.rb:156:61:
+  app/models/example109.rb:164:61:
   - "::Example109::Reflection::HasManyReflection"
-  app/models/example109.rb:156:83:
+  app/models/example109.rb:164:83:
   - "::Example109::Reflection::HasManyReflection"
-  app/models/example109.rb:157:102:
+  app/models/example109.rb:165:102:
   - "::Example109::Reflection::HasManyReflection"
-  app/models/example109.rb:157:109:
+  app/models/example109.rb:165:109:
   - "::Hash[untyped, untyped]"
-  app/models/example109.rb:158:12:
+  app/models/example109.rb:166:12:
   - "::Example109::Reflection::HasManyReflection"
-  app/models/example109.rb:158:28:
+  app/models/example109.rb:166:28:
   - singleton(::NameError)
-  app/models/example109.rb:160:12:
+  app/models/example109.rb:168:12:
   - "::Example109::Reflection::HasManyReflection"
-  app/models/example109.rb:165:10:
+  app/models/example109.rb:173:10:
   - "::Example109::Reflection::HasManyReflection"
-  app/models/example109.rb:165:66:
+  app/models/example109.rb:173:66:
   - "::Example109::Reflection::HasManyReflection"
-  app/models/example109.rb:165:88:
+  app/models/example109.rb:173:88:
   - "::Example109::Reflection::HasManyReflection"
-  app/models/example109.rb:175:25:
+  app/models/example109.rb:183:25:
   - "{  }"
-  app/models/example109.rb:175:42:
+  app/models/example109.rb:183:42:
   - nil
-  app/models/example109.rb:175:60:
+  app/models/example109.rb:183:60:
   - "{  }"
-  app/models/example109.rb:175:84:
+  app/models/example109.rb:183:84:
   - "{  }"
-  app/models/example109.rb:176:33:
+  app/models/example109.rb:184:33:
   - "{  }"
-  app/models/example109.rb:176:50:
+  app/models/example109.rb:184:50:
   - nil
-  app/models/example109.rb:176:84:
+  app/models/example109.rb:184:84:
   - "{  }"
-  app/models/example109.rb:182:18:
+  app/models/example109.rb:190:18:
   - "{  }"
-  app/models/example109.rb:183:17:
+  app/models/example109.rb:191:17:
   - "{  }"
-  app/models/example109.rb:183:48:
+  app/models/example109.rb:191:48:
   - "{  }"
-  app/models/example109.rb:186:8:
-  - "::Example109::Reflection::AssociationReflection"
-  app/models/example109.rb:194:15:
-  - "::Hash[untyped, untyped]"
   app/models/example109.rb:194:8:
   - "::Example109::Reflection::AssociationReflection"
-  app/models/example109.rb:199:13:
-  - "::Example109::Reflection::AssociationReflection"
-  app/models/example109.rb:199:20:
+  app/models/example109.rb:202:15:
   - "::Hash[untyped, untyped]"
-  app/models/example109.rb:199:37:
+  app/models/example109.rb:202:8:
   - "::Example109::Reflection::AssociationReflection"
-  app/models/example109.rb:199:44:
+  app/models/example109.rb:207:13:
+  - "::Example109::Reflection::AssociationReflection"
+  app/models/example109.rb:207:20:
   - "::Hash[untyped, untyped]"
-  app/models/example109.rb:200:12:
+  app/models/example109.rb:207:37:
   - "::Example109::Reflection::AssociationReflection"
-  app/models/example109.rb:205:23:
+  app/models/example109.rb:207:44:
+  - "::Hash[untyped, untyped]"
+  app/models/example109.rb:208:12:
+  - "::Example109::Reflection::AssociationReflection"
+  app/models/example109.rb:213:23:
   - "::Example109::Reflection::HasManyReflection"
-  app/models/example109.rb:205:28:
+  app/models/example109.rb:213:28:
   - ":comments"
-  app/models/example109.rb:206:34:
+  app/models/example109.rb:214:34:
   - '"comments"'
-  app/models/example109.rb:207:21:
+  app/models/example109.rb:215:21:
   - '"comment"'
-  app/models/example109.rb:241:8:
+  app/models/example109.rb:249:8:
   - singleton(::Example109::Reflection::ThroughReflection)
-  app/models/example109.rb:252:87:
+  app/models/example109.rb:260:87:
   - singleton(::Example109::Post)
-  app/models/example109.rb:262:38:
-  - singleton(::Example109::Associations::Builder::HasMany)
-  app/models/example109.rb:263:19:
-  - singleton(::Example109::Reflection)
-  app/models/example109.rb:269:8:
-  - singleton(::Example109::Associations::CollectionProxy)
-  app/models/example109.rb:286:19:
-  - "::Example109::Reflection::HasManyReflection"
-  app/models/example109.rb:286:8:
-  - "::Example109::Associations::Association"
-  app/models/example109.rb:28:11:
-  - singleton(::Example109::Post)
-  app/models/example109.rb:291:10:
-  - "::Example109::Associations::Association"
-  app/models/example109.rb:297:8:
-  - "::Example109::Associations::HasManyAssociation"
-  app/models/example109.rb:299:35:
-  - singleton(::Example109::Associations::CollectionProxy)
-  app/models/example109.rb:299:42:
-  - "::Example109::Associations::HasManyAssociation"
-  app/models/example109.rb:29:20:
-  - ":comments"
-  app/models/example109.rb:320:23:
-  - singleton(::Example109::Associations::Builder::Association)
-  app/models/example109.rb:321:10:
-  - singleton(::Example109::Associations::Builder::Association)
-  app/models/example109.rb:322:10:
-  - singleton(::Example109::Associations::Builder::Association)
-  app/models/example109.rb:329:10:
-  - singleton(::Example109::Associations::Builder::Association)
-  app/models/example109.rb:331:22:
-  - singleton(::Example109::Associations::Builder::Association)
-  app/models/example109.rb:332:17:
-  - "{  }"
-  app/models/example109.rb:332:38:
-  - "{  }"
-  app/models/example109.rb:336:21:
-  - singleton(::Example109::Reflection)
-  app/models/example109.rb:348:10:
-  - singleton(::Example109::Associations::Builder::Association)
-  app/models/example109.rb:34:49:
-  - singleton(::Example109::Reflection::HasManyReflection)
-  app/models/example109.rb:355:33:
-  - untyped
-  app/models/example109.rb:356:22:
-  - untyped
-  app/models/example109.rb:35:15:
-  - "{  }"
-  app/models/example109.rb:35:46:
-  - singleton(::Example109::Reflection::ThroughReflection)
-  app/models/example109.rb:361:24:
-  - singleton(::Example109::Post)
-  app/models/example109.rb:362:28:
-  - "::Example109::Reflection::HasManyReflection"
-  app/models/example109.rb:363:10:
-  - singleton(::Example109::Associations::Builder::Association)
-  app/models/example109.rb:364:10:
-  - singleton(::Example109::Associations::Builder::Association)
-  app/models/example109.rb:399:31:
-  - "::Example109::Reflection::HasManyReflection"
-  app/models/example109.rb:400:31:
-  - "::Example109::Reflection::HasManyReflection"
-  app/models/example109.rb:401:20:
-  - "::Array[(:before_add | :after_add | :before_remove | :after_remove)]"
-  app/models/example109.rb:402:12:
-  - singleton(::Example109::Associations::Builder::CollectionAssociation)
-  app/models/example109.rb:407:13:
-  - singleton(::Example109::Associations::Builder::CollectionAssociation)
-  app/models/example109.rb:408:44:
-  - ":comments"
-  app/models/example109.rb:408:49:
-  - '"comments"'
-  app/models/example109.rb:409:31:
-  - singleton(::Module)
-  app/models/example109.rb:417:28:
-  - singleton(::Example109::Associations::Builder::CollectionAssociation)
-  app/models/example109.rb:417:41:
+  app/models/example109.rb:279:32:
+  - "(::Hash[untyped, untyped] | nil)"
+  app/models/example109.rb:284:37:
+  - "::Array[(singleton(::Example109::Relation) | singleton(::Example109::Associations::CollectionProxy))]"
+  app/models/example109.rb:285:27:
+  - singleton(::Class)
+  app/models/example109.rb:286:12:
+  - "::Class"
+  app/models/example109.rb:288:31:
+  - "(singleton(::Example109::Relation) | singleton(::Example109::Associations::CollectionProxy))"
+  app/models/example109.rb:292:15:
   - "::Hash[untyped, untyped]"
-  app/models/example109.rb:417:56:
-  - "(:before_add | :after_add | :before_remove | :after_remove)"
-  app/models/example109.rb:420:36:
-  - "::Array[untyped]"
-  app/models/example109.rb:423:18:
-  - singleton(::Example109::Post)
-  app/models/example109.rb:426:38:
-  - "::Array[untyped]"
-  app/models/example109.rb:431:51:
-  - "::Proc"
-  app/models/example109.rb:443:23:
-  - ":comments"
-  app/models/example109.rb:443:28:
-  - '"comments"'
-  app/models/example109.rb:453:23:
-  - ":comments"
-  app/models/example109.rb:453:28:
-  - '"comments"'
-  app/models/example109.rb:473:4:
-  - singleton(::Example109::Base)
-  app/models/example109.rb:474:4:
-  - singleton(::Example109::Base)
-  app/models/example109.rb:475:4:
-  - singleton(::Example109::Base)
-  app/models/example109.rb:489:17:
+  app/models/example109.rb:297:20:
   - singleton(::Example109::Comment)
   - singleton(::Example109::Post)
-  app/models/example109.rb:489:81:
+  app/models/example109.rb:307:34:
+  - untyped
+  app/models/example109.rb:307:8:
+  - singleton(::Example109::Relation)
+  app/models/example109.rb:312:16:
+  - untyped
+  app/models/example109.rb:318:4:
+  - singleton(::Example109::Relation)
+  app/models/example109.rb:334:38:
+  - singleton(::Example109::Associations::Builder::HasMany)
+  app/models/example109.rb:335:19:
+  - singleton(::Example109::Reflection)
+  app/models/example109.rb:354:19:
+  - "::Example109::Reflection::HasManyReflection"
+  app/models/example109.rb:354:8:
+  - "::Example109::Associations::Association"
+  app/models/example109.rb:359:10:
+  - "::Example109::Associations::Association"
+  app/models/example109.rb:365:8:
+  - "::Example109::Associations::HasManyAssociation"
+  app/models/example109.rb:367:35:
+  - singleton(::Example109::Associations::CollectionProxy)
+  app/models/example109.rb:367:42:
+  - "::Example109::Associations::HasManyAssociation"
+  app/models/example109.rb:36:11:
+  - singleton(::Example109::Post)
+  app/models/example109.rb:37:20:
+  - ":comments"
+  app/models/example109.rb:388:23:
+  - singleton(::Example109::Associations::Builder::Association)
+  app/models/example109.rb:389:10:
+  - singleton(::Example109::Associations::Builder::Association)
+  app/models/example109.rb:390:10:
+  - singleton(::Example109::Associations::Builder::Association)
+  app/models/example109.rb:397:10:
+  - singleton(::Example109::Associations::Builder::Association)
+  app/models/example109.rb:399:22:
+  - singleton(::Example109::Associations::Builder::Association)
+  app/models/example109.rb:400:17:
+  - "{  }"
+  app/models/example109.rb:400:38:
+  - "{  }"
+  app/models/example109.rb:404:21:
+  - singleton(::Example109::Reflection)
+  app/models/example109.rb:416:10:
+  - singleton(::Example109::Associations::Builder::Association)
+  app/models/example109.rb:423:33:
+  - untyped
+  app/models/example109.rb:424:22:
+  - untyped
+  app/models/example109.rb:429:24:
+  - singleton(::Example109::Post)
+  app/models/example109.rb:42:49:
+  - singleton(::Example109::Reflection::HasManyReflection)
+  app/models/example109.rb:430:28:
+  - "::Example109::Reflection::HasManyReflection"
+  app/models/example109.rb:431:10:
+  - singleton(::Example109::Associations::Builder::Association)
+  app/models/example109.rb:432:10:
+  - singleton(::Example109::Associations::Builder::Association)
+  app/models/example109.rb:43:15:
+  - "{  }"
+  app/models/example109.rb:43:46:
+  - singleton(::Example109::Reflection::ThroughReflection)
+  app/models/example109.rb:467:31:
+  - "::Example109::Reflection::HasManyReflection"
+  app/models/example109.rb:468:31:
+  - "::Example109::Reflection::HasManyReflection"
+  app/models/example109.rb:469:20:
+  - "::Array[(:before_add | :after_add | :before_remove | :after_remove)]"
+  app/models/example109.rb:470:12:
+  - singleton(::Example109::Associations::Builder::CollectionAssociation)
+  app/models/example109.rb:475:13:
+  - singleton(::Example109::Associations::Builder::CollectionAssociation)
+  app/models/example109.rb:476:44:
+  - ":comments"
+  app/models/example109.rb:476:49:
+  - '"comments"'
+  app/models/example109.rb:477:31:
+  - singleton(::Module)
+  app/models/example109.rb:485:28:
+  - singleton(::Example109::Associations::Builder::CollectionAssociation)
+  app/models/example109.rb:485:41:
+  - "::Hash[untyped, untyped]"
+  app/models/example109.rb:485:56:
+  - "(:before_add | :after_add | :before_remove | :after_remove)"
+  app/models/example109.rb:488:36:
+  - "::Array[untyped]"
+  app/models/example109.rb:491:18:
+  - singleton(::Example109::Post)
+  app/models/example109.rb:494:38:
+  - "::Array[untyped]"
+  app/models/example109.rb:499:51:
+  - "::Proc"
+  app/models/example109.rb:511:23:
+  - ":comments"
+  app/models/example109.rb:511:28:
+  - '"comments"'
+  app/models/example109.rb:521:23:
+  - ":comments"
+  app/models/example109.rb:521:28:
+  - '"comments"'
+  app/models/example109.rb:541:4:
+  - singleton(::Example109::Base)
+  app/models/example109.rb:542:4:
+  - singleton(::Example109::Base)
+  app/models/example109.rb:543:4:
+  - singleton(::Example109::Base)
+  app/models/example109.rb:544:4:
+  - singleton(::Example109::Base)
+  app/models/example109.rb:558:17:
+  - singleton(::Example109::Comment)
+  - singleton(::Example109::Post)
+  app/models/example109.rb:558:81:
   - singleton(::Concurrent::Map)
-  app/models/example109.rb:497:52:
+  app/models/example109.rb:566:52:
   - "::Concurrent::Map[untyped, untyped]"
   - untyped
-  app/models/example109.rb:498:64:
+  app/models/example109.rb:567:64:
   - "::String"
   - nil
   - untyped
-  app/models/example109.rb:503:12:
+  app/models/example109.rb:572:12:
   - singleton(::Example109::Base)
-  app/models/example109.rb:504:23:
+  app/models/example109.rb:573:23:
   - "::Array[untyped]"
-  app/models/example109.rb:506:23:
+  app/models/example109.rb:575:23:
   - "::Array[untyped]"
-  app/models/example109.rb:507:35:
+  app/models/example109.rb:576:35:
   - untyped
-  app/models/example109.rb:508:39:
+  app/models/example109.rb:577:39:
   - untyped
-  app/models/example109.rb:509:39:
+  app/models/example109.rb:578:39:
   - "::Concurrent::Map[untyped, untyped]"
   - untyped
-  app/models/example109.rb:50:12:
-  - singleton(::Example109::Reflection)
-  app/models/example109.rb:514:12:
+  app/models/example109.rb:583:12:
   - singleton(::Example109::Base)
-  app/models/example109.rb:514:28:
+  app/models/example109.rb:583:28:
   - singleton(::NameError)
-  app/models/example109.rb:524:20:
+  app/models/example109.rb:58:12:
+  - singleton(::Example109::Reflection)
+  app/models/example109.rb:593:20:
   - "::Example109::Post"
-  app/models/example109.rb:527:39:
+  app/models/example109.rb:596:39:
   - singleton(::Example109::Post)
-  app/models/example109.rb:528:10:
+  app/models/example109.rb:597:10:
   - "::Example109::Post"
-  app/models/example109.rb:528:41:
+  app/models/example109.rb:597:41:
   - singleton(::Example109::AssociationNotFoundError)
-  app/models/example109.rb:530:33:
+  app/models/example109.rb:599:33:
   - "::Example109::Reflection::HasManyReflection"
-  app/models/example109.rb:530:51:
+  app/models/example109.rb:599:51:
   - singleton(::Example109::Associations::HasManyAssociation)
-  app/models/example109.rb:531:8:
+  app/models/example109.rb:600:8:
   - "::Example109::Post"
-  app/models/example109.rb:539:26:
+  app/models/example109.rb:608:26:
   - "::Hash[:comments, ::Example109::Associations::HasManyAssociation]"
-  app/models/example109.rb:543:26:
+  app/models/example109.rb:612:26:
   - "::Hash[:comments, ::Example109::Associations::HasManyAssociation]"
-  app/models/example109.rb:551:4:
+  app/models/example109.rb:620:4:
   - singleton(::Example109::Post)
-  app/models/example109.rb:555:29:
+  app/models/example109.rb:624:29:
   - singleton(::Example109::Post)
-  app/models/example109.rb:555:33:
+  app/models/example109.rb:624:33:
   - "::Example109::Post"
-  app/models/example109.rb:57:20:
+  app/models/example109.rb:65:20:
   - "{ :comments => ::Example109::Reflection::HasManyReflection }"
-  app/models/example109.rb:57:33:
+  app/models/example109.rb:65:33:
   - ":comments"
-  app/models/example109.rb:90:25:
+  app/models/example109.rb:98:25:
   - "::Example109::Reflection::AssociationReflection"
-  app/models/example109.rb:92:32:
-  - "{  }"
-  app/models/example109.rb:94:33:
-  - ":comments"
-  app/models/example109.rb:94:38:
-  - '"comments"'
-  app/models/example109.rb:94:55:
-  - ":comments"
-  app/models/example109.rb:98:26:
-  - "::Example109::Reflection::HasManyReflection"
-  app/models/example109.rb:98:33:
-  - "::Hash[untyped, untyped]"
-  app/models/example109.rb:98:50:
-  - "::Example109::Reflection::HasManyReflection"
-  app/models/example109.rb:98:69:
-  - (untyped | "Comment")
   app/models/example109/core.rb:6:60:
   - singleton(::Module)
   app/models/example109/core.rb:8:10:
@@ -21548,40 +21607,40 @@ receivers:
   app/models/example62.rb:34:11:
   - "(singleton(::ActionText::Attribute) | singleton(::ActiveSupport::Inflector) |
     singleton(::Commentable) | singleton(::Concurrent) | singleton(::Eventable) |
-    singleton(::Example101::Assoc) | singleton(::Example109::Base) | singleton(::Example22::Bar)
-    | singleton(::Example23::Bar) | singleton(::Example23::BarOther) | singleton(::Example23::Baz)
-    | singleton(::Example24::Bar) | singleton(::Example24::BarOther) | singleton(::Example24::Baz)
-    | singleton(::Example25::Bar) | singleton(::Example25::BarOther) | singleton(::Example25::Baz)
-    | singleton(::Example25::BazOther) | singleton(::Example26::Bar) | singleton(::Example26::BarOther)
-    | singleton(::Example26::Baz) | singleton(::Example26::BazOther) | singleton(::Example27::Bar)
-    | singleton(::Example27::Baz) | singleton(::Example28::Bar) | singleton(::Example28::Baz)
-    | singleton(::Example29::Bar) | singleton(::Example29::BarOther) | singleton(::Example29::Baz)
-    | singleton(::Example29::BazOther) | singleton(::Example31::Bar) | singleton(::Example31::Baz)
-    | singleton(::Example32::Bar) | singleton(::Example32::Baz) | singleton(::Example33::Bar)
-    | singleton(::Example33::BarOther) | singleton(::Example33::Baz) | singleton(::Example33::BazOther)
-    | singleton(::Example34::Bar) | singleton(::Example34::Baz) | singleton(::Example37::Bar)
-    | singleton(::Example37::Baz) | singleton(::Example38::Bar) | singleton(::Example38::Baz)
-    | singleton(::Example38::BazOther) | singleton(::Example39::Bar) | singleton(::Example39::Baz)
-    | singleton(::Example40::Bar) | singleton(::Example40::Baz) | singleton(::Example40::BazOther)
-    | singleton(::Example41::Bar) | singleton(::Example41::Baz) | singleton(::Example42::Bar)
-    | singleton(::Example42::BarOther) | singleton(::Example42::Baz) | singleton(::Example43::Bar)
-    | singleton(::Example43::BarOther) | singleton(::Example43::BarOther2) | singleton(::Example43::Baz)
-    | singleton(::Example43::BazOther) | singleton(::Example44::Bar) | singleton(::Example44::BarOther)
-    | singleton(::Example44::Baz) | singleton(::Example45::Baz) | singleton(::Example47::Bar)
-    | singleton(::Example47::Baz) | singleton(::Example48::Bar) | singleton(::Example48::Baz)
-    | singleton(::Example49::Bar) | singleton(::Example50::Bar) | singleton(::Example50::Baz)
-    | singleton(::Example51::Baz) | singleton(::Example52::Bar) | singleton(::Example52::Baz)
-    | singleton(::Example53::Bar) | singleton(::Example53::Baz) | singleton(::Example54::Bar)
-    | singleton(::Example54::Baz) | singleton(::Example55::Bar) | singleton(::Example55::Baz)
-    | singleton(::Example57::Fields) | singleton(::Example57Windowed) | singleton(::Example58::Defaults)
-    | singleton(::Example59::Naming) | singleton(::Example60::Labels) | singleton(::Example62::Middle)
-    | singleton(::Example62::Shared) | singleton(::Example66Override) | singleton(::Example71::Mixed)
-    | singleton(::Example90::Base) | singleton(::Example91::Base) | singleton(::FilterConfiguration)
-    | singleton(::IncludedHook::Homespun) | singleton(::IncludedHook::Sugared) | singleton(::Post)
-    | singleton(::Post::Commentable) | singleton(::Post::Exportable) | singleton(::Post::Notifiable)
-    | singleton(::Post::Taggable) | singleton(::Test::Filtrable) | singleton(::User::Displayable)
-    | singleton(::User::Notifiable) | singleton(::User::Recoverable) | singleton(::Vault::Totaled)
-    | singleton(::Widget::Closeable) | singleton(::Widget::Publishable))"
+    singleton(::Example101::Assoc) | singleton(::Example109::Base) | singleton(::Example109::Relation)
+    | singleton(::Example22::Bar) | singleton(::Example23::Bar) | singleton(::Example23::BarOther)
+    | singleton(::Example23::Baz) | singleton(::Example24::Bar) | singleton(::Example24::BarOther)
+    | singleton(::Example24::Baz) | singleton(::Example25::Bar) | singleton(::Example25::BarOther)
+    | singleton(::Example25::Baz) | singleton(::Example25::BazOther) | singleton(::Example26::Bar)
+    | singleton(::Example26::BarOther) | singleton(::Example26::Baz) | singleton(::Example26::BazOther)
+    | singleton(::Example27::Bar) | singleton(::Example27::Baz) | singleton(::Example28::Bar)
+    | singleton(::Example28::Baz) | singleton(::Example29::Bar) | singleton(::Example29::BarOther)
+    | singleton(::Example29::Baz) | singleton(::Example29::BazOther) | singleton(::Example31::Bar)
+    | singleton(::Example31::Baz) | singleton(::Example32::Bar) | singleton(::Example32::Baz)
+    | singleton(::Example33::Bar) | singleton(::Example33::BarOther) | singleton(::Example33::Baz)
+    | singleton(::Example33::BazOther) | singleton(::Example34::Bar) | singleton(::Example34::Baz)
+    | singleton(::Example37::Bar) | singleton(::Example37::Baz) | singleton(::Example38::Bar)
+    | singleton(::Example38::Baz) | singleton(::Example38::BazOther) | singleton(::Example39::Bar)
+    | singleton(::Example39::Baz) | singleton(::Example40::Bar) | singleton(::Example40::Baz)
+    | singleton(::Example40::BazOther) | singleton(::Example41::Bar) | singleton(::Example41::Baz)
+    | singleton(::Example42::Bar) | singleton(::Example42::BarOther) | singleton(::Example42::Baz)
+    | singleton(::Example43::Bar) | singleton(::Example43::BarOther) | singleton(::Example43::BarOther2)
+    | singleton(::Example43::Baz) | singleton(::Example43::BazOther) | singleton(::Example44::Bar)
+    | singleton(::Example44::BarOther) | singleton(::Example44::Baz) | singleton(::Example45::Baz)
+    | singleton(::Example47::Bar) | singleton(::Example47::Baz) | singleton(::Example48::Bar)
+    | singleton(::Example48::Baz) | singleton(::Example49::Bar) | singleton(::Example50::Bar)
+    | singleton(::Example50::Baz) | singleton(::Example51::Baz) | singleton(::Example52::Bar)
+    | singleton(::Example52::Baz) | singleton(::Example53::Bar) | singleton(::Example53::Baz)
+    | singleton(::Example54::Bar) | singleton(::Example54::Baz) | singleton(::Example55::Bar)
+    | singleton(::Example55::Baz) | singleton(::Example57::Fields) | singleton(::Example57Windowed)
+    | singleton(::Example58::Defaults) | singleton(::Example59::Naming) | singleton(::Example60::Labels)
+    | singleton(::Example62::Middle) | singleton(::Example62::Shared) | singleton(::Example66Override)
+    | singleton(::Example71::Mixed) | singleton(::Example90::Base) | singleton(::Example91::Base)
+    | singleton(::FilterConfiguration) | singleton(::IncludedHook::Homespun) | singleton(::IncludedHook::Sugared)
+    | singleton(::Post) | singleton(::Post::Commentable) | singleton(::Post::Exportable)
+    | singleton(::Post::Notifiable) | singleton(::Post::Taggable) | singleton(::Test::Filtrable)
+    | singleton(::User::Displayable) | singleton(::User::Notifiable) | singleton(::User::Recoverable)
+    | singleton(::Vault::Totaled) | singleton(::Widget::Closeable) | singleton(::Widget::Publishable))"
   app/models/example62.rb:34:51:
   - singleton(::Array)
   app/models/example62.rb:48:18:
@@ -22960,8 +23019,12 @@ receivers:
   - "::TagDestroy"
   app/services/widget_auditor.rb:29:4:
   - "::WidgetAuditor"
+  app/uploaders/avatar_uploader.rb:14:15:
+  - "::AvatarUploader"
   app/uploaders/avatar_uploader.rb:14:27:
   - untyped
+  app/uploaders/avatar_uploader.rb:14:60:
+  - "::AvatarUploader"
   sig/generated/steep_actiontext_runtime/attribute.rb:15:4:
   - singleton(::ActionText::Attribute)
   sig/generated/steep_actiontext_runtime/attribute.rb:17:4:
@@ -23626,40 +23689,41 @@ receivers:
   sig/generated/steep_ar_runtime/active_support/concern.rb:18:11:
   - "(singleton(::ActionText::Attribute) | singleton(::ActiveSupport::Inflector) |
     singleton(::Commentable) | singleton(::Concurrent) | singleton(::Eventable) |
-    singleton(::Example101::Assoc) | singleton(::Example109::Base) | singleton(::Example22::Bar)
-    | singleton(::Example23::Bar) | singleton(::Example23::BarOther) | singleton(::Example23::Baz)
-    | singleton(::Example24::Bar) | singleton(::Example24::BarOther) | singleton(::Example24::Baz)
-    | singleton(::Example25::Bar) | singleton(::Example25::BarOther) | singleton(::Example25::Baz)
-    | singleton(::Example25::BazOther) | singleton(::Example26::Bar) | singleton(::Example26::BarOther)
-    | singleton(::Example26::Baz) | singleton(::Example26::BazOther) | singleton(::Example27::Bar)
-    | singleton(::Example27::Baz) | singleton(::Example28::Bar) | singleton(::Example28::Baz)
-    | singleton(::Example29::Bar) | singleton(::Example29::BarOther) | singleton(::Example29::Baz)
-    | singleton(::Example29::BazOther) | singleton(::Example31::Bar) | singleton(::Example31::Baz)
-    | singleton(::Example32::Bar) | singleton(::Example32::Baz) | singleton(::Example33::Bar)
-    | singleton(::Example33::BarOther) | singleton(::Example33::Baz) | singleton(::Example33::BazOther)
-    | singleton(::Example34::Bar) | singleton(::Example34::Baz) | singleton(::Example37::Bar)
-    | singleton(::Example37::Baz) | singleton(::Example38::Bar) | singleton(::Example38::Baz)
-    | singleton(::Example38::BazOther) | singleton(::Example39::Bar) | singleton(::Example39::Baz)
-    | singleton(::Example40::Bar) | singleton(::Example40::Baz) | singleton(::Example40::BazOther)
-    | singleton(::Example41::Bar) | singleton(::Example41::Baz) | singleton(::Example42::Bar)
-    | singleton(::Example42::BarOther) | singleton(::Example42::Baz) | singleton(::Example43::Bar)
-    | singleton(::Example43::BarOther) | singleton(::Example43::BarOther2) | singleton(::Example43::Baz)
-    | singleton(::Example43::BazOther) | singleton(::Example44::Bar) | singleton(::Example44::BarOther)
-    | singleton(::Example44::Baz) | singleton(::Example45::Baz) | singleton(::Example47::Bar)
-    | singleton(::Example47::Baz) | singleton(::Example48::Bar) | singleton(::Example48::Baz)
-    | singleton(::Example49::Bar) | singleton(::Example50::Bar) | singleton(::Example50::Baz)
-    | singleton(::Example51::Baz) | singleton(::Example52::Bar) | singleton(::Example52::Baz)
-    | singleton(::Example53::Bar) | singleton(::Example53::Baz) | singleton(::Example54::Bar)
-    | singleton(::Example54::Baz) | singleton(::Example55::Bar) | singleton(::Example55::Baz)
-    | singleton(::Example57::Fields) | singleton(::Example57Windowed) | singleton(::Example58::Defaults)
-    | singleton(::Example59::Naming) | singleton(::Example60::Labels) | singleton(::Example62::Middle)
-    | singleton(::Example62::Shared) | singleton(::Example66Override) | singleton(::Example71::Mixed)
-    | singleton(::Example90::Base) | singleton(::Example91::Base) | singleton(::FilterConfiguration)
-    | singleton(::IncludedHook::Homespun) | singleton(::IncludedHook::Sugared) | singleton(::Post)
-    | singleton(::Post::Commentable) | singleton(::Post::Exportable) | singleton(::Post::Notifiable)
-    | singleton(::Post::Taggable) | singleton(::Test::Filtrable) | singleton(::User::Displayable)
-    | singleton(::User::Notifiable) | singleton(::User::Recoverable) | singleton(::Vault::Totaled)
-    | singleton(::Widget::Closeable) | singleton(::Widget::Publishable) | untyped)"
+    singleton(::Example101::Assoc) | singleton(::Example109::Base) | singleton(::Example109::Relation)
+    | singleton(::Example22::Bar) | singleton(::Example23::Bar) | singleton(::Example23::BarOther)
+    | singleton(::Example23::Baz) | singleton(::Example24::Bar) | singleton(::Example24::BarOther)
+    | singleton(::Example24::Baz) | singleton(::Example25::Bar) | singleton(::Example25::BarOther)
+    | singleton(::Example25::Baz) | singleton(::Example25::BazOther) | singleton(::Example26::Bar)
+    | singleton(::Example26::BarOther) | singleton(::Example26::Baz) | singleton(::Example26::BazOther)
+    | singleton(::Example27::Bar) | singleton(::Example27::Baz) | singleton(::Example28::Bar)
+    | singleton(::Example28::Baz) | singleton(::Example29::Bar) | singleton(::Example29::BarOther)
+    | singleton(::Example29::Baz) | singleton(::Example29::BazOther) | singleton(::Example31::Bar)
+    | singleton(::Example31::Baz) | singleton(::Example32::Bar) | singleton(::Example32::Baz)
+    | singleton(::Example33::Bar) | singleton(::Example33::BarOther) | singleton(::Example33::Baz)
+    | singleton(::Example33::BazOther) | singleton(::Example34::Bar) | singleton(::Example34::Baz)
+    | singleton(::Example37::Bar) | singleton(::Example37::Baz) | singleton(::Example38::Bar)
+    | singleton(::Example38::Baz) | singleton(::Example38::BazOther) | singleton(::Example39::Bar)
+    | singleton(::Example39::Baz) | singleton(::Example40::Bar) | singleton(::Example40::Baz)
+    | singleton(::Example40::BazOther) | singleton(::Example41::Bar) | singleton(::Example41::Baz)
+    | singleton(::Example42::Bar) | singleton(::Example42::BarOther) | singleton(::Example42::Baz)
+    | singleton(::Example43::Bar) | singleton(::Example43::BarOther) | singleton(::Example43::BarOther2)
+    | singleton(::Example43::Baz) | singleton(::Example43::BazOther) | singleton(::Example44::Bar)
+    | singleton(::Example44::BarOther) | singleton(::Example44::Baz) | singleton(::Example45::Baz)
+    | singleton(::Example47::Bar) | singleton(::Example47::Baz) | singleton(::Example48::Bar)
+    | singleton(::Example48::Baz) | singleton(::Example49::Bar) | singleton(::Example50::Bar)
+    | singleton(::Example50::Baz) | singleton(::Example51::Baz) | singleton(::Example52::Bar)
+    | singleton(::Example52::Baz) | singleton(::Example53::Bar) | singleton(::Example53::Baz)
+    | singleton(::Example54::Bar) | singleton(::Example54::Baz) | singleton(::Example55::Bar)
+    | singleton(::Example55::Baz) | singleton(::Example57::Fields) | singleton(::Example57Windowed)
+    | singleton(::Example58::Defaults) | singleton(::Example59::Naming) | singleton(::Example60::Labels)
+    | singleton(::Example62::Middle) | singleton(::Example62::Shared) | singleton(::Example66Override)
+    | singleton(::Example71::Mixed) | singleton(::Example90::Base) | singleton(::Example91::Base)
+    | singleton(::FilterConfiguration) | singleton(::IncludedHook::Homespun) | singleton(::IncludedHook::Sugared)
+    | singleton(::Post) | singleton(::Post::Commentable) | singleton(::Post::Exportable)
+    | singleton(::Post::Notifiable) | singleton(::Post::Taggable) | singleton(::Test::Filtrable)
+    | singleton(::User::Displayable) | singleton(::User::Notifiable) | singleton(::User::Recoverable)
+    | singleton(::Vault::Totaled) | singleton(::Widget::Closeable) | singleton(::Widget::Publishable)
+    | untyped)"
   sig/generated/steep_ar_runtime/active_support/concern.rb:18:56:
   - singleton(::Array)
   sig/generated/steep_ar_runtime/active_support/concern.rb:29:52:
@@ -24311,11 +24375,12 @@ receivers:
   sig/generated/steep_ruby_runtime/module.rb:14:4:
   - "::Module"
   sig/generated/steep_ruby_runtime/module.rb:14:87:
-  - "::Array[(::Module | singleton(::Example52::Baz) | singleton(::Example53::Baz)
-    | singleton(::IncludedHook::Slots) | singleton(::IncludedHook::Hookable) | singleton(::IncludedHook::Sugared)
-    | singleton(::IncludedHook::Homespun) | singleton(::Example62::Shared) | singleton(::Example62::Slots)
-    | singleton(::Example62::Middle) | singleton(::User::Recoverable) | singleton(::User::Displayable)
-    | singleton(::User::Notifiable) | singleton(::ActiveStorage::Authorize) | singleton(::ChoiceSentenceArrayConversion)
+  - "::Array[(::Module | singleton(::Example109::Delegation::ClassSpecificRelation)
+    | singleton(::Example52::Baz) | singleton(::Example53::Baz) | singleton(::IncludedHook::Slots)
+    | singleton(::IncludedHook::Hookable) | singleton(::IncludedHook::Sugared) | singleton(::IncludedHook::Homespun)
+    | singleton(::Example62::Shared) | singleton(::Example62::Slots) | singleton(::Example62::Middle)
+    | singleton(::User::Recoverable) | singleton(::User::Displayable) | singleton(::User::Notifiable)
+    | singleton(::ActiveStorage::Authorize) | singleton(::ChoiceSentenceArrayConversion)
     | singleton(::RelationPrependOrder) | singleton(::Example34::Baz) | singleton(::FilterConfiguration)
     | singleton(::EvalReopen::Slots) | singleton(::Example101::Assoc) | singleton(::Example13::Registry::GeneratedAttributes)
     | singleton(::Example3::Foo::GeneratedAttributes) | singleton(::Example31::Age)
@@ -24344,8 +24409,9 @@ receivers:
   sig/generated/steep_ruby_runtime/object.rb:23:87:
   - "::Array[(singleton(::ActiveSupport::Concern) | singleton(::ActiveSupport::Inflector)
     | singleton(::Example48::Foo) | singleton(::Example52::Foo) | singleton(::Example53::Foo)
-    | singleton(::Example54::Foo) | singleton(::Example109::Core::ClassMethods) |
-    singleton(::Example109::Reflection::ClassMethods) | singleton(::Example109::Associations::ClassMethods)
+    | singleton(::Example54::Foo) | singleton(::Example109::Delegation::ClassMethods)
+    | singleton(::Example109::Delegation::DelegateCache) | singleton(::Example109::Core::ClassMethods)
+    | singleton(::Example109::Reflection::ClassMethods) | singleton(::Example109::Associations::ClassMethods)
     | singleton(::Example22::Foo) | singleton(::Example23::Foo) | singleton(::Example24::Foo)
     | singleton(::Example25::Foo) | singleton(::Example26::Foo) | singleton(::Example27::Foo)
     | singleton(::Example28::Foo) | singleton(::Example29::Foo) | singleton(::Example31::Foo)
@@ -45838,16 +45904,6 @@ exits:
         "::Thread":
           "@__rbs_infer__main": nil
   Class#inherited:
-    "(singleton(::Example109::Comment)) with {::Example109::Comment{@generated_relation_methods: nil}}":
-      ivars: {}
-      classes:
-        "::Example109::Comment":
-          "@generated_relation_methods": nil
-    "(singleton(::Example109::Post)) with {::Example109::Post{@generated_relation_methods: nil}}":
-      ivars: {}
-      classes:
-        "::Example109::Post":
-          "@generated_relation_methods": nil
     "(singleton(::Example116Child)) with {::Example116Child{}}":
       ivars: {}
       classes:
@@ -51512,6 +51568,74 @@ exits:
     ? "(self, :_reflections, :__class_attr__reflections, ::Hash[:comments, ::Example109::Reflection::HasManyReflection{@association_foreign_key:
       nil, @association_primary_key: nil, @class_name: nil, @counter_cache_column:
       nil, @foreign_key: nil, @foreign_type: nil, @inverse_of: nil, @inverse_which_updates_counter_cache:
+      nil, @inverse_which_updates_counter_cache_defined: ::FalseClass, @join_table:
+      nil, @klass: nil, @name: ::Symbol, @options: {  }, @type: nil}]) on singleton(::Example108::ClassAttribute)
+      with {::Example109::Base{@_type_candidates_cache: ::Concurrent::Map[untyped,
+      untyped]{}, @generated_relation_methods: singleton(::Example109::Post::GeneratedRelationMethods)},
+      ::Example109::Post{@_type_candidates_cache: ::Concurrent::Map[untyped, untyped]{},
+      @generated_relation_methods: singleton(::Example109::Post::GeneratedRelationMethods)}}"
+    : ivars: {}
+      classes:
+        "::Example109::Post":
+          "@_type_candidates_cache":
+            class: "::Concurrent::Map[untyped, untyped]"
+            ivars: {}
+          "@generated_relation_methods": singleton(::Example109::Post::GeneratedRelationMethods)
+        "::Example109::Base":
+          "@_type_candidates_cache":
+            class: "::Concurrent::Map[untyped, untyped]"
+            ivars: {}
+          "@generated_relation_methods": singleton(::Example109::Post::GeneratedRelationMethods)
+    ? "(self, :_reflections, :__class_attr__reflections, ::Hash[:comments, ::Example109::Reflection::HasManyReflection{@association_foreign_key:
+      nil, @association_primary_key: nil, @class_name: nil, @counter_cache_column:
+      nil, @foreign_key: nil, @foreign_type: nil, @inverse_of: nil, @inverse_which_updates_counter_cache:
+      nil, @inverse_which_updates_counter_cache_defined: ::FalseClass, @join_table:
+      nil, @klass: nil, @name: ::Symbol, @options: {  }, @type: nil}]) on singleton(::Example108::ClassAttribute)
+      with {::Example109::Post{@_type_candidates_cache: ::Concurrent::Map[untyped,
+      untyped]{}, @generated_relation_methods: singleton(::Example109::Post::GeneratedRelationMethods)}}"
+    : ivars: {}
+      classes:
+        "::Example109::Post":
+          "@_type_candidates_cache":
+            class: "::Concurrent::Map[untyped, untyped]"
+            ivars: {}
+          "@generated_relation_methods": singleton(::Example109::Post::GeneratedRelationMethods)
+    ? "(self, :_reflections, :__class_attr__reflections, ::Hash[:comments, ::Example109::Reflection::HasManyReflection{@association_foreign_key:
+      nil, @association_primary_key: nil, @class_name: nil, @counter_cache_column:
+      nil, @foreign_key: nil, @foreign_type: nil, @inverse_of: nil, @inverse_which_updates_counter_cache:
+      nil, @inverse_which_updates_counter_cache_defined: ::FalseClass, @join_table:
+      nil, @klass: nil, @name: ::Symbol, @options: {  }, @type: nil}]) with {::Example109::Base{@_type_candidates_cache:
+      ::Concurrent::Map[untyped, untyped]{}, @generated_relation_methods: singleton(::Example109::Post::GeneratedRelationMethods)},
+      ::Example109::Post{@_type_candidates_cache: ::Concurrent::Map[untyped, untyped]{},
+      @generated_relation_methods: singleton(::Example109::Post::GeneratedRelationMethods)}}"
+    : ivars: {}
+      classes:
+        "::Example109::Post":
+          "@_type_candidates_cache":
+            class: "::Concurrent::Map[untyped, untyped]"
+            ivars: {}
+          "@generated_relation_methods": singleton(::Example109::Post::GeneratedRelationMethods)
+        "::Example109::Base":
+          "@_type_candidates_cache":
+            class: "::Concurrent::Map[untyped, untyped]"
+            ivars: {}
+          "@generated_relation_methods": singleton(::Example109::Post::GeneratedRelationMethods)
+    ? "(self, :_reflections, :__class_attr__reflections, ::Hash[:comments, ::Example109::Reflection::HasManyReflection{@association_foreign_key:
+      nil, @association_primary_key: nil, @class_name: nil, @counter_cache_column:
+      nil, @foreign_key: nil, @foreign_type: nil, @inverse_of: nil, @inverse_which_updates_counter_cache:
+      nil, @inverse_which_updates_counter_cache_defined: ::FalseClass, @join_table:
+      nil, @klass: nil, @name: ::Symbol, @options: {  }, @type: nil}]) with {::Example109::Post{@_type_candidates_cache:
+      ::Concurrent::Map[untyped, untyped]{}, @generated_relation_methods: singleton(::Example109::Post::GeneratedRelationMethods)}}"
+    : ivars: {}
+      classes:
+        "::Example109::Post":
+          "@_type_candidates_cache":
+            class: "::Concurrent::Map[untyped, untyped]"
+            ivars: {}
+          "@generated_relation_methods": singleton(::Example109::Post::GeneratedRelationMethods)
+    ? "(self, :_reflections, :__class_attr__reflections, ::Hash[:comments, ::Example109::Reflection::HasManyReflection{@association_foreign_key:
+      nil, @association_primary_key: nil, @class_name: nil, @counter_cache_column:
+      nil, @foreign_key: nil, @foreign_type: nil, @inverse_of: nil, @inverse_which_updates_counter_cache:
       nil, @inverse_which_updates_counter_cache_defined: false, @join_table: nil,
       @klass: nil, @name: :comments, @options: {  }, @type: nil}]) on singleton(::Example108::ClassAttribute)
       with {::Example109::Base{@_type_candidates_cache: ::Concurrent::Map[untyped,
@@ -51772,6 +51896,92 @@ exits:
           "@_type_candidates_cache":
             class: "::Concurrent::Map[untyped, untyped]"
             ivars: {}
+          "@generated_relation_methods": singleton(::Example109::Post::GeneratedRelationMethods)
+    ? "(self, :_reflections, :__class_attr__reflections, ::Hash[:comments, ::Example109::Reflection::HasManyReflection{@name:
+      ::Symbol}]) on singleton(::Example108::ClassAttribute) with {::Example109::Base{@_type_candidates_cache:
+      ::Concurrent::Map[untyped, untyped]{}, @generated_relation_methods: singleton(::Example109::Post::GeneratedRelationMethods)},
+      ::Example109::Post{@_type_candidates_cache: ::Concurrent::Map[untyped, untyped]{},
+      @generated_relation_methods: singleton(::Example109::Post::GeneratedRelationMethods)}}"
+    : ivars: {}
+      classes:
+        "::Example109::Post":
+          "@_type_candidates_cache":
+            class: "::Concurrent::Map[untyped, untyped]"
+            ivars: {}
+          "@generated_relation_methods": singleton(::Example109::Post::GeneratedRelationMethods)
+        "::Example109::Base":
+          "@_type_candidates_cache":
+            class: "::Concurrent::Map[untyped, untyped]"
+            ivars: {}
+          "@generated_relation_methods": singleton(::Example109::Post::GeneratedRelationMethods)
+    ? "(self, :_reflections, :__class_attr__reflections, ::Hash[:comments, ::Example109::Reflection::HasManyReflection{@name:
+      ::Symbol}]) on singleton(::Example108::ClassAttribute) with {::Example109::Post{@_type_candidates_cache:
+      ::Concurrent::Map[untyped, untyped]{}, @generated_relation_methods: singleton(::Example109::Post::GeneratedRelationMethods)}}"
+    : ivars: {}
+      classes:
+        "::Example109::Post":
+          "@_type_candidates_cache":
+            class: "::Concurrent::Map[untyped, untyped]"
+            ivars: {}
+          "@generated_relation_methods": singleton(::Example109::Post::GeneratedRelationMethods)
+    ? "(self, :_reflections, :__class_attr__reflections, ::Hash[:comments, ::Example109::Reflection::HasManyReflection{@name:
+      ::Symbol}]) with {::Example109::Base{@_type_candidates_cache: ::Concurrent::Map[untyped,
+      untyped]{}, @generated_relation_methods: singleton(::Example109::Post::GeneratedRelationMethods)},
+      ::Example109::Post{@_type_candidates_cache: ::Concurrent::Map[untyped, untyped]{},
+      @generated_relation_methods: singleton(::Example109::Post::GeneratedRelationMethods)}}"
+    : ivars: {}
+      classes:
+        "::Example109::Post":
+          "@_type_candidates_cache":
+            class: "::Concurrent::Map[untyped, untyped]"
+            ivars: {}
+          "@generated_relation_methods": singleton(::Example109::Post::GeneratedRelationMethods)
+        "::Example109::Base":
+          "@_type_candidates_cache":
+            class: "::Concurrent::Map[untyped, untyped]"
+            ivars: {}
+          "@generated_relation_methods": singleton(::Example109::Post::GeneratedRelationMethods)
+    ? "(self, :_reflections, :__class_attr__reflections, ::Hash[:comments, ::Example109::Reflection::HasManyReflection{@name:
+      ::Symbol}]) with {::Example109::Post{@_type_candidates_cache: ::Concurrent::Map[untyped,
+      untyped]{}, @generated_relation_methods: singleton(::Example109::Post::GeneratedRelationMethods)}}"
+    : ivars: {}
+      classes:
+        "::Example109::Post":
+          "@_type_candidates_cache":
+            class: "::Concurrent::Map[untyped, untyped]"
+            ivars: {}
+          "@generated_relation_methods": singleton(::Example109::Post::GeneratedRelationMethods)
+    ? "(self, :_reflections, :__class_attr__reflections, ::Hash[:comments, ::Example109::Reflection::HasManyReflection{@name:
+      :comments}]) on singleton(::Example108::ClassAttribute) with {::Example109::Base{@generated_relation_methods:
+      singleton(::Example109::Post::GeneratedRelationMethods)}, ::Example109::Post{@generated_relation_methods:
+      singleton(::Example109::Post::GeneratedRelationMethods)}}"
+    : ivars: {}
+      classes:
+        "::Example109::Post":
+          "@generated_relation_methods": singleton(::Example109::Post::GeneratedRelationMethods)
+        "::Example109::Base":
+          "@generated_relation_methods": singleton(::Example109::Post::GeneratedRelationMethods)
+    ? "(self, :_reflections, :__class_attr__reflections, ::Hash[:comments, ::Example109::Reflection::HasManyReflection{@name:
+      :comments}]) on singleton(::Example108::ClassAttribute) with {::Example109::Post{@generated_relation_methods:
+      singleton(::Example109::Post::GeneratedRelationMethods)}}"
+    : ivars: {}
+      classes:
+        "::Example109::Post":
+          "@generated_relation_methods": singleton(::Example109::Post::GeneratedRelationMethods)
+    ? "(self, :_reflections, :__class_attr__reflections, ::Hash[:comments, ::Example109::Reflection::HasManyReflection{@name:
+      :comments}]) with {::Example109::Base{@generated_relation_methods: singleton(::Example109::Post::GeneratedRelationMethods)},
+      ::Example109::Post{@generated_relation_methods: singleton(::Example109::Post::GeneratedRelationMethods)}}"
+    : ivars: {}
+      classes:
+        "::Example109::Post":
+          "@generated_relation_methods": singleton(::Example109::Post::GeneratedRelationMethods)
+        "::Example109::Base":
+          "@generated_relation_methods": singleton(::Example109::Post::GeneratedRelationMethods)
+    ? "(self, :_reflections, :__class_attr__reflections, ::Hash[:comments, ::Example109::Reflection::HasManyReflection{@name:
+      :comments}]) with {::Example109::Post{@generated_relation_methods: singleton(::Example109::Post::GeneratedRelationMethods)}}"
+    : ivars: {}
+      classes:
+        "::Example109::Post":
           "@generated_relation_methods": singleton(::Example109::Post::GeneratedRelationMethods)
     ? "(singleton(::Example108::Settings), :plural_names, :__class_attr_plural_names,
       true) on singleton(::Example108::ClassAttribute) with {::Example108::Settings{@generated_readers:
@@ -55199,6 +55409,66 @@ exits:
       classes:
         "::Thread":
           "@__rbs_infer__main": nil
+    ? "(singleton(::Example109::Post), ::Example109::Reflection::HasManyReflection{@name:
+      :comments}) on singleton(::Example109::Associations::Builder::HasMany) with
+      {::ActiveSupport::Inflector::Inflections{@__instance__: ::Concurrent::Map[untyped,
+      untyped]{}}, ::Example102::Locales{@fallback_chains: nil}, ::Example109::Post{@_type_candidates_cache:
+      ::Concurrent::Map[untyped, untyped]{}, @generated_relation_methods: nil}, ::Thread{@__rbs_infer__main:
+      nil}}"
+    : ivars: {}
+      classes:
+        "::Example102::Locales":
+          "@fallback_chains": nil
+        "::ActiveSupport::Inflector::Inflections":
+          "@__instance__":
+            class: "::Concurrent::Map[untyped, untyped]"
+            ivars: {}
+        "::Thread":
+          "@__rbs_infer__main": nil
+        "::Example109::Post":
+          "@_type_candidates_cache":
+            class: "::Concurrent::Map[untyped, untyped]"
+            ivars: {}
+          "@generated_relation_methods": singleton(::Example109::Post::GeneratedRelationMethods)
+    ? "(singleton(::Example109::Post), ::Example109::Reflection::HasManyReflection{@name:
+      :comments}) on singleton(::Example109::Associations::Builder::HasMany) with
+      {::Example109::Post{@generated_relation_methods: nil}, ::Thread{@__rbs_infer__main:
+      nil}}"
+    : ivars: {}
+      classes:
+        "::Thread":
+          "@__rbs_infer__main": nil
+        "::Example109::Post":
+          "@generated_relation_methods": singleton(::Example109::Post::GeneratedRelationMethods)
+    ? "(singleton(::Example109::Post), ::Example109::Reflection::HasManyReflection{@name:
+      :comments}) with {::ActiveSupport::Inflector::Inflections{@__instance__: ::Concurrent::Map[untyped,
+      untyped]{}}, ::Example102::Locales{@fallback_chains: nil}, ::Example109::Post{@_type_candidates_cache:
+      ::Concurrent::Map[untyped, untyped]{}, @generated_relation_methods: nil}, ::Thread{@__rbs_infer__main:
+      nil}}"
+    : ivars: {}
+      classes:
+        "::Example102::Locales":
+          "@fallback_chains": nil
+        "::ActiveSupport::Inflector::Inflections":
+          "@__instance__":
+            class: "::Concurrent::Map[untyped, untyped]"
+            ivars: {}
+        "::Thread":
+          "@__rbs_infer__main": nil
+        "::Example109::Post":
+          "@_type_candidates_cache":
+            class: "::Concurrent::Map[untyped, untyped]"
+            ivars: {}
+          "@generated_relation_methods": singleton(::Example109::Post::GeneratedRelationMethods)
+    ? "(singleton(::Example109::Post), ::Example109::Reflection::HasManyReflection{@name:
+      :comments}) with {::Example109::Post{@generated_relation_methods: nil}, ::Thread{@__rbs_infer__main:
+      nil}}"
+    : ivars: {}
+      classes:
+        "::Thread":
+          "@__rbs_infer__main": nil
+        "::Example109::Post":
+          "@generated_relation_methods": singleton(::Example109::Post::GeneratedRelationMethods)
   Example109::Associations::Builder::Association.define_callbacks:
     ? '(singleton(::Example109::Post), ::Example109::Reflection::HasManyReflection)
       on singleton(::Example109::Associations::Builder::CollectionAssociation) with
@@ -57688,6 +57958,172 @@ exits:
         "::Thread":
           "@__rbs_infer__main": nil
       keeps_self: true
+    ? "(singleton(::Example109::Post), ::Example109::Reflection::HasManyReflection{@name:
+      :comments}) on singleton(::Example109::Associations::Builder::CollectionAssociation)
+      with {::ActiveSupport::Inflector::Inflections{@__instance__: ::Concurrent::Map[untyped,
+      untyped]{}}, ::Example102::Locales{@fallback_chains: nil}, ::Example109::Post{@_type_candidates_cache:
+      ::Concurrent::Map[untyped, untyped]{}, @generated_relation_methods: singleton(::Example109::Post::GeneratedRelationMethods)},
+      ::Example117::Catalog{@lookups: {  }}, ::Example118::Catalog{@lookups: {  }},
+      ::Example121::Catalog{@lookups: {  }}, ::Example123::Catalog{@lookups: {  }},
+      ::Example13::Registry{@registry_instance: nil}, ::Thread{@__rbs_infer__main:
+      nil}}"
+    : ivars: {}
+      classes:
+        "::Example102::Locales":
+          "@fallback_chains": nil
+        "::Example117::Catalog":
+          "@lookups": "{  }"
+        "::Example118::Catalog":
+          "@lookups": "{  }"
+        "::Example121::Catalog":
+          "@lookups": "{  }"
+        "::Example123::Catalog":
+          "@lookups": "{  }"
+        "::Example13::Registry":
+          "@registry_instance": nil
+        "::ActiveSupport::Inflector::Inflections":
+          "@__instance__":
+            class: "::Concurrent::Map[untyped, untyped]"
+            ivars: {}
+        "::Thread":
+          "@__rbs_infer__main": nil
+        "::Example109::Post":
+          "@_type_candidates_cache":
+            class: "::Concurrent::Map[untyped, untyped]"
+            ivars: {}
+          "@generated_relation_methods": singleton(::Example109::Post::GeneratedRelationMethods)
+      keeps_self: true
+    ? "(singleton(::Example109::Post), ::Example109::Reflection::HasManyReflection{@name:
+      :comments}) on singleton(::Example109::Associations::Builder::CollectionAssociation)
+      with {::Example109::Post{@generated_relation_methods: singleton(::Example109::Post::GeneratedRelationMethods)},
+      ::Example117::Catalog{@lookups: {  }}, ::Example118::Catalog{@lookups: {  }},
+      ::Example121::Catalog{@lookups: {  }}, ::Example123::Catalog{@lookups: {  }},
+      ::Thread{@__rbs_infer__main: nil}}"
+    : ivars: {}
+      classes:
+        "::Example117::Catalog":
+          "@lookups": "{  }"
+        "::Example118::Catalog":
+          "@lookups": "{  }"
+        "::Example121::Catalog":
+          "@lookups": "{  }"
+        "::Example123::Catalog":
+          "@lookups": "{  }"
+        "::Thread":
+          "@__rbs_infer__main": nil
+        "::Example109::Post":
+          "@generated_relation_methods": singleton(::Example109::Post::GeneratedRelationMethods)
+      keeps_self: true
+    ? "(singleton(::Example109::Post), ::Example109::Reflection::HasManyReflection{@name:
+      :comments}) on singleton(::Example109::Associations::Builder::HasMany) with
+      {::ActiveSupport::Inflector::Inflections{@__instance__: ::Concurrent::Map[untyped,
+      untyped]{}}, ::Example102::Locales{@fallback_chains: nil}, ::Example109::Post{@_type_candidates_cache:
+      ::Concurrent::Map[untyped, untyped]{}, @generated_relation_methods: singleton(::Example109::Post::GeneratedRelationMethods)},
+      ::Example117::Catalog{@lookups: {  }}, ::Example118::Catalog{@lookups: {  }},
+      ::Example121::Catalog{@lookups: {  }}, ::Example123::Catalog{@lookups: {  }},
+      ::Example13::Registry{@registry_instance: nil}, ::Thread{@__rbs_infer__main:
+      nil}}"
+    : ivars: {}
+      classes:
+        "::Example102::Locales":
+          "@fallback_chains": nil
+        "::Example117::Catalog":
+          "@lookups": "{  }"
+        "::Example118::Catalog":
+          "@lookups": "{  }"
+        "::Example121::Catalog":
+          "@lookups": "{  }"
+        "::Example123::Catalog":
+          "@lookups": "{  }"
+        "::Example13::Registry":
+          "@registry_instance": nil
+        "::ActiveSupport::Inflector::Inflections":
+          "@__instance__":
+            class: "::Concurrent::Map[untyped, untyped]"
+            ivars: {}
+        "::Thread":
+          "@__rbs_infer__main": nil
+        "::Example109::Post":
+          "@_type_candidates_cache":
+            class: "::Concurrent::Map[untyped, untyped]"
+            ivars: {}
+          "@generated_relation_methods": singleton(::Example109::Post::GeneratedRelationMethods)
+      keeps_self: true
+    ? "(singleton(::Example109::Post), ::Example109::Reflection::HasManyReflection{@name:
+      :comments}) on singleton(::Example109::Associations::Builder::HasMany) with
+      {::Example109::Post{@generated_relation_methods: singleton(::Example109::Post::GeneratedRelationMethods)},
+      ::Example117::Catalog{@lookups: {  }}, ::Example118::Catalog{@lookups: {  }},
+      ::Example121::Catalog{@lookups: {  }}, ::Example123::Catalog{@lookups: {  }},
+      ::Thread{@__rbs_infer__main: nil}}"
+    : ivars: {}
+      classes:
+        "::Example117::Catalog":
+          "@lookups": "{  }"
+        "::Example118::Catalog":
+          "@lookups": "{  }"
+        "::Example121::Catalog":
+          "@lookups": "{  }"
+        "::Example123::Catalog":
+          "@lookups": "{  }"
+        "::Thread":
+          "@__rbs_infer__main": nil
+        "::Example109::Post":
+          "@generated_relation_methods": singleton(::Example109::Post::GeneratedRelationMethods)
+      keeps_self: true
+    ? "(singleton(::Example109::Post), ::Example109::Reflection::HasManyReflection{@name:
+      :comments}) with {::ActiveSupport::Inflector::Inflections{@__instance__: ::Concurrent::Map[untyped,
+      untyped]{}}, ::Example102::Locales{@fallback_chains: nil}, ::Example109::Post{@_type_candidates_cache:
+      ::Concurrent::Map[untyped, untyped]{}, @generated_relation_methods: singleton(::Example109::Post::GeneratedRelationMethods)},
+      ::Example117::Catalog{@lookups: {  }}, ::Example118::Catalog{@lookups: {  }},
+      ::Example121::Catalog{@lookups: {  }}, ::Example123::Catalog{@lookups: {  }},
+      ::Example13::Registry{@registry_instance: nil}, ::Thread{@__rbs_infer__main:
+      nil}}"
+    : ivars: {}
+      classes:
+        "::Example102::Locales":
+          "@fallback_chains": nil
+        "::Example117::Catalog":
+          "@lookups": "{  }"
+        "::Example118::Catalog":
+          "@lookups": "{  }"
+        "::Example121::Catalog":
+          "@lookups": "{  }"
+        "::Example123::Catalog":
+          "@lookups": "{  }"
+        "::Example13::Registry":
+          "@registry_instance": nil
+        "::ActiveSupport::Inflector::Inflections":
+          "@__instance__":
+            class: "::Concurrent::Map[untyped, untyped]"
+            ivars: {}
+        "::Thread":
+          "@__rbs_infer__main": nil
+        "::Example109::Post":
+          "@_type_candidates_cache":
+            class: "::Concurrent::Map[untyped, untyped]"
+            ivars: {}
+          "@generated_relation_methods": singleton(::Example109::Post::GeneratedRelationMethods)
+      keeps_self: true
+    ? "(singleton(::Example109::Post), ::Example109::Reflection::HasManyReflection{@name:
+      :comments}) with {::Example109::Post{@generated_relation_methods: singleton(::Example109::Post::GeneratedRelationMethods)},
+      ::Example117::Catalog{@lookups: {  }}, ::Example118::Catalog{@lookups: {  }},
+      ::Example121::Catalog{@lookups: {  }}, ::Example123::Catalog{@lookups: {  }},
+      ::Thread{@__rbs_infer__main: nil}}"
+    : ivars: {}
+      classes:
+        "::Example117::Catalog":
+          "@lookups": "{  }"
+        "::Example118::Catalog":
+          "@lookups": "{  }"
+        "::Example121::Catalog":
+          "@lookups": "{  }"
+        "::Example123::Catalog":
+          "@lookups": "{  }"
+        "::Thread":
+          "@__rbs_infer__main": nil
+        "::Example109::Post":
+          "@generated_relation_methods": singleton(::Example109::Post::GeneratedRelationMethods)
+      keeps_self: true
   Example109::Associations::Builder::Association.define_change_tracking_methods:
     ? "(singleton(::Example109::Post), ::Example109::Reflection::HasManyReflection)
       with {::Example109::Comment{@_type_candidates_cache: ::Concurrent::Map[untyped,
@@ -57768,6 +58204,22 @@ exits:
           "@_type_candidates_cache":
             class: "::Concurrent::Map[untyped, untyped]"
             ivars: {}
+          "@generated_relation_methods": singleton(::Example109::Post::GeneratedRelationMethods)
+    ? "(singleton(::Example109::Post), ::Example109::Reflection::HasManyReflection{@name:
+      :comments}) with {::Example109::Post{@_type_candidates_cache: ::Concurrent::Map[untyped,
+      untyped]{}, @generated_relation_methods: singleton(::Example109::Post::GeneratedRelationMethods)}}"
+    : ivars: {}
+      classes:
+        "::Example109::Post":
+          "@_type_candidates_cache":
+            class: "::Concurrent::Map[untyped, untyped]"
+            ivars: {}
+          "@generated_relation_methods": singleton(::Example109::Post::GeneratedRelationMethods)
+    ? "(singleton(::Example109::Post), ::Example109::Reflection::HasManyReflection{@name:
+      :comments}) with {::Example109::Post{@generated_relation_methods: singleton(::Example109::Post::GeneratedRelationMethods)}}"
+    : ivars: {}
+      classes:
+        "::Example109::Post":
           "@generated_relation_methods": singleton(::Example109::Post::GeneratedRelationMethods)
   Example109::Associations::Builder::Association.define_extensions:
     ? "(singleton(::Example109::Post), :comments) with {::Example109::Post{@_type_candidates_cache:
@@ -57876,6 +58328,22 @@ exits:
           "@_type_candidates_cache":
             class: "::Concurrent::Map[untyped, untyped]"
             ivars: {}
+          "@generated_relation_methods": singleton(::Example109::Post::GeneratedRelationMethods)
+    ? "(singleton(::Example109::Post), ::Example109::Reflection::HasManyReflection{@name:
+      :comments}) with {::Example109::Post{@_type_candidates_cache: ::Concurrent::Map[untyped,
+      untyped]{}, @generated_relation_methods: singleton(::Example109::Post::GeneratedRelationMethods)}}"
+    : ivars: {}
+      classes:
+        "::Example109::Post":
+          "@_type_candidates_cache":
+            class: "::Concurrent::Map[untyped, untyped]"
+            ivars: {}
+          "@generated_relation_methods": singleton(::Example109::Post::GeneratedRelationMethods)
+    ? "(singleton(::Example109::Post), ::Example109::Reflection::HasManyReflection{@name:
+      :comments}) with {::Example109::Post{@generated_relation_methods: singleton(::Example109::Post::GeneratedRelationMethods)}}"
+    : ivars: {}
+      classes:
+        "::Example109::Post":
           "@generated_relation_methods": singleton(::Example109::Post::GeneratedRelationMethods)
   Example109::Associations::Builder::CollectionAssociation.define_callback:
     ? '(singleton(::Example109::Post), (:before_add | :after_add | :before_remove
@@ -59964,6 +60432,112 @@ exits:
           "@lookups": "{  }"
         "::Thread":
           "@__rbs_infer__main": nil
+    ? "(singleton(::Example109::Post), ::Example109::Reflection::HasManyReflection{@name:
+      :comments}) on singleton(::Example109::Associations::Builder::HasMany) with
+      {::ActiveSupport::Inflector::Inflections{@__instance__: ::Concurrent::Map[untyped,
+      untyped]{}}, ::Example102::Locales{@fallback_chains: nil}, ::Example109::Post{@_type_candidates_cache:
+      ::Concurrent::Map[untyped, untyped]{}, @generated_relation_methods: singleton(::Example109::Post::GeneratedRelationMethods)},
+      ::Example117::Catalog{@lookups: {  }}, ::Example118::Catalog{@lookups: {  }},
+      ::Example121::Catalog{@lookups: {  }}, ::Example123::Catalog{@lookups: {  }},
+      ::Example13::Registry{@registry_instance: nil}, ::Thread{@__rbs_infer__main:
+      nil}}"
+    : ivars: {}
+      classes:
+        "::Example102::Locales":
+          "@fallback_chains": nil
+        "::Example117::Catalog":
+          "@lookups": "{  }"
+        "::Example118::Catalog":
+          "@lookups": "{  }"
+        "::Example121::Catalog":
+          "@lookups": "{  }"
+        "::Example123::Catalog":
+          "@lookups": "{  }"
+        "::Example13::Registry":
+          "@registry_instance": nil
+        "::ActiveSupport::Inflector::Inflections":
+          "@__instance__":
+            class: "::Concurrent::Map[untyped, untyped]"
+            ivars: {}
+        "::Thread":
+          "@__rbs_infer__main": nil
+        "::Example109::Post":
+          "@_type_candidates_cache":
+            class: "::Concurrent::Map[untyped, untyped]"
+            ivars: {}
+          "@generated_relation_methods": singleton(::Example109::Post::GeneratedRelationMethods)
+    ? "(singleton(::Example109::Post), ::Example109::Reflection::HasManyReflection{@name:
+      :comments}) on singleton(::Example109::Associations::Builder::HasMany) with
+      {::Example109::Post{@generated_relation_methods: singleton(::Example109::Post::GeneratedRelationMethods)},
+      ::Example117::Catalog{@lookups: {  }}, ::Example118::Catalog{@lookups: {  }},
+      ::Example121::Catalog{@lookups: {  }}, ::Example123::Catalog{@lookups: {  }},
+      ::Thread{@__rbs_infer__main: nil}}"
+    : ivars: {}
+      classes:
+        "::Example117::Catalog":
+          "@lookups": "{  }"
+        "::Example118::Catalog":
+          "@lookups": "{  }"
+        "::Example121::Catalog":
+          "@lookups": "{  }"
+        "::Example123::Catalog":
+          "@lookups": "{  }"
+        "::Thread":
+          "@__rbs_infer__main": nil
+        "::Example109::Post":
+          "@generated_relation_methods": singleton(::Example109::Post::GeneratedRelationMethods)
+    ? "(singleton(::Example109::Post), ::Example109::Reflection::HasManyReflection{@name:
+      :comments}) with {::ActiveSupport::Inflector::Inflections{@__instance__: ::Concurrent::Map[untyped,
+      untyped]{}}, ::Example102::Locales{@fallback_chains: nil}, ::Example109::Post{@_type_candidates_cache:
+      ::Concurrent::Map[untyped, untyped]{}, @generated_relation_methods: singleton(::Example109::Post::GeneratedRelationMethods)},
+      ::Example117::Catalog{@lookups: {  }}, ::Example118::Catalog{@lookups: {  }},
+      ::Example121::Catalog{@lookups: {  }}, ::Example123::Catalog{@lookups: {  }},
+      ::Example13::Registry{@registry_instance: nil}, ::Thread{@__rbs_infer__main:
+      nil}}"
+    : ivars: {}
+      classes:
+        "::Example102::Locales":
+          "@fallback_chains": nil
+        "::Example117::Catalog":
+          "@lookups": "{  }"
+        "::Example118::Catalog":
+          "@lookups": "{  }"
+        "::Example121::Catalog":
+          "@lookups": "{  }"
+        "::Example123::Catalog":
+          "@lookups": "{  }"
+        "::Example13::Registry":
+          "@registry_instance": nil
+        "::ActiveSupport::Inflector::Inflections":
+          "@__instance__":
+            class: "::Concurrent::Map[untyped, untyped]"
+            ivars: {}
+        "::Thread":
+          "@__rbs_infer__main": nil
+        "::Example109::Post":
+          "@_type_candidates_cache":
+            class: "::Concurrent::Map[untyped, untyped]"
+            ivars: {}
+          "@generated_relation_methods": singleton(::Example109::Post::GeneratedRelationMethods)
+    ? "(singleton(::Example109::Post), ::Example109::Reflection::HasManyReflection{@name:
+      :comments}) with {::Example109::Post{@generated_relation_methods: singleton(::Example109::Post::GeneratedRelationMethods)},
+      ::Example117::Catalog{@lookups: {  }}, ::Example118::Catalog{@lookups: {  }},
+      ::Example121::Catalog{@lookups: {  }}, ::Example123::Catalog{@lookups: {  }},
+      ::Thread{@__rbs_infer__main: nil}}"
+    : ivars: {}
+      classes:
+        "::Example117::Catalog":
+          "@lookups": "{  }"
+        "::Example118::Catalog":
+          "@lookups": "{  }"
+        "::Example121::Catalog":
+          "@lookups": "{  }"
+        "::Example123::Catalog":
+          "@lookups": "{  }"
+        "::Thread":
+          "@__rbs_infer__main": nil
+        "::Example109::Post":
+          "@generated_relation_methods": singleton(::Example109::Post::GeneratedRelationMethods)
   Example109::Associations::Builder::CollectionAssociation.define_extensions:
     ? '(singleton(::Example109::Post), :comments) on singleton(::Example109::Associations::Builder::HasMany)
       with {::ActiveSupport::Inflector::Inflections{@__instance__: ::Concurrent::Map[untyped,
@@ -62002,377 +62576,6 @@ exits:
             ivars: {}
         "::Thread":
           "@__rbs_infer__main": nil
-  Example109::Associations::CollectionProxy.create:
-    ? "(singleton(::Example109::Comment), ::Example109::Associations::HasManyAssociation{})
-      on singleton(::Example109::Associations::CollectionProxy) with {::Example109::Comment{@_type_candidates_cache:
-      ::Concurrent::Map[untyped, untyped]{@backend: {  }, @default_proc: nil}, @generated_relation_methods:
-      nil}, ::Example109::Post{@_type_candidates_cache: ::Concurrent::Map[untyped,
-      untyped]{@backend: {  }, @default_proc: nil}}}"
-    : ivars: {}
-      classes:
-        "::Example109::Comment":
-          "@_type_candidates_cache":
-            class: "::Concurrent::Map[untyped, untyped]"
-            ivars:
-              "@backend": "{  }"
-              "@default_proc": nil
-          "@generated_relation_methods": nil
-        "::Example109::Post":
-          "@_type_candidates_cache":
-            class: "::Concurrent::Map[untyped, untyped]"
-            ivars:
-              "@backend": "{  }"
-              "@default_proc": nil
-    ? '(singleton(::Example109::Comment), ::Example109::Associations::HasManyAssociation{})
-      on singleton(::Example109::Associations::CollectionProxy) with {::Example109::Comment{@_type_candidates_cache:
-      ::Concurrent::Map[untyped, untyped]{@backend: {  }, @default_proc: nil}, @generated_relation_methods:
-      nil}, ::Example109::Post{@_type_candidates_cache: ::Concurrent::Map[untyped,
-      untyped]{@backend: { "Comment" => untyped }, @default_proc: nil}}}'
-    : ivars: {}
-      classes:
-        "::Example109::Comment":
-          "@_type_candidates_cache":
-            class: "::Concurrent::Map[untyped, untyped]"
-            ivars:
-              "@backend": "{  }"
-              "@default_proc": nil
-          "@generated_relation_methods": nil
-        "::Example109::Post":
-          "@_type_candidates_cache":
-            class: "::Concurrent::Map[untyped, untyped]"
-            ivars:
-              "@backend": '{ "Comment" => untyped }'
-              "@default_proc": nil
-    ? '(singleton(::Example109::Comment), ::Example109::Associations::HasManyAssociation{})
-      on singleton(::Example109::Associations::CollectionProxy) with {::Example109::Comment{@generated_relation_methods:
-      nil}, ::Example109::Post{@_type_candidates_cache: ::Concurrent::Map[untyped,
-      untyped]{@backend: { "Comment" => ::String }, @default_proc: nil}}}'
-    : ivars: {}
-      classes:
-        "::Example109::Comment":
-          "@generated_relation_methods": nil
-        "::Example109::Post":
-          "@_type_candidates_cache":
-            class: "::Concurrent::Map[untyped, untyped]"
-            ivars:
-              "@backend": '{ "Comment" => ::String }'
-              "@default_proc": nil
-    ? "(singleton(::Example109::Comment), ::Example109::Associations::HasManyAssociation{})
-      on singleton(::Example109::Associations::CollectionProxy) with {::Example109::Comment{@generated_relation_methods:
-      nil}, ::Example109::Post{@_type_candidates_cache: ::Concurrent::Map[untyped,
-      untyped]{}}}"
-    : ivars: {}
-      classes:
-        "::Example109::Comment":
-          "@generated_relation_methods": nil
-        "::Example109::Post":
-          "@_type_candidates_cache":
-            class: "::Concurrent::Map[untyped, untyped]"
-            ivars: {}
-    ? "(singleton(::Example109::Comment), ::Example109::Associations::HasManyAssociation{})
-      with {::Example109::Comment{@_type_candidates_cache: ::Concurrent::Map[untyped,
-      untyped]{@backend: {  }, @default_proc: nil}, @generated_relation_methods: nil},
-      ::Example109::Post{@_type_candidates_cache: ::Concurrent::Map[untyped, untyped]{@backend:
-      {  }, @default_proc: nil}}}"
-    : ivars: {}
-      classes:
-        "::Example109::Comment":
-          "@_type_candidates_cache":
-            class: "::Concurrent::Map[untyped, untyped]"
-            ivars:
-              "@backend": "{  }"
-              "@default_proc": nil
-          "@generated_relation_methods": nil
-        "::Example109::Post":
-          "@_type_candidates_cache":
-            class: "::Concurrent::Map[untyped, untyped]"
-            ivars:
-              "@backend": "{  }"
-              "@default_proc": nil
-    ? '(singleton(::Example109::Comment), ::Example109::Associations::HasManyAssociation{})
-      with {::Example109::Comment{@_type_candidates_cache: ::Concurrent::Map[untyped,
-      untyped]{@backend: {  }, @default_proc: nil}, @generated_relation_methods: nil},
-      ::Example109::Post{@_type_candidates_cache: ::Concurrent::Map[untyped, untyped]{@backend:
-      { "Comment" => untyped }, @default_proc: nil}}}'
-    : ivars: {}
-      classes:
-        "::Example109::Comment":
-          "@_type_candidates_cache":
-            class: "::Concurrent::Map[untyped, untyped]"
-            ivars:
-              "@backend": "{  }"
-              "@default_proc": nil
-          "@generated_relation_methods": nil
-        "::Example109::Post":
-          "@_type_candidates_cache":
-            class: "::Concurrent::Map[untyped, untyped]"
-            ivars:
-              "@backend": '{ "Comment" => untyped }'
-              "@default_proc": nil
-    ? '(singleton(::Example109::Comment), ::Example109::Associations::HasManyAssociation{})
-      with {::Example109::Comment{@generated_relation_methods: nil}, ::Example109::Post{@_type_candidates_cache:
-      ::Concurrent::Map[untyped, untyped]{@backend: { "Comment" => ::String }, @default_proc:
-      nil}}}'
-    : ivars: {}
-      classes:
-        "::Example109::Comment":
-          "@generated_relation_methods": nil
-        "::Example109::Post":
-          "@_type_candidates_cache":
-            class: "::Concurrent::Map[untyped, untyped]"
-            ivars:
-              "@backend": '{ "Comment" => ::String }'
-              "@default_proc": nil
-    ? "(singleton(::Example109::Comment), ::Example109::Associations::HasManyAssociation{})
-      with {::Example109::Comment{@generated_relation_methods: nil}, ::Example109::Post{@_type_candidates_cache:
-      ::Concurrent::Map[untyped, untyped]{}}}"
-    : ivars: {}
-      classes:
-        "::Example109::Comment":
-          "@generated_relation_methods": nil
-        "::Example109::Post":
-          "@_type_candidates_cache":
-            class: "::Concurrent::Map[untyped, untyped]"
-            ivars: {}
-    ? "(singleton(::Example109::Comment), self) on singleton(::Example109::Associations::CollectionProxy)
-      with {::Example109::Comment{@_type_candidates_cache: ::Concurrent::Map[untyped,
-      untyped]{@backend: {  }, @default_proc: nil}, @generated_relation_methods: nil},
-      ::Example109::Post{@_type_candidates_cache: ::Concurrent::Map[untyped, untyped]{@backend:
-      {  }, @default_proc: nil}}}"
-    : ivars: {}
-      classes:
-        "::Example109::Comment":
-          "@_type_candidates_cache":
-            class: "::Concurrent::Map[untyped, untyped]"
-            ivars:
-              "@backend": "{  }"
-              "@default_proc": nil
-          "@generated_relation_methods": nil
-        "::Example109::Post":
-          "@_type_candidates_cache":
-            class: "::Concurrent::Map[untyped, untyped]"
-            ivars:
-              "@backend": "{  }"
-              "@default_proc": nil
-    ? '(singleton(::Example109::Comment), self) on singleton(::Example109::Associations::CollectionProxy)
-      with {::Example109::Comment{@generated_relation_methods: nil}, ::Example109::Post{@_type_candidates_cache:
-      ::Concurrent::Map[untyped, untyped]{@backend: { "Comment" => ::String }, @default_proc:
-      nil}}}'
-    : ivars: {}
-      classes:
-        "::Example109::Comment":
-          "@generated_relation_methods": nil
-        "::Example109::Post":
-          "@_type_candidates_cache":
-            class: "::Concurrent::Map[untyped, untyped]"
-            ivars:
-              "@backend": '{ "Comment" => ::String }'
-              "@default_proc": nil
-    ? "(singleton(::Example109::Comment), self) on singleton(::Example109::Associations::CollectionProxy)
-      with {::Example109::Comment{@generated_relation_methods: nil}, ::Example109::Post{@_type_candidates_cache:
-      ::Concurrent::Map[untyped, untyped]{}}}"
-    : ivars: {}
-      classes:
-        "::Example109::Comment":
-          "@generated_relation_methods": nil
-        "::Example109::Post":
-          "@_type_candidates_cache":
-            class: "::Concurrent::Map[untyped, untyped]"
-            ivars: {}
-    ? "(singleton(::Example109::Comment), self) with {::Example109::Comment{@_type_candidates_cache:
-      ::Concurrent::Map[untyped, untyped]{@backend: {  }, @default_proc: nil}, @generated_relation_methods:
-      nil}, ::Example109::Post{@_type_candidates_cache: ::Concurrent::Map[untyped,
-      untyped]{@backend: {  }, @default_proc: nil}}}"
-    : ivars: {}
-      classes:
-        "::Example109::Comment":
-          "@_type_candidates_cache":
-            class: "::Concurrent::Map[untyped, untyped]"
-            ivars:
-              "@backend": "{  }"
-              "@default_proc": nil
-          "@generated_relation_methods": nil
-        "::Example109::Post":
-          "@_type_candidates_cache":
-            class: "::Concurrent::Map[untyped, untyped]"
-            ivars:
-              "@backend": "{  }"
-              "@default_proc": nil
-    ? '(singleton(::Example109::Comment), self) with {::Example109::Comment{@_type_candidates_cache:
-      ::Concurrent::Map[untyped, untyped]{@backend: {  }, @default_proc: nil}, @generated_relation_methods:
-      nil}, ::Example109::Post{@_type_candidates_cache: ::Concurrent::Map[untyped,
-      untyped]{@backend: { "Comment" => untyped }, @default_proc: nil}}}'
-    : ivars: {}
-      classes:
-        "::Example109::Comment":
-          "@_type_candidates_cache":
-            class: "::Concurrent::Map[untyped, untyped]"
-            ivars:
-              "@backend": "{  }"
-              "@default_proc": nil
-          "@generated_relation_methods": nil
-        "::Example109::Post":
-          "@_type_candidates_cache":
-            class: "::Concurrent::Map[untyped, untyped]"
-            ivars:
-              "@backend": '{ "Comment" => untyped }'
-              "@default_proc": nil
-    ? '(singleton(::Example109::Comment), self) with {::Example109::Comment{@generated_relation_methods:
-      nil}, ::Example109::Post{@_type_candidates_cache: ::Concurrent::Map[untyped,
-      untyped]{@backend: { "Comment" => ::String }, @default_proc: nil}}}'
-    : ivars: {}
-      classes:
-        "::Example109::Comment":
-          "@generated_relation_methods": nil
-        "::Example109::Post":
-          "@_type_candidates_cache":
-            class: "::Concurrent::Map[untyped, untyped]"
-            ivars:
-              "@backend": '{ "Comment" => ::String }'
-              "@default_proc": nil
-    ? "(singleton(::Example109::Comment), self) with {::Example109::Comment{@generated_relation_methods:
-      nil}, ::Example109::Post{@_type_candidates_cache: ::Concurrent::Map[untyped,
-      untyped]{}}}"
-    : ivars: {}
-      classes:
-        "::Example109::Comment":
-          "@generated_relation_methods": nil
-        "::Example109::Post":
-          "@_type_candidates_cache":
-            class: "::Concurrent::Map[untyped, untyped]"
-            ivars: {}
-  Example109::Associations::CollectionProxy.new:
-    ? "(singleton(::Example109::Comment), ::Example109::Associations::HasManyAssociation)
-      with {::Example109::Comment{@_type_candidates_cache: ::Concurrent::Map[untyped,
-      untyped]{@backend: {  }, @default_proc: nil}, @generated_relation_methods: nil},
-      ::Example109::Post{@_type_candidates_cache: ::Concurrent::Map[untyped, untyped]{@backend:
-      {  }, @default_proc: nil}}}"
-    : ivars: {}
-      classes:
-        "::Example109::Comment":
-          "@_type_candidates_cache":
-            class: "::Concurrent::Map[untyped, untyped]"
-            ivars:
-              "@backend": "{  }"
-              "@default_proc": nil
-          "@generated_relation_methods": nil
-        "::Example109::Post":
-          "@_type_candidates_cache":
-            class: "::Concurrent::Map[untyped, untyped]"
-            ivars:
-              "@backend": "{  }"
-              "@default_proc": nil
-    ? "(singleton(::Example109::Comment), ::Example109::Associations::HasManyAssociation)
-      with {::Example109::Comment{@generated_relation_methods: nil}, ::Example109::Post{@_type_candidates_cache:
-      ::Concurrent::Map[untyped, untyped]{}}}"
-    : ivars: {}
-      classes:
-        "::Example109::Comment":
-          "@generated_relation_methods": nil
-        "::Example109::Post":
-          "@_type_candidates_cache":
-            class: "::Concurrent::Map[untyped, untyped]"
-            ivars: {}
-    ? "(singleton(::Example109::Comment), ::Example109::Associations::HasManyAssociation{})
-      with {::Example109::Comment{@_type_candidates_cache: ::Concurrent::Map[untyped,
-      untyped]{@backend: {  }, @default_proc: nil}, @generated_relation_methods: nil},
-      ::Example109::Post{@_type_candidates_cache: ::Concurrent::Map[untyped, untyped]{@backend:
-      {  }, @default_proc: nil}}}"
-    : ivars: {}
-      classes:
-        "::Example109::Comment":
-          "@_type_candidates_cache":
-            class: "::Concurrent::Map[untyped, untyped]"
-            ivars:
-              "@backend": "{  }"
-              "@default_proc": nil
-          "@generated_relation_methods": nil
-        "::Example109::Post":
-          "@_type_candidates_cache":
-            class: "::Concurrent::Map[untyped, untyped]"
-            ivars:
-              "@backend": "{  }"
-              "@default_proc": nil
-    ? '(singleton(::Example109::Comment), ::Example109::Associations::HasManyAssociation{})
-      with {::Example109::Comment{@_type_candidates_cache: ::Concurrent::Map[untyped,
-      untyped]{@backend: {  }, @default_proc: nil}, @generated_relation_methods: nil},
-      ::Example109::Post{@_type_candidates_cache: ::Concurrent::Map[untyped, untyped]{@backend:
-      { "Comment" => untyped }, @default_proc: nil}}}'
-    : ivars: {}
-      classes:
-        "::Example109::Comment":
-          "@_type_candidates_cache":
-            class: "::Concurrent::Map[untyped, untyped]"
-            ivars:
-              "@backend": "{  }"
-              "@default_proc": nil
-          "@generated_relation_methods": nil
-        "::Example109::Post":
-          "@_type_candidates_cache":
-            class: "::Concurrent::Map[untyped, untyped]"
-            ivars:
-              "@backend": '{ "Comment" => untyped }'
-              "@default_proc": nil
-    ? '(singleton(::Example109::Comment), ::Example109::Associations::HasManyAssociation{})
-      with {::Example109::Comment{@generated_relation_methods: nil}, ::Example109::Post{@_type_candidates_cache:
-      ::Concurrent::Map[untyped, untyped]{@backend: { "Comment" => ::String }, @default_proc:
-      nil}}}'
-    : ivars: {}
-      classes:
-        "::Example109::Comment":
-          "@generated_relation_methods": nil
-        "::Example109::Post":
-          "@_type_candidates_cache":
-            class: "::Concurrent::Map[untyped, untyped]"
-            ivars:
-              "@backend": '{ "Comment" => ::String }'
-              "@default_proc": nil
-    ? "(singleton(::Example109::Comment), ::Example109::Associations::HasManyAssociation{})
-      with {::Example109::Comment{@generated_relation_methods: nil}, ::Example109::Post{@_type_candidates_cache:
-      ::Concurrent::Map[untyped, untyped]{}}}"
-    : ivars: {}
-      classes:
-        "::Example109::Comment":
-          "@generated_relation_methods": nil
-        "::Example109::Post":
-          "@_type_candidates_cache":
-            class: "::Concurrent::Map[untyped, untyped]"
-            ivars: {}
-    ? "(singleton(::Example109::Comment), self) with {::Example109::Comment{@_type_candidates_cache:
-      ::Concurrent::Map[untyped, untyped]{@backend: {  }, @default_proc: nil}, @generated_relation_methods:
-      nil}}"
-    : ivars: {}
-      classes:
-        "::Example109::Comment":
-          "@_type_candidates_cache":
-            class: "::Concurrent::Map[untyped, untyped]"
-            ivars:
-              "@backend": "{  }"
-              "@default_proc": nil
-          "@generated_relation_methods": nil
-    "(singleton(::Example109::Comment), self) with {::Example109::Comment{@generated_relation_methods: nil}}":
-      ivars: {}
-      classes:
-        "::Example109::Comment":
-          "@generated_relation_methods": nil
-    ? "(singleton(::Example109::Comment), singleton(::Example109::Associations::CollectionProxy))
-      with {::Example109::Comment{@_type_candidates_cache: ::Concurrent::Map[untyped,
-      untyped]{@backend: {  }, @default_proc: nil}, @generated_relation_methods: nil}}"
-    : ivars: {}
-      classes:
-        "::Example109::Comment":
-          "@_type_candidates_cache":
-            class: "::Concurrent::Map[untyped, untyped]"
-            ivars:
-              "@backend": "{  }"
-              "@default_proc": nil
-          "@generated_relation_methods": nil
-    ? "(singleton(::Example109::Comment), singleton(::Example109::Associations::CollectionProxy))
-      with {::Example109::Comment{@generated_relation_methods: nil}}"
-    : ivars: {}
-      classes:
-        "::Example109::Comment":
-          "@generated_relation_methods": nil
   Example109::Associations::HasManyAssociation#ids_reader:
     ? "() with {::Example109::Comment{@_type_candidates_cache: ::Concurrent::Map[untyped,
       untyped]{@backend: {  }, @default_proc: nil}, @generated_relation_methods: nil},
@@ -62820,6 +63023,25 @@ exits:
     ? "({ :comments => ::Example109::Reflection::HasManyReflection{@association_foreign_key:
       nil, @association_primary_key: nil, @class_name: nil, @counter_cache_column:
       nil, @foreign_key: nil, @foreign_type: nil, @inverse_of: nil, @inverse_which_updates_counter_cache:
+      nil, @inverse_which_updates_counter_cache_defined: ::FalseClass, @join_table:
+      nil, @klass: nil, @name: ::Symbol, @options: {  }, @type: nil} }) with {@_type_candidates_cache:
+      ::Concurrent::Map[untyped, untyped]{}, @generated_relation_methods: singleton(::Example109::Post::GeneratedRelationMethods),
+      ::Example109::Post{@_type_candidates_cache: ::Concurrent::Map[untyped, untyped]{},
+      @generated_relation_methods: singleton(::Example109::Post::GeneratedRelationMethods)}}"
+    : ivars:
+        "@_type_candidates_cache":
+          class: "::Concurrent::Map[untyped, untyped]"
+          ivars: {}
+        "@generated_relation_methods": singleton(::Example109::Post::GeneratedRelationMethods)
+      classes:
+        "::Example109::Post":
+          "@_type_candidates_cache":
+            class: "::Concurrent::Map[untyped, untyped]"
+            ivars: {}
+          "@generated_relation_methods": singleton(::Example109::Post::GeneratedRelationMethods)
+    ? "({ :comments => ::Example109::Reflection::HasManyReflection{@association_foreign_key:
+      nil, @association_primary_key: nil, @class_name: nil, @counter_cache_column:
+      nil, @foreign_key: nil, @foreign_type: nil, @inverse_of: nil, @inverse_which_updates_counter_cache:
       nil, @inverse_which_updates_counter_cache_defined: false, @join_table: nil,
       @klass: nil, @name: :comments, @options: {  }, @type: nil} }) with {@_type_candidates_cache:
       ::Concurrent::Map[untyped, untyped]{@backend: {  }, @default_proc: nil}, @generated_relation_methods:
@@ -62890,6 +63112,29 @@ exits:
           "@_type_candidates_cache":
             class: "::Concurrent::Map[untyped, untyped]"
             ivars: {}
+          "@generated_relation_methods": singleton(::Example109::Post::GeneratedRelationMethods)
+    ? "({ :comments => ::Example109::Reflection::HasManyReflection{@name: ::Symbol}
+      }) with {@_type_candidates_cache: ::Concurrent::Map[untyped, untyped]{}, @generated_relation_methods:
+      singleton(::Example109::Post::GeneratedRelationMethods), ::Example109::Post{@_type_candidates_cache:
+      ::Concurrent::Map[untyped, untyped]{}, @generated_relation_methods: singleton(::Example109::Post::GeneratedRelationMethods)}}"
+    : ivars:
+        "@_type_candidates_cache":
+          class: "::Concurrent::Map[untyped, untyped]"
+          ivars: {}
+        "@generated_relation_methods": singleton(::Example109::Post::GeneratedRelationMethods)
+      classes:
+        "::Example109::Post":
+          "@_type_candidates_cache":
+            class: "::Concurrent::Map[untyped, untyped]"
+            ivars: {}
+          "@generated_relation_methods": singleton(::Example109::Post::GeneratedRelationMethods)
+    ? "({ :comments => ::Example109::Reflection::HasManyReflection{@name: :comments}
+      }) with {@generated_relation_methods: singleton(::Example109::Post::GeneratedRelationMethods),
+      ::Example109::Post{@generated_relation_methods: singleton(::Example109::Post::GeneratedRelationMethods)}}"
+    : ivars:
+        "@generated_relation_methods": singleton(::Example109::Post::GeneratedRelationMethods)
+      classes:
+        "::Example109::Post":
           "@generated_relation_methods": singleton(::Example109::Post::GeneratedRelationMethods)
   Example109::Base.__class_attr_pluralize_table_names:
     ? "() with {@_type_candidates_cache: ::Concurrent::Map[untyped, untyped]{@backend:
@@ -63021,6 +63266,25 @@ exits:
     ? "({ :comments => ::Example109::Reflection::HasManyReflection{@association_foreign_key:
       nil, @association_primary_key: nil, @class_name: nil, @counter_cache_column:
       nil, @foreign_key: nil, @foreign_type: nil, @inverse_of: nil, @inverse_which_updates_counter_cache:
+      nil, @inverse_which_updates_counter_cache_defined: ::FalseClass, @join_table:
+      nil, @klass: nil, @name: ::Symbol, @options: {  }, @type: nil} }) on singleton(::Example109::Post)
+      with {@_type_candidates_cache: ::Concurrent::Map[untyped, untyped]{}, @generated_relation_methods:
+      singleton(::Example109::Post::GeneratedRelationMethods)}"
+    : ivars:
+        "@_type_candidates_cache":
+          class: "::Concurrent::Map[untyped, untyped]"
+          ivars: {}
+        "@generated_relation_methods": singleton(::Example109::Post::GeneratedRelationMethods)
+    ? "({ :comments => ::Example109::Reflection::HasManyReflection{@association_foreign_key:
+      nil, @association_primary_key: nil, @class_name: nil, @counter_cache_column:
+      nil, @foreign_key: nil, @foreign_type: nil, @inverse_of: nil, @inverse_which_updates_counter_cache:
+      nil, @inverse_which_updates_counter_cache_defined: ::FalseClass, @join_table:
+      nil, @klass: nil, @name: ::Symbol, @options: {  }, @type: nil} }) with {@_type_candidates_cache:
+      ::Concurrent::Map[untyped, untyped]{}, @generated_relation_methods: singleton(::Example109::Post::GeneratedRelationMethods)}"
+    : ivars: {}
+    ? "({ :comments => ::Example109::Reflection::HasManyReflection{@association_foreign_key:
+      nil, @association_primary_key: nil, @class_name: nil, @counter_cache_column:
+      nil, @foreign_key: nil, @foreign_type: nil, @inverse_of: nil, @inverse_which_updates_counter_cache:
       nil, @inverse_which_updates_counter_cache_defined: false, @join_table: nil,
       @klass: nil, @name: :comments, @options: {  }, @type: nil} }) on singleton(::Example109::Post)
       with {@_type_candidates_cache: ::Concurrent::Map[untyped, untyped]{@backend:
@@ -63092,6 +63356,25 @@ exits:
       nil, @inverse_which_updates_counter_cache_defined: false, @join_table: nil,
       @klass: nil, @name: :comments, @options: {  }} }) with {@_type_candidates_cache:
       ::Concurrent::Map[untyped, untyped]{}, @generated_relation_methods: singleton(::Example109::Post::GeneratedRelationMethods)}"
+    : ivars: {}
+    ? "({ :comments => ::Example109::Reflection::HasManyReflection{@name: ::Symbol}
+      }) on singleton(::Example109::Post) with {@_type_candidates_cache: ::Concurrent::Map[untyped,
+      untyped]{}, @generated_relation_methods: singleton(::Example109::Post::GeneratedRelationMethods)}"
+    : ivars:
+        "@_type_candidates_cache":
+          class: "::Concurrent::Map[untyped, untyped]"
+          ivars: {}
+        "@generated_relation_methods": singleton(::Example109::Post::GeneratedRelationMethods)
+    ? "({ :comments => ::Example109::Reflection::HasManyReflection{@name: ::Symbol}
+      }) with {@_type_candidates_cache: ::Concurrent::Map[untyped, untyped]{}, @generated_relation_methods:
+      singleton(::Example109::Post::GeneratedRelationMethods)}"
+    : ivars: {}
+    ? "({ :comments => ::Example109::Reflection::HasManyReflection{@name: :comments}
+      }) on singleton(::Example109::Post) with {@generated_relation_methods: singleton(::Example109::Post::GeneratedRelationMethods)}"
+    : ivars:
+        "@generated_relation_methods": singleton(::Example109::Post::GeneratedRelationMethods)
+    ? "({ :comments => ::Example109::Reflection::HasManyReflection{@name: :comments}
+      }) with {@generated_relation_methods: singleton(::Example109::Post::GeneratedRelationMethods)}"
     : ivars: {}
   Example109::Base.compute_type:
     ? '("::Comment") on singleton(::Example109::Post) with {@_type_candidates_cache:
@@ -63402,6 +63685,271 @@ exits:
       ivars: {}
     "() with {@generated_relation_methods: nil}":
       ivars: {}
+  Example109::Delegation::ClassMethods#create:
+    ? "(singleton(::Example109::Comment), ::Example109::Associations::HasManyAssociation{},
+      **{  }) on singleton(::Example109::Associations::CollectionProxy) with {::Example109::Comment{@_type_candidates_cache:
+      ::Concurrent::Map[untyped, untyped]{@backend: {  }, @default_proc: nil}, @generated_relation_methods:
+      nil}, ::Example109::Post{@_type_candidates_cache: ::Concurrent::Map[untyped,
+      untyped]{@backend: {  }, @default_proc: nil}}}"
+    : ivars: {}
+      classes:
+        "::Example109::Comment":
+          "@_type_candidates_cache":
+            class: "::Concurrent::Map[untyped, untyped]"
+            ivars:
+              "@backend": "{  }"
+              "@default_proc": nil
+          "@generated_relation_methods": nil
+        "::Example109::Post":
+          "@_type_candidates_cache":
+            class: "::Concurrent::Map[untyped, untyped]"
+            ivars:
+              "@backend": "{  }"
+              "@default_proc": nil
+    ? '(singleton(::Example109::Comment), ::Example109::Associations::HasManyAssociation{},
+      **{  }) on singleton(::Example109::Associations::CollectionProxy) with {::Example109::Comment{@_type_candidates_cache:
+      ::Concurrent::Map[untyped, untyped]{@backend: {  }, @default_proc: nil}, @generated_relation_methods:
+      nil}, ::Example109::Post{@_type_candidates_cache: ::Concurrent::Map[untyped,
+      untyped]{@backend: { "Comment" => untyped }, @default_proc: nil}}}'
+    : ivars: {}
+      classes:
+        "::Example109::Comment":
+          "@_type_candidates_cache":
+            class: "::Concurrent::Map[untyped, untyped]"
+            ivars:
+              "@backend": "{  }"
+              "@default_proc": nil
+          "@generated_relation_methods": nil
+        "::Example109::Post":
+          "@_type_candidates_cache":
+            class: "::Concurrent::Map[untyped, untyped]"
+            ivars:
+              "@backend": '{ "Comment" => untyped }'
+              "@default_proc": nil
+    ? '(singleton(::Example109::Comment), ::Example109::Associations::HasManyAssociation{},
+      **{  }) on singleton(::Example109::Associations::CollectionProxy) with {::Example109::Comment{@generated_relation_methods:
+      nil}, ::Example109::Post{@_type_candidates_cache: ::Concurrent::Map[untyped,
+      untyped]{@backend: { "Comment" => ::String }, @default_proc: nil}}}'
+    : ivars: {}
+      classes:
+        "::Example109::Comment":
+          "@generated_relation_methods": nil
+        "::Example109::Post":
+          "@_type_candidates_cache":
+            class: "::Concurrent::Map[untyped, untyped]"
+            ivars:
+              "@backend": '{ "Comment" => ::String }'
+              "@default_proc": nil
+    ? "(singleton(::Example109::Comment), ::Example109::Associations::HasManyAssociation{},
+      **{  }) on singleton(::Example109::Associations::CollectionProxy) with {::Example109::Comment{@generated_relation_methods:
+      nil}, ::Example109::Post{@_type_candidates_cache: ::Concurrent::Map[untyped,
+      untyped]{}}}"
+    : ivars: {}
+      classes:
+        "::Example109::Comment":
+          "@generated_relation_methods": nil
+        "::Example109::Post":
+          "@_type_candidates_cache":
+            class: "::Concurrent::Map[untyped, untyped]"
+            ivars: {}
+    ? "(singleton(::Example109::Comment), ::Example109::Associations::HasManyAssociation{},
+      **{  }) with {::Example109::Comment{@_type_candidates_cache: ::Concurrent::Map[untyped,
+      untyped]{@backend: {  }, @default_proc: nil}, @generated_relation_methods: nil},
+      ::Example109::Post{@_type_candidates_cache: ::Concurrent::Map[untyped, untyped]{@backend:
+      {  }, @default_proc: nil}}}"
+    : ivars: {}
+      classes:
+        "::Example109::Comment":
+          "@_type_candidates_cache":
+            class: "::Concurrent::Map[untyped, untyped]"
+            ivars:
+              "@backend": "{  }"
+              "@default_proc": nil
+          "@generated_relation_methods": nil
+        "::Example109::Post":
+          "@_type_candidates_cache":
+            class: "::Concurrent::Map[untyped, untyped]"
+            ivars:
+              "@backend": "{  }"
+              "@default_proc": nil
+    ? '(singleton(::Example109::Comment), ::Example109::Associations::HasManyAssociation{},
+      **{  }) with {::Example109::Comment{@_type_candidates_cache: ::Concurrent::Map[untyped,
+      untyped]{@backend: {  }, @default_proc: nil}, @generated_relation_methods: nil},
+      ::Example109::Post{@_type_candidates_cache: ::Concurrent::Map[untyped, untyped]{@backend:
+      { "Comment" => untyped }, @default_proc: nil}}}'
+    : ivars: {}
+      classes:
+        "::Example109::Comment":
+          "@_type_candidates_cache":
+            class: "::Concurrent::Map[untyped, untyped]"
+            ivars:
+              "@backend": "{  }"
+              "@default_proc": nil
+          "@generated_relation_methods": nil
+        "::Example109::Post":
+          "@_type_candidates_cache":
+            class: "::Concurrent::Map[untyped, untyped]"
+            ivars:
+              "@backend": '{ "Comment" => untyped }'
+              "@default_proc": nil
+    ? '(singleton(::Example109::Comment), ::Example109::Associations::HasManyAssociation{},
+      **{  }) with {::Example109::Comment{@generated_relation_methods: nil}, ::Example109::Post{@_type_candidates_cache:
+      ::Concurrent::Map[untyped, untyped]{@backend: { "Comment" => ::String }, @default_proc:
+      nil}}}'
+    : ivars: {}
+      classes:
+        "::Example109::Comment":
+          "@generated_relation_methods": nil
+        "::Example109::Post":
+          "@_type_candidates_cache":
+            class: "::Concurrent::Map[untyped, untyped]"
+            ivars:
+              "@backend": '{ "Comment" => ::String }'
+              "@default_proc": nil
+    ? "(singleton(::Example109::Comment), ::Example109::Associations::HasManyAssociation{},
+      **{  }) with {::Example109::Comment{@generated_relation_methods: nil}, ::Example109::Post{@_type_candidates_cache:
+      ::Concurrent::Map[untyped, untyped]{}}}"
+    : ivars: {}
+      classes:
+        "::Example109::Comment":
+          "@generated_relation_methods": nil
+        "::Example109::Post":
+          "@_type_candidates_cache":
+            class: "::Concurrent::Map[untyped, untyped]"
+            ivars: {}
+    ? "(singleton(::Example109::Comment), self, **{  }) on singleton(::Example109::Associations::CollectionProxy)
+      with {::Example109::Comment{@_type_candidates_cache: ::Concurrent::Map[untyped,
+      untyped]{@backend: {  }, @default_proc: nil}, @generated_relation_methods: nil},
+      ::Example109::Post{@_type_candidates_cache: ::Concurrent::Map[untyped, untyped]{@backend:
+      {  }, @default_proc: nil}}}"
+    : ivars: {}
+      classes:
+        "::Example109::Comment":
+          "@_type_candidates_cache":
+            class: "::Concurrent::Map[untyped, untyped]"
+            ivars:
+              "@backend": "{  }"
+              "@default_proc": nil
+          "@generated_relation_methods": nil
+        "::Example109::Post":
+          "@_type_candidates_cache":
+            class: "::Concurrent::Map[untyped, untyped]"
+            ivars:
+              "@backend": "{  }"
+              "@default_proc": nil
+    ? '(singleton(::Example109::Comment), self, **{  }) on singleton(::Example109::Associations::CollectionProxy)
+      with {::Example109::Comment{@generated_relation_methods: nil}, ::Example109::Post{@_type_candidates_cache:
+      ::Concurrent::Map[untyped, untyped]{@backend: { "Comment" => ::String }, @default_proc:
+      nil}}}'
+    : ivars: {}
+      classes:
+        "::Example109::Comment":
+          "@generated_relation_methods": nil
+        "::Example109::Post":
+          "@_type_candidates_cache":
+            class: "::Concurrent::Map[untyped, untyped]"
+            ivars:
+              "@backend": '{ "Comment" => ::String }'
+              "@default_proc": nil
+    ? "(singleton(::Example109::Comment), self, **{  }) on singleton(::Example109::Associations::CollectionProxy)
+      with {::Example109::Comment{@generated_relation_methods: nil}, ::Example109::Post{@_type_candidates_cache:
+      ::Concurrent::Map[untyped, untyped]{}}}"
+    : ivars: {}
+      classes:
+        "::Example109::Comment":
+          "@generated_relation_methods": nil
+        "::Example109::Post":
+          "@_type_candidates_cache":
+            class: "::Concurrent::Map[untyped, untyped]"
+            ivars: {}
+    ? "(singleton(::Example109::Comment), self, **{  }) with {::Example109::Comment{@_type_candidates_cache:
+      ::Concurrent::Map[untyped, untyped]{@backend: {  }, @default_proc: nil}, @generated_relation_methods:
+      nil}, ::Example109::Post{@_type_candidates_cache: ::Concurrent::Map[untyped,
+      untyped]{@backend: {  }, @default_proc: nil}}}"
+    : ivars: {}
+      classes:
+        "::Example109::Comment":
+          "@_type_candidates_cache":
+            class: "::Concurrent::Map[untyped, untyped]"
+            ivars:
+              "@backend": "{  }"
+              "@default_proc": nil
+          "@generated_relation_methods": nil
+        "::Example109::Post":
+          "@_type_candidates_cache":
+            class: "::Concurrent::Map[untyped, untyped]"
+            ivars:
+              "@backend": "{  }"
+              "@default_proc": nil
+    ? '(singleton(::Example109::Comment), self, **{  }) with {::Example109::Comment{@_type_candidates_cache:
+      ::Concurrent::Map[untyped, untyped]{@backend: {  }, @default_proc: nil}, @generated_relation_methods:
+      nil}, ::Example109::Post{@_type_candidates_cache: ::Concurrent::Map[untyped,
+      untyped]{@backend: { "Comment" => untyped }, @default_proc: nil}}}'
+    : ivars: {}
+      classes:
+        "::Example109::Comment":
+          "@_type_candidates_cache":
+            class: "::Concurrent::Map[untyped, untyped]"
+            ivars:
+              "@backend": "{  }"
+              "@default_proc": nil
+          "@generated_relation_methods": nil
+        "::Example109::Post":
+          "@_type_candidates_cache":
+            class: "::Concurrent::Map[untyped, untyped]"
+            ivars:
+              "@backend": '{ "Comment" => untyped }'
+              "@default_proc": nil
+    ? '(singleton(::Example109::Comment), self, **{  }) with {::Example109::Comment{@generated_relation_methods:
+      nil}, ::Example109::Post{@_type_candidates_cache: ::Concurrent::Map[untyped,
+      untyped]{@backend: { "Comment" => ::String }, @default_proc: nil}}}'
+    : ivars: {}
+      classes:
+        "::Example109::Comment":
+          "@generated_relation_methods": nil
+        "::Example109::Post":
+          "@_type_candidates_cache":
+            class: "::Concurrent::Map[untyped, untyped]"
+            ivars:
+              "@backend": '{ "Comment" => ::String }'
+              "@default_proc": nil
+    ? "(singleton(::Example109::Comment), self, **{  }) with {::Example109::Comment{@generated_relation_methods:
+      nil}, ::Example109::Post{@_type_candidates_cache: ::Concurrent::Map[untyped,
+      untyped]{}}}"
+    : ivars: {}
+      classes:
+        "::Example109::Comment":
+          "@generated_relation_methods": nil
+        "::Example109::Post":
+          "@_type_candidates_cache":
+            class: "::Concurrent::Map[untyped, untyped]"
+            ivars: {}
+  Example109::Delegation::DelegateCache#inherited:
+    "(singleton(::Example109::Comment)) with {::Example109::Comment{@generated_relation_methods: nil}}":
+      ivars: {}
+      classes:
+        "::Example109::Comment":
+          "@generated_relation_methods": nil
+    "(singleton(::Example109::Post)) with {::Example109::Post{@generated_relation_methods: nil}}":
+      ivars: {}
+      classes:
+        "::Example109::Post":
+          "@generated_relation_methods": nil
+    "(untyped) with {::Thread{@__rbs_infer__main: nil}}":
+      ivars: {}
+      classes:
+        "::Thread":
+          "@__rbs_infer__main": nil
+  Example109::Delegation::DelegateCache#initialize_relation_delegate_cache:
+    "() on singleton(::Example109::Comment) with {@generated_relation_methods: nil}":
+      ivars:
+        "@generated_relation_methods": nil
+    "() on singleton(::Example109::Post) with {@generated_relation_methods: nil}":
+      ivars:
+        "@generated_relation_methods": nil
+    "() with {@generated_relation_methods: nil}":
+      ivars:
+        "@generated_relation_methods": nil
   Example109::Post.__class_attr__reflections:
     ? "() with {@_type_candidates_cache: ::Concurrent::Map[untyped, untyped]{@backend:
       {  }, @default_proc: nil}, @generated_relation_methods: singleton(::Example109::Post::GeneratedRelationMethods)}"
@@ -63506,6 +64054,25 @@ exits:
     ? "({ :comments => ::Example109::Reflection::HasManyReflection{@association_foreign_key:
       nil, @association_primary_key: nil, @class_name: nil, @counter_cache_column:
       nil, @foreign_key: nil, @foreign_type: nil, @inverse_of: nil, @inverse_which_updates_counter_cache:
+      nil, @inverse_which_updates_counter_cache_defined: ::FalseClass, @join_table:
+      nil, @klass: nil, @name: ::Symbol, @options: {  }, @type: nil} }) with {@_type_candidates_cache:
+      ::Concurrent::Map[untyped, untyped]{}, @generated_relation_methods: singleton(::Example109::Post::GeneratedRelationMethods),
+      ::Example109::Post{@_type_candidates_cache: ::Concurrent::Map[untyped, untyped]{},
+      @generated_relation_methods: singleton(::Example109::Post::GeneratedRelationMethods)}}"
+    : ivars:
+        "@_type_candidates_cache":
+          class: "::Concurrent::Map[untyped, untyped]"
+          ivars: {}
+        "@generated_relation_methods": singleton(::Example109::Post::GeneratedRelationMethods)
+      classes:
+        "::Example109::Post":
+          "@_type_candidates_cache":
+            class: "::Concurrent::Map[untyped, untyped]"
+            ivars: {}
+          "@generated_relation_methods": singleton(::Example109::Post::GeneratedRelationMethods)
+    ? "({ :comments => ::Example109::Reflection::HasManyReflection{@association_foreign_key:
+      nil, @association_primary_key: nil, @class_name: nil, @counter_cache_column:
+      nil, @foreign_key: nil, @foreign_type: nil, @inverse_of: nil, @inverse_which_updates_counter_cache:
       nil, @inverse_which_updates_counter_cache_defined: false, @join_table: nil,
       @klass: nil, @name: :comments, @options: {  }, @type: nil} }) with {@_type_candidates_cache:
       ::Concurrent::Map[untyped, untyped]{@backend: {  }, @default_proc: nil}, @generated_relation_methods:
@@ -63576,6 +64143,29 @@ exits:
           "@_type_candidates_cache":
             class: "::Concurrent::Map[untyped, untyped]"
             ivars: {}
+          "@generated_relation_methods": singleton(::Example109::Post::GeneratedRelationMethods)
+    ? "({ :comments => ::Example109::Reflection::HasManyReflection{@name: ::Symbol}
+      }) with {@_type_candidates_cache: ::Concurrent::Map[untyped, untyped]{}, @generated_relation_methods:
+      singleton(::Example109::Post::GeneratedRelationMethods), ::Example109::Post{@_type_candidates_cache:
+      ::Concurrent::Map[untyped, untyped]{}, @generated_relation_methods: singleton(::Example109::Post::GeneratedRelationMethods)}}"
+    : ivars:
+        "@_type_candidates_cache":
+          class: "::Concurrent::Map[untyped, untyped]"
+          ivars: {}
+        "@generated_relation_methods": singleton(::Example109::Post::GeneratedRelationMethods)
+      classes:
+        "::Example109::Post":
+          "@_type_candidates_cache":
+            class: "::Concurrent::Map[untyped, untyped]"
+            ivars: {}
+          "@generated_relation_methods": singleton(::Example109::Post::GeneratedRelationMethods)
+    ? "({ :comments => ::Example109::Reflection::HasManyReflection{@name: :comments}
+      }) with {@generated_relation_methods: singleton(::Example109::Post::GeneratedRelationMethods),
+      ::Example109::Post{@generated_relation_methods: singleton(::Example109::Post::GeneratedRelationMethods)}}"
+    : ivars:
+        "@generated_relation_methods": singleton(::Example109::Post::GeneratedRelationMethods)
+      classes:
+        "::Example109::Post":
           "@generated_relation_methods": singleton(::Example109::Post::GeneratedRelationMethods)
   Example109::Post::GeneratedRelationMethods#comments:
     ? '() on ::Example109::Post with {@association_cache: {  }, ::ActiveSupport::Inflector::Inflections{@__instance__:
@@ -63896,6 +64486,19 @@ exits:
     ? "(singleton(::Example109::Post), :comments, ::Example109::Reflection::HasManyReflection{@association_foreign_key:
       nil, @association_primary_key: nil, @class_name: nil, @counter_cache_column:
       nil, @foreign_key: nil, @foreign_type: nil, @inverse_of: nil, @inverse_which_updates_counter_cache:
+      nil, @inverse_which_updates_counter_cache_defined: ::FalseClass, @join_table:
+      nil, @klass: nil, @name: ::Symbol, @options: {  }, @type: nil}) with {::Example109::Post{@_type_candidates_cache:
+      ::Concurrent::Map[untyped, untyped]{}, @generated_relation_methods: singleton(::Example109::Post::GeneratedRelationMethods)}}"
+    : ivars: {}
+      classes:
+        "::Example109::Post":
+          "@_type_candidates_cache":
+            class: "::Concurrent::Map[untyped, untyped]"
+            ivars: {}
+          "@generated_relation_methods": singleton(::Example109::Post::GeneratedRelationMethods)
+    ? "(singleton(::Example109::Post), :comments, ::Example109::Reflection::HasManyReflection{@association_foreign_key:
+      nil, @association_primary_key: nil, @class_name: nil, @counter_cache_column:
+      nil, @foreign_key: nil, @foreign_type: nil, @inverse_of: nil, @inverse_which_updates_counter_cache:
       nil, @inverse_which_updates_counter_cache_defined: false, @join_table: nil,
       @klass: nil, @name: :comments, @options: {  }, @type: nil}) with {::Example109::Post{@_type_candidates_cache:
       ::Concurrent::Map[untyped, untyped]{@backend: {  }, @default_proc: nil}, @generated_relation_methods:
@@ -63944,6 +64547,22 @@ exits:
           "@_type_candidates_cache":
             class: "::Concurrent::Map[untyped, untyped]"
             ivars: {}
+          "@generated_relation_methods": singleton(::Example109::Post::GeneratedRelationMethods)
+    ? "(singleton(::Example109::Post), :comments, ::Example109::Reflection::HasManyReflection{@name:
+      ::Symbol}) with {::Example109::Post{@_type_candidates_cache: ::Concurrent::Map[untyped,
+      untyped]{}, @generated_relation_methods: singleton(::Example109::Post::GeneratedRelationMethods)}}"
+    : ivars: {}
+      classes:
+        "::Example109::Post":
+          "@_type_candidates_cache":
+            class: "::Concurrent::Map[untyped, untyped]"
+            ivars: {}
+          "@generated_relation_methods": singleton(::Example109::Post::GeneratedRelationMethods)
+    ? "(singleton(::Example109::Post), :comments, ::Example109::Reflection::HasManyReflection{@name:
+      :comments}) with {::Example109::Post{@generated_relation_methods: singleton(::Example109::Post::GeneratedRelationMethods)}}"
+    : ivars: {}
+      classes:
+        "::Example109::Post":
           "@generated_relation_methods": singleton(::Example109::Post::GeneratedRelationMethods)
   Example109::Reflection.create:
     "(:has_many, :comments, ::Proc, {  }, singleton(::Example109::Post))":
@@ -64029,17 +64648,6 @@ exits:
       params:
         '3': "{  }"
   Example109::Reflection::AbstractReflection#initialize:
-    ? "() on singleton(::Example109::Reflection::ThroughReflection) with {@class_name:
-      nil, @counter_cache_column: nil, @delegate_reflection: nil, @inverse_of: nil,
-      @inverse_which_updates_counter_cache: nil, @inverse_which_updates_counter_cache_defined:
-      nil}"
-    : ivars:
-        "@inverse_which_updates_counter_cache_defined": 'false'
-        "@class_name": nil
-        "@counter_cache_column": nil
-        "@inverse_of": nil
-        "@inverse_which_updates_counter_cache": nil
-        "@delegate_reflection": nil
     ? "() with {::Example109::Comment{@_type_candidates_cache: ::Concurrent::Map[untyped,
       untyped]{@backend: {  }, @default_proc: nil}, @generated_relation_methods: nil},
       ::Example109::Post{@_type_candidates_cache: ::Concurrent::Map[untyped, untyped]{@backend:
@@ -64321,15 +64929,6 @@ exits:
       classes:
         "::Example109::Post":
           "@generated_relation_methods": nil
-    ? "() with {@class_name: nil, @counter_cache_column: nil, @delegate_reflection:
-      nil, @inverse_of: nil, @inverse_which_updates_counter_cache: nil, @inverse_which_updates_counter_cache_defined:
-      nil}"
-    : ivars:
-        "@inverse_which_updates_counter_cache_defined": 'false'
-        "@class_name": nil
-        "@counter_cache_column": nil
-        "@inverse_of": nil
-        "@inverse_which_updates_counter_cache": nil
   Example109::Reflection::AssociationReflection#compute_class:
     ? '("::Comment") on ::Example109::Reflection::HasManyReflection with {::Example109::Comment{@_type_candidates_cache:
       ::Concurrent::Map[untyped, untyped]{@backend: {  }, @default_proc: nil}, @generated_relation_methods:
@@ -66952,27 +67551,6 @@ exits:
         "@association_primary_key": nil
       classes:
         "::Example109::Post": {}
-    ? "(:comments, ::Proc, ::Hash[untyped, untyped], singleton(::Example109::Post))
-      with {::Example109::Post{@_type_candidates_cache: ::Concurrent::Map[untyped,
-      untyped]{}}}"
-    : ivars:
-        "@inverse_which_updates_counter_cache_defined": nil
-        "@class_name": nil
-        "@counter_cache_column": nil
-        "@inverse_of": nil
-        "@inverse_which_updates_counter_cache": nil
-        "@klass": nil
-        "@name": nil
-        "@scope": nil
-        "@options": nil
-        "@active_record": nil
-        "@plural_name": nil
-        "@join_table": nil
-        "@foreign_key": nil
-        "@association_foreign_key": nil
-        "@association_primary_key": nil
-      classes:
-        "::Example109::Post": {}
     "(:comments, ::Proc, {  }, singleton(::Example109::Post))":
       ivars:
         "@inverse_which_updates_counter_cache_defined": 'false'
@@ -69463,21 +70041,6 @@ exits:
           "@_type_candidates_cache":
             class: "::Concurrent::Map[untyped, untyped]"
             ivars: {}
-    ? "(:comments, ::Proc, ::Hash[untyped, untyped], singleton(::Example109::Post))
-      with {@active_record: nil, @association_foreign_key: nil, @association_primary_key:
-      nil, @class_name: nil, @counter_cache_column: nil, @foreign_key: nil, @foreign_type:
-      nil, @inverse_of: nil, @inverse_which_updates_counter_cache: nil, @inverse_which_updates_counter_cache_defined:
-      nil, @join_table: nil, @klass: nil, @name: nil, @options: nil, @plural_name:
-      nil, @scope: nil, @type: nil}"
-    : ivars:
-        "@inverse_which_updates_counter_cache_defined": 'false'
-        "@class_name": nil
-        "@counter_cache_column": nil
-        "@inverse_of": nil
-        "@inverse_which_updates_counter_cache": nil
-        "@name": ":comments"
-        "@options": "{  }"
-        "@active_record": singleton(::Example109::Post)
     ? "(:comments, ::Proc, {  }, singleton(::Example109::Post)) with {::Example109::Post{@_type_candidates_cache:
       ::Concurrent::Map[untyped, untyped]{@backend: {  }, @default_proc: nil}, @generated_relation_methods:
       nil}}"
@@ -71199,39 +71762,6 @@ exits:
               "@backend": "{  }"
               "@default_proc": nil
           "@generated_relation_methods": nil
-    ? "(::Example109::Reflection::HasManyReflection{@active_record: nil, @association_foreign_key:
-      nil, @association_primary_key: nil, @class_name: nil, @counter_cache_column:
-      nil, @foreign_key: nil, @inverse_of: nil, @inverse_which_updates_counter_cache:
-      nil, @inverse_which_updates_counter_cache_defined: nil, @join_table: nil, @klass:
-      nil, @name: nil, @options: nil, @plural_name: nil, @scope: nil}) with {::Example109::Comment{@generated_relation_methods:
-      nil}}"
-    : ivars:
-        "@inverse_which_updates_counter_cache_defined": 'false'
-        "@class_name": nil
-        "@counter_cache_column": nil
-        "@inverse_of": nil
-        "@inverse_which_updates_counter_cache": nil
-        "@delegate_reflection":
-          class: "::Example109::Reflection::HasManyReflection"
-          ivars:
-            "@active_record": nil
-            "@association_foreign_key": nil
-            "@association_primary_key": nil
-            "@class_name": nil
-            "@counter_cache_column": nil
-            "@foreign_key": nil
-            "@inverse_of": nil
-            "@inverse_which_updates_counter_cache": nil
-            "@inverse_which_updates_counter_cache_defined": nil
-            "@join_table": nil
-            "@klass": nil
-            "@name": nil
-            "@options": nil
-            "@plural_name": nil
-            "@scope": nil
-      classes:
-        "::Example109::Comment":
-          "@generated_relation_methods": nil
     ? "(::Example109::Reflection::HasManyReflection{@association_foreign_key: nil,
       @association_primary_key: nil, @class_name: nil, @counter_cache_column: nil,
       @foreign_key: nil, @foreign_type: nil, @inverse_of: nil, @inverse_which_updates_counter_cache:
@@ -71334,6 +71864,38 @@ exits:
             "@name": ":comments"
             "@options": "{  }"
             "@type": nil
+      classes:
+        "::Example109::Post":
+          "@generated_relation_methods": nil
+    ? "(::Example109::Reflection::HasManyReflection{@name: :comments}) with {::Example109::Post{@_type_candidates_cache:
+      ::Concurrent::Map[untyped, untyped]{}, @generated_relation_methods: nil}}"
+    : ivars:
+        "@inverse_which_updates_counter_cache_defined": 'false'
+        "@class_name": nil
+        "@counter_cache_column": nil
+        "@inverse_of": nil
+        "@inverse_which_updates_counter_cache": nil
+        "@delegate_reflection":
+          class: "::Example109::Reflection::HasManyReflection"
+          ivars:
+            "@name": ":comments"
+      classes:
+        "::Example109::Post":
+          "@_type_candidates_cache":
+            class: "::Concurrent::Map[untyped, untyped]"
+            ivars: {}
+          "@generated_relation_methods": nil
+    "(::Example109::Reflection::HasManyReflection{@name: :comments}) with {::Example109::Post{@generated_relation_methods: nil}}":
+      ivars:
+        "@inverse_which_updates_counter_cache_defined": 'false'
+        "@class_name": nil
+        "@counter_cache_column": nil
+        "@inverse_of": nil
+        "@inverse_which_updates_counter_cache": nil
+        "@delegate_reflection":
+          class: "::Example109::Reflection::HasManyReflection"
+          ivars:
+            "@name": ":comments"
       classes:
         "::Example109::Post":
           "@generated_relation_methods": nil
@@ -78741,6 +79303,9 @@ exits:
     "(singleton(::Example108::Gauge::GeneratedReaders)) with {@generated_readers: nil}":
       ivars:
         "@generated_readers": nil
+    "(singleton(::Example109::Delegation::ClassSpecificRelation)) with {@generated_relation_methods: nil}":
+      ivars:
+        "@generated_relation_methods": nil
     ? "(singleton(::Example109::Post::GeneratedRelationMethods)) on singleton(::Example109::Post)
       with {@_type_candidates_cache: ::Concurrent::Map[untyped, untyped]{@backend:
       {  }, @default_proc: nil}, @generated_relation_methods: nil}"
@@ -78956,6 +79521,15 @@ exits:
         "::Example91::Post":
           "@generated_association_methods": singleton(::Example91::Post::GeneratedAssociationMethods)
   Module#private_constant:
+    "(::String) on singleton(::Example109::Comment) with {@generated_relation_methods: nil}":
+      ivars:
+        "@generated_relation_methods": nil
+    "(::String) on singleton(::Example109::Post) with {@generated_relation_methods: nil}":
+      ivars:
+        "@generated_relation_methods": nil
+    "(::String) with {@generated_relation_methods: nil}":
+      ivars:
+        "@generated_relation_methods": nil
     ? "(:GeneratedRelationMethods) on singleton(::Example109::Post) with {@_type_candidates_cache:
       ::Concurrent::Map[untyped, untyped]{@backend: {  }, @default_proc: nil}, @generated_relation_methods:
       nil}"
