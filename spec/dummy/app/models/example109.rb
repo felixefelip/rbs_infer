@@ -23,10 +23,10 @@
 # records would come from the rest of Active Record's path.
 #
 # Not inferred yet: `@relation_delegate_cache` is set as the class is created
-# (felixefelip/steep#788), but filled in a loop over `delegated_classes`, keyed
-# by the block parameter, with `Class.new(klass)` typed `Class`, so what the
-# cache holds is not known. `relation_delegate_class` answers `untyped`, and so
-# do `create` and the proxy's `model`.
+# (felixefelip/steep#788) and each delegate is a `singleton(klass)` (#790), but
+# the cache is filled through a local, in a loop keyed by the block parameter
+# (#791), so what it holds is not known. `relation_delegate_class` answers
+# `untyped`, and so do `create` and the proxy's `model`.
 #
 # Nothing here states a type.
 module Example109
