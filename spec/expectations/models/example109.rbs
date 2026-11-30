@@ -13,14 +13,14 @@ module Example109
   end
 
   module Delegation
-    def self.delegated_classes: () -> Array[(singleton(Example109::Relation) | singleton(Example109::Associations::CollectionProxy))]
+    def self.delegated_classes: () -> [ singleton(Example109::Relation), singleton(Example109::Associations::CollectionProxy) ]
   end
 
   module Delegation::DelegateCache
     @relation_delegate_cache: Hash[untyped, untyped]?
 
     def relation_delegate_class: (untyped klass) -> untyped
-    def initialize_relation_delegate_cache: () -> Array[(singleton(Example109::Relation) | singleton(Example109::Associations::CollectionProxy))]
+    def initialize_relation_delegate_cache: () -> [ singleton(Example109::Relation), singleton(Example109::Associations::CollectionProxy) ]
     def inherited: (untyped child_class) -> untyped
   end
 
