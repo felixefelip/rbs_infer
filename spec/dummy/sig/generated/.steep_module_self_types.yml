@@ -73,6 +73,15 @@ app/models/example109.rb:
   - anchor: Example109::Associations::ClassMethods
     annotations:
     - "# @type instance: singleton(Example109::Base)"
+  - anchor: Example109::Delegation::ClassMethods
+    annotations:
+    - "# @type instance: singleton(Example109::Relation)"
+  - anchor: Example109::Delegation::ClassSpecificRelation
+    annotations:
+    - "# @type instance: singleton(Example109::Base)"
+  - anchor: Example109::Delegation::DelegateCache
+    annotations:
+    - "# @type instance: singleton(Example109::Base)"
   - anchor: Example109::Reflection::ClassMethods
     annotations:
     - "# @type instance: singleton(Example109::Base)"

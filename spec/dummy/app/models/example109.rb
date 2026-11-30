@@ -17,8 +17,16 @@
 #
 # `Post::GeneratedRelationMethods` is built and included, and `comments`,
 # `comments=`, `comment_ids` and `comment_ids=` are defined in it.
-# `association(:comments).reader` is a stub here, so `comments` answers `nil`;
-# the records would come from the rest of Active Record's path.
+# `comments` answers the proxy class Active Record builds for each model in
+# `inherited` (`Comment::Example109_Associations_CollectionProxy`, through
+# `Delegation::DelegateCache`), holding `Comment` as its `model`. The proxy's
+# records would come from the rest of Active Record's path.
+#
+# Not inferred yet: `initialize_relation_delegate_cache` is the first write of
+# `@relation_delegate_cache`, in a method run on the class, and a method's exit
+# keeps only the ivars its caller knew. The cache is lost, so
+# `relation_delegate_class` answers `untyped`, and so do `create` and the
+# proxy's `model`.
 #
 # Nothing here states a type.
 module Example109
@@ -256,6 +264,70 @@ module Example109
     end
   end
 
+  module Delegation
+    class << self
+      def delegated_classes
+        [
+          Example109::Relation,
+          Example109::Associations::CollectionProxy,
+        ]
+      end
+    end
+
+    module DelegateCache
+      def relation_delegate_class(klass)
+        @relation_delegate_cache[klass]
+      end
+
+      def initialize_relation_delegate_cache
+        @relation_delegate_cache = cache = {}
+        Delegation.delegated_classes.each do |klass|
+          delegate = Class.new(klass) {
+            include ClassSpecificRelation
+          }
+          mangled_name = klass.name.gsub("::", "_")
+          const_set mangled_name, delegate
+          private_constant mangled_name
+
+          cache[klass] = delegate
+        end
+      end
+
+      def inherited(child_class)
+        child_class.initialize_relation_delegate_cache
+        super
+      end
+    end
+
+    module ClassSpecificRelation
+    end
+
+    module ClassMethods
+      def create(model, ...)
+        relation_class_for(model).new(model, ...)
+      end
+
+      private
+        def relation_class_for(model)
+          model.relation_delegate_class(self)
+        end
+    end
+  end
+
+  class Relation
+    extend Delegation::ClassMethods
+
+    attr_reader :model, :loaded
+
+    alias :klass :model
+
+    def initialize(model, values: {})
+      @model  = model
+      @values = values
+      @loaded = false
+    end
+  end
+
   module Associations
     module ClassMethods
       def has_records(name, scope = nil, **options, &extension)
@@ -264,14 +336,10 @@ module Example109
       end
     end
 
-    class CollectionProxy
-      def self.create(klass, association)
-        new(klass, association)
-      end
-
-      def initialize(klass, association)
-        @klass = klass
+    class CollectionProxy < Relation
+      def initialize(klass, association, **)
         @association = association
+        super klass
       end
     end
 
@@ -470,6 +538,7 @@ module Example109
   end
 
   class Base
+    extend Delegation::DelegateCache
     extend Core::ClassMethods
     extend Reflection::ClassMethods
     extend Associations::ClassMethods

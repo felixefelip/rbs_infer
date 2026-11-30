@@ -633,11 +633,6 @@ postconditions:
   effects:
     may_write:
     - "@extensions"
-- class: Example109::Associations::CollectionAssociation
-  method: reader
-  effects:
-    may_write:
-    - "@proxy"
 - class: Example109::Base
   method: initialize
   effects:
@@ -648,6 +643,15 @@ postconditions:
   effects:
     may_write:
     - "@generated_relation_methods"
+- class: Example109::Delegation::DelegateCache
+  method: initialize_relation_delegate_cache
+  unconditional:
+    ivars:
+      "@relation_delegate_cache": "::Hash[untyped, untyped]"
+    self: "::Example109::Delegation::DelegateCache & ::Example109::Delegation::DelegateCache::AfterInitializeRelationDelegateCache"
+  effects:
+    may_write:
+    - "@relation_delegate_cache"
 - class: Example109::Reflection::AbstractReflection
   method: initialize
   effects:
@@ -702,6 +706,13 @@ postconditions:
   effects:
     may_write:
     - "@delegate_reflection"
+- class: Example109::Relation
+  method: initialize
+  effects:
+    may_write:
+    - "@loaded"
+    - "@model"
+    - "@values"
 - class: Example10::Foo
   method: name
   effects:

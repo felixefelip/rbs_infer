@@ -64,44 +64,48 @@ call_sites:
   - source: def size; 1; end
     target: "::Example108::Gauge::GeneratedReaders"
     kind: module
-  app/models/example109.rb:102:19:
-  -
-  app/models/example109.rb:102:26:
-  -
-  app/models/example109.rb:110:8:
-  -
-  app/models/example109.rb:119:10:
-  -
-  app/models/example109.rb:153:18:
-  -
-  app/models/example109.rb:206:23:
+  app/models/example109.rb:106:50:
   -
   -
-  app/models/example109.rb:207:10:
   -
-  app/models/example109.rb:286:8:
+  app/models/example109.rb:110:19:
   -
+  app/models/example109.rb:110:26:
   -
-  app/models/example109.rb:291:10:
+  app/models/example109.rb:118:8:
   -
+  app/models/example109.rb:127:10:
   -
-  app/models/example109.rb:297:8:
+  app/models/example109.rb:161:18:
   -
-  -
-  app/models/example109.rb:299:42:
-  -
-  -
-  app/models/example109.rb:402:12:
-  -
-  app/models/example109.rb:423:12:
-  -
-  app/models/example109.rb:443:18:
+  app/models/example109.rb:214:23:
   -
   -
-  app/models/example109.rb:453:18:
+  app/models/example109.rb:215:10:
+  -
+  app/models/example109.rb:354:8:
   -
   -
-  app/models/example109.rb:551:4:
+  app/models/example109.rb:359:10:
+  -
+  -
+  app/models/example109.rb:365:8:
+  -
+  -
+  app/models/example109.rb:367:42:
+  -
+  -
+  app/models/example109.rb:470:12:
+  -
+  app/models/example109.rb:491:12:
+  -
+  app/models/example109.rb:511:18:
+  -
+  -
+  app/models/example109.rb:521:18:
+  -
+  -
+  app/models/example109.rb:620:4:
   - source: |-
       module GeneratedRelationMethods
       end
@@ -136,14 +140,10 @@ call_sites:
                   end
     target: "::Example109::Post::GeneratedRelationMethods"
     kind: module
-  app/models/example109.rb:555:24:
+  app/models/example109.rb:624:24:
   -
   -
   -
-  -
-  -
-  -
-  app/models/example109.rb:98:50:
   -
   -
   -
