@@ -87,14 +87,13 @@ class RbsInfer::Inference::ClassMemberCollector < Prism::Visitor
       @params.respond_to?(:keyword_rest) && @params.keyword_rest.is_a?(Prism::ForwardingParameterNode)
     end
 
-    # A parameter list that is `...` and nothing else: the method accepts
-    # exactly what the call it forwards to accepts, and the Analyzer asks the
-    # checker which call that is (`ForwardedParametersResolver`).
+    # A parameter list that is `...`, after required positionals only: past
+    # those, the method accepts what the call it forwards to accepts, and the
+    # Analyzer asks the checker which call that is (`ForwardedParametersResolver`).
     def params_forward?
       return false unless @params && forwarding?
 
-      @params.requireds.empty? && @params.optionals.empty? && @params.rest.nil? &&
-        @params.posts.empty? && @params.keywords.empty?
+      @params.optionals.empty? && @params.rest.nil? && @params.posts.empty? && @params.keywords.empty?
     end
 
     LITERAL_DEFAULTS = [

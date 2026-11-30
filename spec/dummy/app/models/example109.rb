@@ -24,9 +24,9 @@
 #
 # `create`, reached through the association, is handed what `Comment`'s
 # creation left it (felixefelip/steep#799), so `relation_delegate_class` answers
-# the class `Class.new` built for `CollectionProxy`. Not inferred yet: `create`
-# forwards `...` as its signature's `*untyped`, not as the call's arguments, so
-# `CollectionProxy#initialize` cannot take them (felixefelip/steep#808).
+# the class `Class.new` built for `CollectionProxy`. Not inferred yet: what the
+# association hands `create` through `...` reaches `CollectionProxy#initialize`
+# only as `untyped` (#711).
 #
 # Nothing here states a type.
 module Example109

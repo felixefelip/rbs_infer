@@ -29,7 +29,8 @@ module RbsInfer::Inference
   # por nome. Enquanto o tipo é `untyped` não muda nada; quando os call-sites dão
   # um tipo de verdade ao param, o default entra na união — aplicado no
   # Analyzer, onde o tipo inferido existe (#208, #550).
-  # `params_forward` = a lista de parâmetros é só `...`: o método aceita o que a
+  # `params_forward` = a lista termina em `...`, depois só de posicionais
+  # obrigatórios: além deles, o método aceita o que a
   # chamada para onde ele encaminha aceita — resolvido no Analyzer, que tem o
   # checker (`ForwardedParametersResolver`).
   # `block_implicit_forward` = o método não declara bloco, mas um `super` repassa
