@@ -35,8 +35,8 @@ end
 
 module Example100
   class Article < Base
-    def tags_kind: () -> (singleton(Example100::Through) | singleton(Example100::Plain))
-    def comments_kind: () -> (singleton(Example100::Through) | singleton(Example100::Plain))
-    def tags_source: () -> :taggings ?
+    def tags_kind: () -> singleton(Example100::Through)
+    def comments_kind: () -> singleton(Example100::Plain)
+    def tags_source: () -> :taggings
   end
 end
