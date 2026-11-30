@@ -22,11 +22,11 @@
 # `Delegation::DelegateCache`), holding `Comment` as its `model`. The proxy's
 # records would come from the rest of Active Record's path.
 #
-# Not inferred yet: `@relation_delegate_cache` is set as the class is created
-# (felixefelip/steep#788) and each delegate is a `singleton(klass)` (#790), but
-# the cache is filled through a local, in a loop keyed by the block parameter
-# (#791), so what it holds is not known. `relation_delegate_class` answers
-# `untyped`, and so do `create` and the proxy's `model`.
+# Not inferred yet: once the class is created, `@relation_delegate_cache` holds
+# one class `Class.new` built per delegated class (felixefelip/steep#791), but
+# `create`, reached through the association, is not handed that class state
+# (#799). `relation_delegate_class` answers `untyped` there, and so do `create`
+# and the proxy's `model`.
 #
 # Nothing here states a type.
 module Example109

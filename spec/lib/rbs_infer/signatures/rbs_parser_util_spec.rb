@@ -696,6 +696,11 @@ RSpec.describe RbsInfer::Signatures::RbsParserUtil do
       expect(described_class.fills_untyped_holes?("Hash[Symbol, untyped]", "Hash[String, Integer]")).to be(false)
     end
 
+    it "takes a tuple as filling an array of untyped" do
+      expect(described_class.fills_untyped_holes?("Array[untyped]", "[ singleton(A), singleton(B) ]")).to be(true)
+      expect(described_class.fills_untyped_holes?("Array[String]", "[ singleton(A) ]")).to be(false)
+    end
+
     it "rejects another shape" do
       expect(described_class.fills_untyped_holes?("Array[untyped]", "Hash[Symbol, Integer]")).to be(false)
       expect(described_class.fills_untyped_holes?("{ a: untyped }", "{ a: String, b: Integer }")).to be(false)

@@ -522,6 +522,7 @@ module RbsInfer::Signatures
       return true if holed.is_a?(RBS::Types::Bases::Any)
       return record_holes_filled?(holed, filled) if holed.is_a?(RBS::Types::Record)
       return untyped_hash?(holed) if filled.is_a?(RBS::Types::Record)
+      return untyped_array?(holed) if filled.is_a?(RBS::Types::Tuple)
       return holed == filled unless holed.respond_to?(:map_type) && filled.respond_to?(:map_type)
       return false unless untyped_shape(holed) == untyped_shape(filled)
 
@@ -546,6 +547,9 @@ module RbsInfer::Signatures
       symbol_key = key.is_a?(RBS::Types::Bases::Any) || key.to_s.delete_prefix("::") == "Symbol"
       symbol_key && value.is_a?(RBS::Types::Bases::Any)
     end
+
+    # `Array[untyped]` is the tuple with its elements unknown.
+    def untyped_array?(type) = type.is_a?(RBS::Types::ClassInstance) && type.to_s.sub(/\A::/, "") == "Array[untyped]"
 
     def untyped_shape(type)
       type.map_type { RBS::Types::Bases::Any.new(location: nil) }.to_s

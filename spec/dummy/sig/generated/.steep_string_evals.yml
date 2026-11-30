@@ -105,6 +105,12 @@ call_sites:
   app/models/example109.rb:521:18:
   -
   -
+  app/models/example109.rb:616:18:
+  -
+  -
+  app/models/example109.rb:619:15:
+  -
+  -
   app/models/example109.rb:620:4:
   - source: |-
       module GeneratedRelationMethods
