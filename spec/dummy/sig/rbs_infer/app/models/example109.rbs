@@ -28,7 +28,7 @@ module Example109
   end
 
   module Delegation::ClassMethods
-    def create: (singleton(Example109::Comment) model, *untyped, **untyped) ?{ (*untyped) -> untyped } -> Example109::Associations::CollectionProxy
+    def create: (singleton(Example109::Comment) model, untyped association, **untyped) -> Example109::Associations::CollectionProxy
 
     private
 

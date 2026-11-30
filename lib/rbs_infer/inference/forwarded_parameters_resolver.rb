@@ -2,6 +2,8 @@
 
 module RbsInfer::Inference
   # The parameter list of a method that takes `...`, filled in after the fact.
+  # `def create(model, ...) = build(model, ...)` keeps `model` and takes, past
+  # it, what `build` takes past its first positional.
   #
   # `def email(...) = user.email(...)` accepts exactly what `User#email` does —
   # `...` is "the same arguments, passed on". The collector cannot say what that
@@ -21,6 +23,9 @@ module RbsInfer::Inference
   # callee's class there, and something else here.
   class ForwardedParametersResolver
     CONTEXTUAL = /(?<![\w:])(self|instance|class)(?![\w?!])/
+
+    # What the collector writes for `...`, past the method's own parameters.
+    FORWARDED = "(*untyped, **untyped) ?{ (*untyped) -> untyped } -> untyped"
 
     # Both are required: the bridge says where each `...` goes, and the
     # resolver reads what is declared there.
@@ -57,7 +62,38 @@ module RbsInfer::Inference
       lists = @method_type_resolver.resolve_method_parameters(kind, class_name, target[:method_name])
       return member.signature if lists.empty? || lists.any? { |list| list.match?(CONTEXTUAL) }
 
-      RbsInfer::Signatures::RbsParserUtil.forward_parameters(member.signature, lists)
+      forwarded(member.signature, lists, target[:leading]) || member.signature
+    end
+
+    # The method's own parameters, then each list past the positionals the
+    # call writes ahead of `...`, one overload each, the return kept. Only the
+    # collector's placeholder is replaced: anything else was settled by better
+    # evidence.
+    def forwarded(signature, lists, leading)
+      name, written = signature.split(": ", 2)
+      method_type = RBS::Parser.parse_method_type(written)
+      return unless placeholder(method_type).to_s == FORWARDED
+
+      overloads = lists.map { |list| past_leading(list, leading, method_type.type) or return nil }
+      "#{name}: #{overloads.join(" | ")}"
+    rescue RBS::ParsingError
+      nil
+    end
+
+    # `list` past its first `leading` positionals, behind `own`'s own ones and
+    # with its return; nil where those are not all required.
+    def past_leading(list, leading, own)
+      callee = RBS::Parser.parse_method_type("#{list} -> untyped")
+      params = callee.type.required_positionals if callee.type.is_a?(RBS::Types::Function)
+      return unless params && params.size >= leading
+
+      positionals = own.required_positionals + params.drop(leading)
+      callee.update(type: callee.type.update(required_positionals: positionals, return_type: own.return_type))
+    end
+
+    def placeholder(method_type)
+      untyped = RBS::Types::Bases::Any.new(location: nil)
+      method_type.update(type: method_type.type.update(required_positionals: [], return_type: untyped))
     end
 
     # `[kind, class]` of the method the call reaches. A call the checker

@@ -4,10 +4,11 @@ class RbsInfer::Signatures::SteepBridge
       @steep_bridge = steep_bridge
     end
 
-    # Methods whose parameter list is `...`, mapped to the one method they hand
-    # it to:
+    # Methods whose parameter list ends in `...`, after required positionals
+    # only, mapped to the one method they hand it to, with the number of
+    # positionals the call writes ahead of `...` (`leading`):
     #
-    #   { "email" => { kind: :instance, class_name: "User", method_name: "email" } }
+    #   { "email" => { kind: :instance, class_name: "User", method_name: "email", leading: 0 } }
     #
     # for
     #
@@ -36,7 +37,7 @@ class RbsInfer::Signatures::SteepBridge
 
       targets = {}
       each_forwarding_def(typing.source.node) do |def_node, method_key|
-        callees = forwarding_calls(def_node).map { |send_node| callee(typing, send_node) }
+        callees = forwarding_calls(def_node).map { |send_node| target(typing, send_node) }
         next if callees.empty? || callees.any?(&:nil?) || callees.uniq.size != 1
 
         targets[method_key] = callees.first
@@ -49,7 +50,7 @@ class RbsInfer::Signatures::SteepBridge
     def each_forwarding_def(node, &block)
       return unless node.is_a?(Parser::AST::Node)
 
-      if %i[def defs].include?(node.type) && forwards_only?(node)
+      if %i[def defs].include?(node.type) && forwards?(node)
         name = node.type == :defs ? node.children[1] : node.children[0]
         yield node, node.type == :defs ? "self.#{name}" : name.to_s
       end
@@ -57,10 +58,25 @@ class RbsInfer::Signatures::SteepBridge
       node.children.each { |child| each_forwarding_def(child, &block) }
     end
 
-    # `(...)` and nothing else.
-    def forwards_only?(def_node)
+    # `(...)`, after required positionals only.
+    def forwards?(def_node)
       args = def_node.type == :defs ? def_node.children[2] : def_node.children[1]
-      args.is_a?(Parser::AST::Node) && args.children.size == 1 && args.children[0].type == :forward_arg
+      return false unless args.is_a?(Parser::AST::Node) && args.children.last&.type == :forward_arg
+
+      args.children[..-2].all? { |arg| arg.type == :arg }
+    end
+
+    def target(typing, send_node)
+      count = leading(send_node) or return nil
+      callee(typing, send_node)&.merge(leading: count)
+    end
+
+    # How many plain positionals the call writes ahead of `...`; nil for
+    # anything else there, whose share of the callee's list is not a count.
+    def leading(send_node)
+      written = send_node.children.drop(2)[..-2]
+      plain = written.none? { |argument| %i[splat kwargs hash block_pass forwarded_args].include?(argument.type) }
+      written.size if plain
     end
 
     # The calls in the body that pass `...` on, stopping at a body of its own.

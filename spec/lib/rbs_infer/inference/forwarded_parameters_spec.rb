@@ -245,4 +245,32 @@ RSpec.describe "a method that forwards `...`" do
 
     expect(generate(target)).to include("def stamp: (*untyped, **untyped) ?{ (*untyped) -> untyped } ->")
   end
+
+  it "keeps its own parameters and takes the rest past the ones the call writes ahead of `...`" do
+    target = write("app/target.rb", <<~RUBY)
+      class Target
+        def printer = Printer.new
+
+        def stamp(label, ...)
+          printer.stamp(label, ...)
+        end
+      end
+    RUBY
+
+    expect(generate(target)).to match(/def stamp: \(untyped label, \?Integer times\) -> String/)
+  end
+
+  it "accepts anything when the call writes more than plain positionals ahead of `...`" do
+    target = write("app/target.rb", <<~RUBY)
+      class Target
+        def printer = Printer.new
+
+        def stamp(label, ...)
+          printer.stamp(*label, ...)
+        end
+      end
+    RUBY
+
+    expect(generate(target)).to include("**untyped) ?{ (*untyped) -> untyped } ->")
+  end
 end
