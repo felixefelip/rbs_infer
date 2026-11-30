@@ -92,6 +92,8 @@ call_sites:
   app/models/example109.rb:365:8:
   -
   -
+  app/models/example109.rb:367:19:
+  -
   app/models/example109.rb:367:42:
   -
   -

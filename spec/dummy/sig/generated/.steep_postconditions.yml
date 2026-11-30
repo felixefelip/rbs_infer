@@ -633,6 +633,11 @@ postconditions:
   effects:
     may_write:
     - "@extensions"
+- class: Example109::Associations::CollectionAssociation
+  method: reader
+  effects:
+    may_write:
+    - "@proxy"
 - class: Example109::Base
   method: initialize
   effects:

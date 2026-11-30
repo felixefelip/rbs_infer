@@ -22,11 +22,11 @@
 # `Delegation::DelegateCache`), holding `Comment` as its `model`. The proxy's
 # records would come from the rest of Active Record's path.
 #
-# Not inferred yet: once the class is created, `@relation_delegate_cache` holds
-# one class `Class.new` built per delegated class (felixefelip/steep#791), but
-# `create`, reached through the association, is not handed that class state
-# (#799). `relation_delegate_class` answers `untyped` there, and so do `create`
-# and the proxy's `model`.
+# `create`, reached through the association, is handed what `Comment`'s
+# creation left it (felixefelip/steep#799), so `relation_delegate_class` answers
+# the class `Class.new` built for `CollectionProxy`. Not inferred yet: `create`
+# forwards `...` as its signature's `*untyped`, not as the call's arguments, so
+# `CollectionProxy#initialize` cannot take them (felixefelip/steep#808).
 #
 # Nothing here states a type.
 module Example109

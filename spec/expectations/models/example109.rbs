@@ -19,7 +19,7 @@ module Example109
   module Delegation::DelegateCache
     @relation_delegate_cache: Hash[untyped, untyped]?
 
-    def relation_delegate_class: (untyped klass) -> untyped
+    def relation_delegate_class: (singleton(Example109::Associations::CollectionProxy) klass) -> singleton(Example109::Associations::CollectionProxy)
     def initialize_relation_delegate_cache: () -> [ singleton(Example109::Relation), singleton(Example109::Associations::CollectionProxy) ]
     def inherited: (untyped child_class) -> untyped
   end
@@ -28,11 +28,11 @@ module Example109
   end
 
   module Delegation::ClassMethods
-    def create: (singleton(Example109::Comment) model, *untyped, **untyped) ?{ (*untyped) -> untyped } -> untyped
+    def create: (singleton(Example109::Comment) model, *untyped, **untyped) ?{ (*untyped) -> untyped } -> Example109::Associations::CollectionProxy
 
     private
 
-    def relation_class_for: (untyped model) -> untyped
+    def relation_class_for: (singleton(Example109::Comment) model) -> singleton(Example109::Associations::CollectionProxy)
   end
 
   module Associations
@@ -171,17 +171,17 @@ module Example109
 
     alias klass model
 
-    attr_reader model: untyped
+    attr_reader model: singleton(Example109::Comment)
     attr_reader loaded: false
 
-    def initialize: (untyped model, ?values: Hash[untyped, untyped]) -> void
+    def initialize: (singleton(Example109::Comment) model, ?values: Hash[untyped, untyped]) -> void
   end
 end
 
 module Example109
   module Associations
     class CollectionProxy < Relation
-      def initialize: (untyped klass, untyped association, **untyped) -> void
+      def initialize: (singleton(Example109::Comment) klass, untyped association, **untyped) -> void
     end
   end
 end
@@ -206,6 +206,8 @@ end
 module Example109
   module Associations
     class CollectionAssociation < Association
+      @proxy: Example109::Associations::CollectionProxy?
+
       def reader: () -> Example109::Associations::CollectionProxy
     end
   end
