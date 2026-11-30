@@ -22,11 +22,11 @@
 # `Delegation::DelegateCache`), holding `Comment` as its `model`. The proxy's
 # records would come from the rest of Active Record's path.
 #
-# Not inferred yet: `initialize_relation_delegate_cache` is the first write of
-# `@relation_delegate_cache`, in a method run on the class, and a method's exit
-# keeps only the ivars its caller knew. The cache is lost, so
-# `relation_delegate_class` answers `untyped`, and so do `create` and the
-# proxy's `model`.
+# Not inferred yet: `initialize_relation_delegate_cache` leaves the cache in
+# its exit (felixefelip/steep#786), but what `class Comment < Base` leaves the
+# class holding keeps only its memos, and `@relation_delegate_cache` is not
+# one. The cache is lost, so `relation_delegate_class` answers `untyped`, and
+# so do `create` and the proxy's `model`.
 #
 # Nothing here states a type.
 module Example109
