@@ -41,20 +41,17 @@ module RbsInfer
           subtype?(widened_value, widened_declared) && subtype?(widened_declared, widened_value)
         end
 
-        # Whether `value` is some of the alternatives the union `declared` lists,
-        # and `nil` is among both or neither: `Wheel` against
-        # `(Wheel | Seat | Bench)`.
+        # Whether `value` is strictly more precise than `declared`, with `nil`
+        # among both or neither: `Integer` against `Numeric`, `String` against
+        # `(String | Integer)`, `"a"` against `String`.
         #
         # Three-valued like `accepts?`.
-        def union_refinement?(declared, value)
+        def refinement?(declared, value)
           types = comparable_types(declared, value) or return nil
           declared_type, value_type = types
-          return false unless declared_type.is_a?(Steep::AST::Types::Union)
 
-          listed = declared_type.types
-          alternatives = value_type.is_a?(Steep::AST::Types::Union) ? value_type.types : [value_type]
-          alternatives.size < listed.size && (alternatives - listed).empty? &&
-            includes_nil?(alternatives) == includes_nil?(listed)
+          subtype?(value_type, declared_type) && !subtype?(declared_type, value_type) &&
+            includes_nil?(alternatives(value_type)) == includes_nil?(alternatives(declared_type))
         end
 
         private
@@ -67,6 +64,8 @@ module RbsInfer
 
           [declared_type, value_type]
         end
+
+        def alternatives(type) = type.is_a?(Steep::AST::Types::Union) ? type.types : [type]
 
         def includes_nil?(types)
           types.any?(Steep::AST::Types::Nil)

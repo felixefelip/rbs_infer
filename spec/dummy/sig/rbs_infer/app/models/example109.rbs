@@ -210,7 +210,7 @@ module Example109
     class CollectionAssociation < Association
       @proxy: Example109::Comment::Example109_Associations_CollectionProxy?
 
-      def reader: () -> Example109::Associations::CollectionProxy
+      def reader: () -> Example109::Comment::Example109_Associations_CollectionProxy
     end
   end
 end
@@ -310,6 +310,6 @@ end
 
 module Example109
   class Feed
-    def self.comments: () -> Example109::Associations::CollectionProxy
+    def self.comments: () -> Example109::Comment::Example109_Associations_CollectionProxy
   end
 end

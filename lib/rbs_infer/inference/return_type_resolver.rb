@@ -201,8 +201,7 @@ module RbsInfer::Inference
       refine_untyped_records(members, steep_returns, parsed_target)
       refine_untyped_holes(members, steep_returns, parsed_target)
       refine_to_self(members, steep_returns)
-      refine_literals(members, steep_returns, parsed_target)
-      refine_union_alternatives(members, steep_returns, parsed_target)
+      refine_to_subtype(members, steep_returns, parsed_target)
       correct_contradicted_declarations(members, steep_returns, parsed_target)
     end
 
@@ -330,40 +329,24 @@ module RbsInfer::Inference
     end
 
     # A fifth slice: the declaration is right and the body satisfies it,
-    # but the body fixes the VALUE — `call(flag_name: true)` returns
-    # `"name_delete"` where `call` is declared `-> String`
-    # (felixefelip/rbs_infer#345). The general case below cannot reach it,
-    # because a `String` never rejects its own literals.
-    def refine_literals(members, steep_returns, parsed_target)
+    # but says more than it — `call(flag_name: true)` returns `"name_delete"`
+    # where `call` is declared `-> String` (felixefelip/rbs_infer#345),
+    # `self.class.lookup(:wheel)` returns one of the alternatives the union
+    # lists (felixefelip/steep#279), `CollectionProxy.create(klass, self)`
+    # returns the subclass `const_set` named (#715). Nilability is left to
+    # `narrow_proven_non_nil`, for the reason `correct_contradicted_declarations`
+    # gives. `void` says the value is not to be used, which no body refines.
+    def refine_to_subtype(members, steep_returns, parsed_target)
       revisable_members(members).each do |m|
         next unless defines_own_body?(m, parsed_target)
 
         current_type = RbsInfer::Signatures::RbsParserUtil.return_type_of(m.signature)
-        next unless current_type && current_type != "untyped"
+        next unless current_type && !%w[untyped void].include?(current_type)
 
         steep_type = steep_answer(m, steep_returns) or next
-        next if steep_type == current_type
-        next unless @steep_bridge.literal_refinement?(current_type, steep_type)
+        next unless @steep_bridge.refinement?(current_type, steep_type)
 
         steep_type = with_early_nil_return(m, steep_type, parsed_target)
-        rewrite_return(m, current_type, RbsInfer::Signatures::RbsParserUtil.parenthesize_union(steep_type))
-      end
-    end
-
-    # A sixth: the declaration lists the alternatives the method may return
-    # anywhere, and the body is checked where it returns fewer of them —
-    # `self.class.lookup(:wheel)` reads only what its class stored
-    # (felixefelip/steep#279).
-    def refine_union_alternatives(members, steep_returns, parsed_target)
-      revisable_members(members).each do |m|
-        next unless defines_own_body?(m, parsed_target)
-
-        current_type = RbsInfer::Signatures::RbsParserUtil.return_type_of(m.signature)
-        next unless current_type && current_type != "untyped"
-
-        steep_type = steep_answer(m, steep_returns) or next
-        next unless @steep_bridge.union_refinement?(current_type, steep_type)
-
         rewrite_return(m, current_type, RbsInfer::Signatures::RbsParserUtil.parenthesize_union(steep_type))
       end
     end

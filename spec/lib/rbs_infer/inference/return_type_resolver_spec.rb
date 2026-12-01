@@ -189,4 +189,51 @@ RSpec.describe RbsInfer::Inference::ReturnTypeResolver do
       expect(refined("(String | { body: String, to: String? })")).to eq("{ to: untyped, body: untyped }")
     end
   end
+
+  describe "#refine_to_subtype" do
+    let(:source) { "class X\n  def proxy\n    @proxy ||= build\n  end\nend\n" }
+    let(:parsed_target) do
+      result = Prism.parse(source)
+      RbsInfer::ParsedFile.new(
+        result: result, source: source, comments: result.comments, path: nil, lines: source.lines
+      )
+    end
+    let(:bridge) { instance_double(RbsInfer::Signatures::SteepBridge, unreachable_branch_ranges: []) }
+    let(:resolver) do
+      described_class.new(target_file: "x.rb", target_class: "X", method_type_resolver: nil, steep_bridge: bridge)
+    end
+
+    def refined(declared, steep_type)
+      member = RbsInfer::Inference::Member.new(
+        kind: :method, name: "proxy", visibility: :public, signature: "proxy: () -> #{declared}"
+      )
+      instance = RbsInfer::Signatures::SteepBridge::ReturnTypeAnalyzer::ReturnTable.new
+      instance.define("X", "proxy", steep_type)
+      steep_returns = { instance: instance, singleton: RbsInfer::Signatures::SteepBridge::ReturnTypeAnalyzer::ReturnTable.new }
+      resolver.send(:refine_to_subtype, [member], steep_returns, parsed_target)
+      RbsInfer::Signatures::RbsParserUtil.return_type_of(member.signature)
+    end
+
+    it "narrows a declaration an earlier run wrote to the subclass Steep gives the body" do
+      allow(bridge).to receive(:refinement?).with("Proxy", "Comment::Proxy").and_return(true)
+
+      expect(refined("Proxy", "Comment::Proxy")).to eq("Comment::Proxy")
+    end
+
+    it "keeps the declaration where Steep's type is not strictly more precise" do
+      allow(bridge).to receive(:refinement?).with("Proxy", "Relation").and_return(false)
+
+      expect(refined("Proxy", "Relation")).to eq("Proxy")
+    end
+
+    it "keeps a void declaration, whose value is not to be used" do
+      expect(refined("void", "true")).to eq("void")
+    end
+
+    it "keeps the declaration where the relation cannot be decided" do
+      allow(bridge).to receive(:refinement?).with("Proxy", "Other").and_return(nil)
+
+      expect(refined("Proxy", "Other")).to eq("Proxy")
+    end
+  end
 end

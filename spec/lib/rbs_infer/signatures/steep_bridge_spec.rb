@@ -781,26 +781,46 @@ RSpec.describe RbsInfer::Signatures::SteepBridge, :dummy_app do
     end
   end
 
-  describe "#union_refinement?" do
+  describe "#refinement?" do
+    it "answers true where the body returns a subclass of the declared class" do
+      expect(bridge.refinement?("Numeric", "Integer")).to be(true)
+      expect(bridge.refinement?("ApplicationRecord", "User")).to be(true)
+      expect(bridge.refinement?("ApplicationRecord?", "User?")).to be(true)
+    end
+
     it "answers true where the body returns some of the alternatives the union lists" do
-      expect(bridge.union_refinement?("(String | Integer | Symbol)", "String")).to be(true)
-      expect(bridge.union_refinement?("(String | Integer | Symbol)", "(String | Symbol)")).to be(true)
-      expect(bridge.union_refinement?("(String | Integer)?", "String?")).to be(true)
+      expect(bridge.refinement?("(String | Integer | Symbol)", "String")).to be(true)
+      expect(bridge.refinement?("(String | Integer | Symbol)", "(String | Symbol)")).to be(true)
+      expect(bridge.refinement?("(String | Integer)?", "String?")).to be(true)
+      expect(bridge.refinement?("(Numeric | String)", "Integer")).to be(true)
+    end
+
+    it "answers true where the body fixes the value the declaration leaves open" do
+      expect(bridge.refinement?("String", '"name_delete"')).to be(true)
+      expect(bridge.refinement?("bool", "true")).to be(true)
+      expect(bridge.refinement?("Array[String]", '[ "a", "b" ]')).to be(true)
     end
 
     it "answers false where the body differs from the declaration by nil" do
-      expect(bridge.union_refinement?("(String | Integer)?", "String")).to be(false)
-      expect(bridge.union_refinement?("(String | Integer)", "String?")).to be(false)
+      expect(bridge.refinement?("(String | Integer)?", "String")).to be(false)
+      expect(bridge.refinement?("(String | Integer)", "String?")).to be(false)
+      expect(bridge.refinement?("ApplicationRecord?", "User")).to be(false)
     end
 
-    it "answers false for a type the union does not list as one of its alternatives" do
-      expect(bridge.union_refinement?("(Numeric | String)", "Integer")).to be(false)
-      expect(bridge.union_refinement?("(String | Integer)", "(String | Integer)")).to be(false)
-      expect(bridge.union_refinement?("String", "String")).to be(false)
+    it "answers false for the same type, a wider one or an unrelated one" do
+      expect(bridge.refinement?("String", "String")).to be(false)
+      expect(bridge.refinement?('("a" | "b")?', '("a" | "b" | nil)')).to be(false)
+      expect(bridge.refinement?("User", "ApplicationRecord")).to be(false)
+      expect(bridge.refinement?("String", "Integer")).to be(false)
+    end
+
+    it "answers false where untyped makes the two types accept each other" do
+      expect(bridge.refinement?("Array[untyped]", "Array[String]")).to be(false)
+      expect(bridge.refinement?("Array[String]", "Array[untyped]")).to be(false)
     end
 
     it "answers nil for a type it cannot compare" do
-      expect(bridge.union_refinement?("(self | String)", "String")).to be_nil
+      expect(bridge.refinement?("(self | String)", "String")).to be_nil
     end
   end
 
