@@ -162,7 +162,7 @@ module RbsInfer::Inference
       # the synthetic name win filed the type under `user` while the signature said
       # `value`, so the substitution missed and the param stayed `untyped` even
       # though the call-site had been read correctly.
-      declared = TargetDefParams.new(target_class: @target_class, parsed_target: parsed_target)
+      declared = TargetDefParams.new(target_class: @target_class, parsed_target: parsed_target, method_type_resolver: @method_type_resolver)
       target_methods = attr_writer_methods(members).merge(declared.by_name)
       return {} if target_methods.empty?
 
@@ -268,7 +268,7 @@ module RbsInfer::Inference
     # `Kid.new(:posts)` need not spell `Base` to run `Base#initialize`.
     def find_new_calls(parsed_target)
       reach = inherited_reach.reach("initialize")
-      declared = TargetDefParams.new(target_class: @target_class, parsed_target: parsed_target)
+      declared = TargetDefParams.new(target_class: @target_class, parsed_target: parsed_target, method_type_resolver: @method_type_resolver)
       analyzer = CallerFileAnalyzer.new(
         target_class: @target_class,
         method_type_resolver: @method_type_resolver,

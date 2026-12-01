@@ -38,7 +38,8 @@ module RbsInfer::Inference
                               method_type_resolver: method_type_resolver, constant_arg_resolver: constant_arg_resolver,
                               self_types_by_method: self_types_by_method, module_self_types: module_self_types, invoker_self_types: invoker_self_types,
                               inherited_selves: inherited_selves, expression_types: expression_types)
-      @arguments = CallArguments.new(value_types: @types, init_positional_params: init_positional_params, steep_bridge: steep_bridge)
+      @arguments = CallArguments.new(value_types: @types, init_positional_params: init_positional_params, steep_bridge: steep_bridge,
+                                     forwarded: -> { forwarded_params(method_type_resolver) })
       @local_var_types_by_method = local_var_types_by_method
       @method_scoped_var_names = local_var_types_by_method.each_value.flat_map(&:keys).to_set
       @assigned_types = AssignedTypes.new(method_return_types: method_return_types, method_type_resolver: method_type_resolver, caller_class_name: caller_class_name)
@@ -64,6 +65,16 @@ module RbsInfer::Inference
     def visit_class_node(node)
       @assigned_types.from_class(node, into: @scope.local_var_types)
       @scope.in_class(node) { super }
+    end
+
+    # What `...` holds in the method being visited.
+    def forwarded_params(method_type_resolver)
+      defn = @scope.current_def
+      return unless method_type_resolver && defn && RbsInfer::Inference::ForwardedParams.forwarding?(defn.parameters)
+
+      owner = @scope.lexical_name or return
+      kind = @scope.in_singleton_method? ? :singleton : :instance
+      RbsInfer::Inference::ForwardedParams.of(method_type_resolver, kind, owner, @scope.current_method, defn.parameters.requireds.size)
     end
 
     def visit_def_node(node)

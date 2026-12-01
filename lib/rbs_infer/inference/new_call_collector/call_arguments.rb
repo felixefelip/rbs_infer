@@ -8,10 +8,13 @@ class RbsInfer::Inference::NewCallCollector < Prism::Visitor
   # `value_types` types one argument node in the collector's current scope; the
   # checker's `expression_types` refine it (`argument_type`).
   class CallArguments
-    def initialize(value_types:, init_positional_params:, steep_bridge:)
+    # `forwarded` answers what `...` holds where the collector is
+    # (`ForwardedParams`), or nil where that is not known.
+    def initialize(value_types:, init_positional_params:, steep_bridge:, forwarded:)
       @value_types = value_types
       @init_positional_params = init_positional_params
       @steep_bridge = steep_bridge
+      @forwarded = forwarded
     end
 
     def for_initialize(call_node)
@@ -21,8 +24,9 @@ class RbsInfer::Inference::NewCallCollector < Prism::Visitor
       # A keyword never binds a positional parameter, even one of the same
       # name: `Kid.new(name: x)` onto `initialize(name)` passes the hash, not `x`.
       args = keyword_types(arguments.grep(Prism::KeywordHashNode), except: @init_positional_params)
-      positionals = placeable(arguments).grep_v(Prism::KeywordHashNode)
-      args.merge!(bind_positionals(positionals, @init_positional_params) { |arg| argument_type(arg) })
+      positionals = placeable(arguments).grep_v(Prism::KeywordHashNode) + forwarded_positionals(arguments)
+      args.merge!(forwarded_keywords(arguments).except(*@init_positional_params))
+      args.merge!(bind_positionals(positionals, @init_positional_params) { |arg| typed(arg) })
     end
 
     # Um `KeywordHashNode` normalmente é keyword — mas em Ruby 3, quando o método
@@ -40,8 +44,10 @@ class RbsInfer::Inference::NewCallCollector < Prism::Visitor
       return args if arguments.empty?
 
       keyword = ->(arg) { keyword_argument?(arg, param_names, keyword_rest) }
-      args.merge!(positional_types(placeable(arguments).reject(&keyword), param_names))
+      positionals = placeable(arguments).reject(&keyword) + forwarded_positionals(arguments)
+      args.merge!(positional_types(positionals, param_names))
       args.merge!(keyword_types(arguments.select(&keyword)))
+      args.merge!(forwarded_keywords(arguments).slice(*param_names))
     end
 
     private
@@ -52,9 +58,30 @@ class RbsInfer::Inference::NewCallCollector < Prism::Visitor
     # not imprecise but wrong — `stamp` cannot receive an Array there — and a wrong
     # parameter type is worse than none, because it reads as an answer. Everything
     # after the splat is just as unplaced (felixefelip/rbs_infer#205).
+    #
+    # `...` is the same: it passes what the method it is written in was handed,
+    # however many that is, unless its signature says (`forwarded_positionals`).
     def placeable(arguments)
-      arguments.take_while { |arg| !arg.is_a?(Prism::SplatNode) }
+      arguments.take_while { |arg| !arg.is_a?(Prism::SplatNode) && !arg.is_a?(Prism::ForwardingArgumentsNode) }
     end
+
+    # The types of the required positionals `...` passes on, after the ones
+    # written ahead of it; none where `placeable` stopped earlier.
+    def forwarded_positionals(arguments)
+      forwarded = forwarded_params(arguments) or return []
+      forwarded.positionals.map(&:last)
+    end
+
+    def forwarded_keywords(arguments) = forwarded_params(arguments)&.keywords || {}
+
+    def forwarded_params(arguments)
+      return unless arguments.last.is_a?(Prism::ForwardingArgumentsNode)
+      return unless placeable(arguments).size == arguments.size - 1
+
+      @forwarded.call
+    end
+
+    def typed(arg) = arg.is_a?(String) ? arg : argument_type(arg)
 
     # A rest param takes EVERY remaining positional argument, so they all describe
     # the same parameter: they fold into one union instead of advancing, and the
@@ -90,7 +117,7 @@ class RbsInfer::Inference::NewCallCollector < Prism::Visitor
 
     def positional_types(nodes, param_names)
       bind_positionals(nodes, param_names) do |arg|
-        arg.is_a?(Prism::KeywordHashNode) ? @value_types.hash_literal_type(arg) : argument_type(arg)
+        arg.is_a?(Prism::KeywordHashNode) ? @value_types.hash_literal_type(arg) : typed(arg)
       end
     end
 

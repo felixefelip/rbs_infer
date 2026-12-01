@@ -12,9 +12,13 @@ module RbsInfer
     # A rest param sits between the two, where its index is, marked by
     # `RestParamMarker` — see there for what the marker is and why it travels
     # in the list itself.
+    #
+    # A def that takes `...` takes, past its own parameters, those its signature
+    # gives `...` (`ForwardedParams`), so a call site's arguments reach them too.
     class TargetDefParams
-      def initialize(target_class:, parsed_target:)
+      def initialize(target_class:, parsed_target:, method_type_resolver:)
         @target_class = target_class
+        @method_type_resolver = method_type_resolver
         @collector = RbsInfer::AST::DefCollector.new(target_class: target_class)
         parsed_target&.tree&.accept(@collector)
       end
@@ -42,7 +46,7 @@ module RbsInfer
         @methods ||= @collector.defs.filter_map do |defn|
           next if defn.name == :initialize || defn.parameters.nil?
 
-          names = positionals(defn.parameters) + keywords(defn.parameters)
+          names = positionals(defn.parameters) + forwarded(defn) + keywords(defn.parameters)
           [defn, names] unless names.empty?
         end
       end
@@ -51,6 +55,15 @@ module RbsInfer
         names = (params.requireds + params.optionals).filter_map { |p| p.name.to_s if p.respond_to?(:name) }
         rest = RestParamMarker.name_from(params)
         rest ? names << RestParamMarker.mark(rest) : names
+      end
+
+      def forwarded(defn)
+        params = defn.parameters
+        return [] unless ForwardedParams.forwarding?(params)
+
+        owner = MethodKey.qualify_owner(@target_class, @collector.owner_of(defn)) || @target_class
+        kind = @collector.class_method?(defn) ? :singleton : :instance
+        ForwardedParams.of(@method_type_resolver, kind, owner, defn.name.to_s, params.requireds.size)&.names || []
       end
 
       def keywords(params)
