@@ -28,10 +28,10 @@ module Example96
 
     private
 
-    def without_counter_cache: ({ ?counter_cache: true, ?through: :taggings } options) -> Hash[Symbol, untyped]
+    def without_counter_cache: ({ ?counter_cache: true, ?through: :taggings } options) -> ({ through: :taggings } | { })
 
     class AfterInitialize
-      attr_reader options: Hash[Symbol, untyped]
+      attr_reader options: { through: :taggings } | { }
     end
   end
 end

@@ -1,6 +1,6 @@
 class Example65
   class Dispatcher
-    def self.dispatch: (*("ada" | 1 | "/tmp/x.csv") args, ?greeting: "hello", ?step: 2) -> Object
+    def self.dispatch: (*("ada" | 1 | "/tmp/x.csv") args, ?greeting: "hello", ?step: 2) -> (Example65Greeter | Example65Adder | Example65CsvReporter)
 
     def handle: (*untyped) -> untyped
   end
@@ -8,7 +8,7 @@ end
 
 class Example65
   class Rival
-    def self.dispatch: (*true args, mode: :fast) -> Object
+    def self.dispatch: (*true args, mode: :fast) -> Example65Impostor
 
     def handle: (*untyped) -> untyped
   end

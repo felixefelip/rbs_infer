@@ -13,8 +13,8 @@
 # what `generated_methods` answers on `Widget`, so the eval lands in it, and
 # `size`/`weight` are defined there, beside the control's `color`/`shape`.
 #
-# Still pinned as it stands: `generated_methods` reads `() -> Module`, since what
-# it answers on one class is not a fact a declaration can state.
+# `generated_methods` reads `() -> singleton(Example89::Widget::GeneratedMethods)`:
+# `Widget` is the one class it runs on, and the body says so (#715).
 #
 # Nothing here states a type.
 module Example89

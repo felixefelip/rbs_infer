@@ -29,7 +29,7 @@ end
 module Example109
   class Post
     module GeneratedRelationMethods
-      def comments: () -> Example109::Associations::CollectionProxy
+      def comments: () -> Example109::Comment::Example109_Associations_CollectionProxy
       def comment_ids: () -> nil
       def comments=: (untyped value) -> nil
       def comment_ids=: (untyped ids) -> nil

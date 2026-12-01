@@ -1951,6 +1951,10 @@ postconditions:
     - "@registry"
 - class: Example96::NormalizedReflection
   method: initialize
+  unconditional:
+    ivars:
+      "@options": "({ :through => :taggings } | {  })"
+    self: "::Example96::NormalizedReflection & ::Example96::NormalizedReflection::AfterInitialize"
   effects:
     may_write:
     - "@name"
