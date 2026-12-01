@@ -6,9 +6,22 @@
 # What each `class_eval` of a string in app/models/example109.rb defines at run time,
 # placed in the class that made the call, so the checker reads the bodies.
 
+class Example109::Comment::Example109_Relation < ::Example109::Relation
+end
+
+class Example109::Comment::Example109_Associations_CollectionProxy < ::Example109::Associations::CollectionProxy
+end
+
+class Example109::Post::Example109_Relation < ::Example109::Relation
+end
+
+class Example109::Post::Example109_Associations_CollectionProxy < ::Example109::Associations::CollectionProxy
+end
+
+module Example109::Post::GeneratedRelationMethods
+end
+
 class Example109::Post
-  module GeneratedRelationMethods
-  end
   include ::Example109::Post::GeneratedRelationMethods
 end
 

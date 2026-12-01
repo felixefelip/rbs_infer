@@ -1,6 +1,28 @@
 module Example109
+  class Comment
+    class Example109_Relation < ::Example109::Relation
+    end
+  end
+end
+
+module Example109
+  class Comment
+    class Example109_Associations_CollectionProxy < ::Example109::Associations::CollectionProxy
+    end
+  end
+end
+
+module Example109
   class Post
-    include ::Example109::Post::GeneratedRelationMethods
+    class Example109_Relation < ::Example109::Relation
+    end
+  end
+end
+
+module Example109
+  class Post
+    class Example109_Associations_CollectionProxy < ::Example109::Associations::CollectionProxy
+    end
   end
 end
 
@@ -12,5 +34,11 @@ module Example109
       def comments=: (untyped value) -> nil
       def comment_ids=: (untyped ids) -> nil
     end
+  end
+end
+
+module Example109
+  class Post
+    include ::Example109::Post::GeneratedRelationMethods
   end
 end

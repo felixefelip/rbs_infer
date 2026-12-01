@@ -6,9 +6,10 @@
 # What each `class_eval` of a string in app/models/example90.rb defines at run time,
 # placed in the class that made the call, so the checker reads the bodies.
 
+module Example90::Post::GeneratedAssociationMethods
+end
+
 class Example90::Post
-  module GeneratedAssociationMethods
-  end
   include ::Example90::Post::GeneratedAssociationMethods
 end
 

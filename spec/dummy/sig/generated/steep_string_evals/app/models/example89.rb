@@ -6,9 +6,10 @@
 # What each `class_eval` of a string in app/models/example89.rb defines at run time,
 # placed in the class that made the call, so the checker reads the bodies.
 
+module Example89::Widget::GeneratedMethods
+end
+
 class Example89::Widget
-  module GeneratedMethods
-  end
   include ::Example89::Widget::GeneratedMethods
   def color; 1; end
   def shape; 1; end

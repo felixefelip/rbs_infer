@@ -238,6 +238,41 @@ RSpec.describe RbsInfer::Project::StringEvalMacroExpander do
       .to eq("class Post\n  def user_updated_at(...); user.updated_at(...); end\nend\n")
   end
 
+  it "writes a class an inherited hook names under its full name, outside a reopen of the class" do
+    source = <<~RUBY
+      class Comment < Base
+      end
+    RUBY
+    chunk = { "source" => "class Relation < ::Relation\nend", "target" => "::Comment" }
+
+    expect(reopens(source, { "app/models/comment.rb:1:16" => [chunk] }, path: "app/models/comment.rb"))
+      .to eq("class Comment::Relation < ::Relation\nend\n")
+  end
+
+  it "keeps a class whose superclass is written relative to the target inside the reopen" do
+    source = <<~RUBY
+      class Comment < Base
+        build_relation
+      end
+    RUBY
+
+    call_sites = { "app/models/comment.rb:2:2" => ["class Relation < Base\nend"] }
+
+    expect(reopens(source, call_sites, path: "app/models/comment.rb"))
+      .to eq("class Comment\n  class Relation < Base\n  end\nend\n")
+  end
+
+  it "ignores what an inherited hook writes on a self the checker did not name" do
+    source = <<~RUBY
+      class Comment < Base
+      end
+    RUBY
+
+    call_sites = { "app/models/comment.rb:1:16" => ["def content; end"] }
+
+    expect(reopens(source, call_sites, path: "app/models/comment.rb")).to be_nil
+  end
+
   it "reopens a target the sidecar says is a module as a module" do
     source = <<~RUBY
       class Widget < Base
@@ -257,9 +292,10 @@ RSpec.describe RbsInfer::Project::StringEvalMacroExpander do
     }
 
     expect(reopens(source, call_sites, path: "app/models/widget.rb")).to eq(<<~RUBY)
+      module Widget::GeneratedMethods
+      end
+
       class Widget
-        module GeneratedMethods
-        end
         include ::Widget::GeneratedMethods
       end
 

@@ -6,9 +6,10 @@
 # What each `class_eval` of a string in app/models/example108.rb defines at run time,
 # placed in the class that made the call, so the checker reads the bodies.
 
+module Example108::Gauge::GeneratedReaders
+end
+
 class Example108::Gauge
-  module GeneratedReaders
-  end
   include ::Example108::Gauge::GeneratedReaders
 end
 
