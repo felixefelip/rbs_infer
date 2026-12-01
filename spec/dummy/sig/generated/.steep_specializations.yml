@@ -98478,7 +98478,11 @@ exits:
       ::Concurrent::Map[untyped, untyped]{@backend: {  }, @default_proc: nil}, @generated_relation_methods:
       nil, @relation_delegate_cache: { singleton(::Example109::Associations::CollectionProxy)
       => anonymous_class(::Example109::Associations::CollectionProxy), singleton(::Example109::Relation)
-      => anonymous_class(::Example109::Relation) }}}"
+      => anonymous_class(::Example109::Relation) }}, ::Example109::Post{@_type_candidates_cache:
+      ::Concurrent::Map[untyped, untyped]{@backend: {  }, @default_proc: nil}, @relation_delegate_cache:
+      { singleton(::Example109::Associations::CollectionProxy) => anonymous_class(::Example109::Associations::CollectionProxy),
+      singleton(::Example109::Relation) => anonymous_class(::Example109::Relation)
+      }}}"
     : ivars: {}
       classes:
         "::Example109::Comment":
@@ -98488,6 +98492,18 @@ exits:
               "@backend": "{  }"
               "@default_proc": nil
           "@generated_relation_methods": nil
+          "@relation_delegate_cache":
+            record:
+              singleton(::Example109::Relation):
+                anonymous_class: "::Example109::Relation"
+              singleton(::Example109::Associations::CollectionProxy):
+                anonymous_class: "::Example109::Associations::CollectionProxy"
+        "::Example109::Post":
+          "@_type_candidates_cache":
+            class: "::Concurrent::Map[untyped, untyped]"
+            ivars:
+              "@backend": "{  }"
+              "@default_proc": nil
           "@relation_delegate_cache":
             record:
               singleton(::Example109::Relation):
