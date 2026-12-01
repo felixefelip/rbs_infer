@@ -108,11 +108,23 @@ call_sites:
   -
   -
   app/models/example109.rb:616:18:
-  -
-  -
+  - source: |-
+      class Example109_Relation < ::Example109::Relation
+      end
+    target: "::Example109::Comment"
+  - source: |-
+      class Example109_Associations_CollectionProxy < ::Example109::Associations::CollectionProxy
+      end
+    target: "::Example109::Comment"
   app/models/example109.rb:619:15:
-  -
-  -
+  - source: |-
+      class Example109_Relation < ::Example109::Relation
+      end
+    target: "::Example109::Post"
+  - source: |-
+      class Example109_Associations_CollectionProxy < ::Example109::Associations::CollectionProxy
+      end
+    target: "::Example109::Post"
   app/models/example109.rb:620:4:
   - source: |-
       module GeneratedRelationMethods
@@ -553,18 +565,18 @@ call_sites:
   sig/generated/steep_controller_runtime/users_controller.rb:55:0:
   -
   -
-  sig/generated/steep_string_evals/app/models/example109.rb:17:4:
+  sig/generated/steep_string_evals/app/models/example109.rb:30:4:
   -
   -
   -
   -
-  sig/generated/steep_string_evals/app/models/example109.rb:21:4:
+  sig/generated/steep_string_evals/app/models/example109.rb:34:4:
   -
   -
-  sig/generated/steep_string_evals/app/models/example109.rb:25:4:
+  sig/generated/steep_string_evals/app/models/example109.rb:38:4:
   -
   -
-  sig/generated/steep_string_evals/app/models/example109.rb:29:4:
+  sig/generated/steep_string_evals/app/models/example109.rb:42:4:
   -
   -
 folded:

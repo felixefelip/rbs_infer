@@ -98,6 +98,9 @@ app/models/example109.rb:
     defs:
       compute_class: Example109::Reflection::HasManyReflection
       derive_class_name: Example109::Reflection::HasManyReflection
+  - anchor: Example109::Relation
+    defs:
+      initialize: Example109::Associations::CollectionProxy
   - anchor: Example109::Associations::CollectionAssociation
     defs:
       reader: Example109::Associations::HasManyAssociation

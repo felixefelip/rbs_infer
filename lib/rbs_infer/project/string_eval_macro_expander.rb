@@ -85,7 +85,11 @@ module RbsInfer::Project
       name = path.delete_prefix("::")
       qualified = absolute ? name : (namespace + [name]).join("::")
 
-      expansions_for(node, file, sidecar, qualified).each do |(target, kind), bodies|
+      expansions_for(node, file, sidecar, qualified).each do |(target, kind), all_bodies|
+        declared, bodies = all_bodies.partition { |body| declaration(target, body) }
+        reopens.concat(declared.map { |body| declaration(target, body) })
+        next if bodies.empty?
+
         # A chunk that names its own class is reopened with the keyword the
         # sidecar gives it: the target is a class the eval named, not the one
         # being walked. Only the lexical case can follow the node, and it does.
@@ -110,7 +114,7 @@ module RbsInfer::Project
     def expansions_for(node, file, sidecar, qualified)
       grouped = {} # : Hash[String, Array[String]]
 
-      macro_calls(node.body).each do |call, in_block|
+      (inherited_call(node) + macro_calls(node.body)).each do |call, in_block|
         chunks = sidecar.sources_for(
           path: file,
           line: call.location.start_line,
@@ -128,6 +132,13 @@ module RbsInfer::Project
       end
 
       grouped
+    end
+
+    # `class Comment < Base` calls `Base.inherited(Comment)`, which the checker
+    # records at the superclass. Its `self` is the superclass, so only a chunk
+    # that names its class is placed, as for a block.
+    def inherited_call(node)
+      node.is_a?(Prism::ClassNode) && node.superclass ? [[node.superclass, true]] : []
     end
 
     # Where `self` stops being this class. A `def` body runs later, on whatever
@@ -174,6 +185,28 @@ module RbsInfer::Project
       # A blank line keeps the heredoc's indentation as trailing whitespace,
       # which the margin does not describe — it is emitted bare.
       lines.map { |line| line.strip.empty? ? "\n" : line[margin..] }.join
+    end
+
+    # `const_set(:Name, Class.new(Parent))` names a class without running the
+    # body of the class it is set on, so the class is written under its full
+    # name rather than inside a reopen, which would be a body of its own. A
+    # superclass written relative to the target would resolve elsewhere, so
+    # only an absolute one is moved.
+    def declaration(target, body)
+      statements = Prism.parse(body).value.statements.body
+      definition = statements.first
+      return unless statements.size == 1 && (definition.is_a?(Prism::ClassNode) || definition.is_a?(Prism::ModuleNode))
+      return unless definition.constant_path.is_a?(Prism::ConstantReadNode)
+      return if definition.is_a?(Prism::ClassNode) && definition.superclass && !absolute?(definition.superclass)
+
+      keyword = definition.is_a?(Prism::ClassNode) ? "class" : "module"
+      name = definition.constant_path.name
+      "#{body.sub(/\A#{keyword} #{name}\b/, "#{keyword} #{target.delete_prefix("::")}::#{name}")}\n"
+    end
+
+    def absolute?(path)
+      path = path.parent while path.is_a?(Prism::ConstantPathNode) && path.parent
+      path.is_a?(Prism::ConstantPathNode)
     end
 
     # `class` for a class and `module` for a module, so the reopen matches what
