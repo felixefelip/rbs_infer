@@ -67,6 +67,8 @@ call_sites:
   app/models/example109.rb:106:50:
   -
   -
+  app/models/example109.rb:110:19:
+  -
   app/models/example109.rb:110:26:
   -
   app/models/example109.rb:127:10:
@@ -74,7 +76,17 @@ call_sites:
   app/models/example109.rb:214:23:
   -
   -
-  app/models/example109.rb:215:10:
+  app/models/example109.rb:354:8:
+  -
+  -
+  app/models/example109.rb:359:10:
+  -
+  -
+  app/models/example109.rb:365:8:
+  -
+  -
+  app/models/example109.rb:367:42:
+  -
   -
   app/models/example109.rb:470:12:
   -
@@ -198,7 +210,11 @@ call_sites:
   -
   -
   -
+  -
+  -
   app/models/example109.rb:632:20:
+  -
+  -
   -
   -
   -
@@ -605,31 +621,10 @@ call_sites:
   sig/generated/steep_string_evals/app/models/example109.rb:30:4:
   -
   -
-  sig/generated/steep_string_evals/app/models/example109.rb:34:4:
-  -
-  -
-  -
-  sig/generated/steep_string_evals/app/models/example109.rb:38:4:
-  -
-  -
-  -
-  sig/generated/steep_string_evals/app/models/example109.rb:42:4:
-  -
   -
   -
   sig/generated/steep_string_evals/app/models/example109.rb:67:4:
   -
-  -
-  -
-  sig/generated/steep_string_evals/app/models/example109.rb:71:4:
-  -
-  -
-  -
-  sig/generated/steep_string_evals/app/models/example109.rb:75:4:
-  -
-  -
-  -
-  sig/generated/steep_string_evals/app/models/example109.rb:79:4:
   -
   -
   -

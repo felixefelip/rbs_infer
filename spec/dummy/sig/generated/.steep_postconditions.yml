@@ -626,6 +626,7 @@ postconditions:
   method: initialize
   effects:
     may_write:
+    - "@owner"
     - "@reflection"
 - class: Example109::Associations::Builder::Association
   method: extensions=

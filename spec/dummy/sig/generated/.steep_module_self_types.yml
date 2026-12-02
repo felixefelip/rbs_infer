@@ -88,7 +88,16 @@ app/models/example109.rb:
   - anchor: Example109::Reflection::MacroReflection
     defs:
       initialize: Example109::Reflection::AssociationReflection
+      class_name: Example109::Reflection::HasManyReflection
+      klass: Example109::Reflection::HasManyReflection
+      _klass: Example109::Reflection::HasManyReflection
+      compute_class: Example109::Reflection::HasManyReflection
+      derive_class_name: Example109::Reflection::HasManyReflection
       normalize_options: Example109::Reflection::AssociationReflection
+  - anchor: Example109::Reflection::AssociationReflection
+    defs:
+      compute_class: Example109::Reflection::HasManyReflection
+      derive_class_name: Example109::Reflection::HasManyReflection
   - anchor: Example109::Relation
     defs:
       initialize: Example109::Associations::CollectionProxy

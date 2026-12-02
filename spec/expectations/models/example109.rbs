@@ -8,7 +8,7 @@ module Example109
   module Reflection::ClassMethods
     @__reflections: nil
 
-    def _reflect_on_association: ((:comments | :tags) association) -> nil
+    def _reflect_on_association: ((:comments | :tags) association) -> Example109::Reflection::HasManyReflection?
     def clear_reflections_cache: () -> nil
   end
 
@@ -189,9 +189,11 @@ end
 module Example109
   module Associations
     class Association
-      attr_reader reflection: untyped
+      @owner: Example109::Article | Example109::Post
 
-      def initialize: (untyped owner, untyped reflection) -> void
+      attr_reader reflection: Example109::Reflection::HasManyReflection
+
+      def initialize: ((Example109::Article | Example109::Post) owner, Example109::Reflection::HasManyReflection reflection) -> void
       def klass: () -> (singleton(Example109::Comment) | singleton(Example109::Base))
 
       private
@@ -269,7 +271,7 @@ end
 
 module Example109
   class Base
-    @association_cache: Hash[:comments | :tags, Example109::Associations::HasManyAssociation?]
+    @association_cache: Hash[:comments | :tags, Example109::Associations::HasManyAssociation]
 
     extend Delegation::DelegateCache
     extend Core::ClassMethods
@@ -277,8 +279,8 @@ module Example109
     extend Associations::ClassMethods
 
     def self.pluralize_table_names: () -> ::TrueClass
-    def self._reflections: () -> { }
-    def self._reflections=: (Hash[bot, bot] value) -> ({ comments: Example109::Reflection::HasManyReflection } | { tags: Example109::Reflection::HasManyReflection })
+    def self._reflections: () -> ({ comments: Example109::Reflection::HasManyReflection } | { tags: Example109::Reflection::HasManyReflection } | {  })
+    def self._reflections=: (Hash[Symbol, Example109::Reflection::HasManyReflection] value) -> ({ comments: Example109::Reflection::HasManyReflection } | { tags: Example109::Reflection::HasManyReflection })
     def self.inherited: (untyped subclass) -> Concurrent::Map[untyped, untyped]
     def self.compute_type: (String type_name) -> untyped
 
@@ -288,7 +290,7 @@ module Example109
     private
 
     def association_instance_get: ((:comments | :tags) name) -> Example109::Associations::HasManyAssociation?
-    def association_instance_set: ((:comments | :tags) name, Example109::Associations::HasManyAssociation? association) -> Example109::Associations::HasManyAssociation
+    def association_instance_set: ((:comments | :tags) name, Example109::Associations::HasManyAssociation association) -> Example109::Associations::HasManyAssociation
   end
 end
 

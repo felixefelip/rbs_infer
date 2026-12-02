@@ -9,16 +9,22 @@ methods:
     params: "(untyped new_value)"
     returns: untyped
     block: app/models/example108.rb:29:8
+  Example109::Article.__class_attr__reflections:
+    params: "()"
+    returns: "{ :tags => ::Example109::Reflection::HasManyReflection }"
+    block: app/models/example108.rb:27:8
+  Example109::Article.__class_attr__reflections=:
+    params: "(untyped new_value)"
+    returns: ({ :tags => ::Example109::Reflection::HasManyReflection } | "__class_attr__reflections=")
+    block: app/models/example108.rb:29:8
   Example109::Base.__class_attr__reflections:
     params: "()"
     returns: "{  }"
     block: app/models/example108.rb:27:8
   Example109::Base.__class_attr__reflections=:
     params: "(untyped new_value)"
-    returns: ({ :comments => ::Example109::Reflection::HasManyReflection } | ::Symbol
-      | nil | "__class_attr_plural_names=" | "__class_attr_pluralize_table_names="
-      | "__class_attr__reflections=" | { :tags => ::Example109::Reflection::HasManyReflection
-      })
+    returns: ({ :comments => ::Example109::Reflection::HasManyReflection } | "__class_attr__reflections="
+      | { :tags => ::Example109::Reflection::HasManyReflection })
     block: app/models/example108.rb:29:8
   Example109::Base.__class_attr_pluralize_table_names:
     params: "()"
@@ -27,6 +33,14 @@ methods:
   Example109::Base.__class_attr_pluralize_table_names=:
     params: "(untyped new_value)"
     returns: untyped
+    block: app/models/example108.rb:29:8
+  Example109::Post.__class_attr__reflections:
+    params: "()"
+    returns: "{ :comments => ::Example109::Reflection::HasManyReflection }"
+    block: app/models/example108.rb:27:8
+  Example109::Post.__class_attr__reflections=:
+    params: "(untyped new_value)"
+    returns: ({ :comments => ::Example109::Reflection::HasManyReflection } | "__class_attr__reflections=")
     block: app/models/example108.rb:29:8
   Example110::Options.__class_attr_plural_labels:
     params: "()"

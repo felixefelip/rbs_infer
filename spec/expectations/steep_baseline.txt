@@ -6,16 +6,15 @@ app/models/eval_reopen.rb:61:6: [warning] Method `::Object#by_instance_eval` is 
 app/models/example103.rb:54:10: [error] Cannot allow method body have type `:a` because declared as type `:x`
 app/models/example108.rb:27:8: [error] Cannot allow method body have type `(::TrueClass | ::Hash[untyped, untyped])` because declared as type `::TrueClass`
 app/models/example108.rb:27:8: [error] Cannot allow method body have type `(::TrueClass | ::Hash[untyped, untyped])` because declared as type `{  }`
+app/models/example108.rb:27:8: [error] Cannot allow method body have type `(::TrueClass | ::Hash[untyped, untyped])` because declared as type `{ :comments => ::Example109::Reflection::HasManyReflection }`
+app/models/example108.rb:27:8: [error] Cannot allow method body have type `(::TrueClass | ::Hash[untyped, untyped])` because declared as type `{ :tags => ::Example109::Reflection::HasManyReflection }`
 app/models/example109.rb:163:24: [error] Type `(::String | nil)` does not have method `match?`
 app/models/example109.rb:279:32: [error] Type `(::Hash[untyped, untyped] | nil)` does not have method `[]`
 app/models/example109.rb:283:43: [warning] Empty hash doesn't have type annotation
-app/models/example109.rb:38:62: [error] Cannot pass a value of type `::Hash[(:comments | :tags), ::Example109::Reflection::HasManyReflection]` as an argument of type `::hash[bot, bot]`
 app/models/example109.rb:409:33: [warning] Cannot pass a value of type `::Proc` as a block-pass-argument of type `^ [self: self] -> U(_)`
 app/models/example109.rb:477:35: [warning] Cannot pass a value of type `^(*untyped) -> untyped` as a block-pass-argument of type `(^(::Module) [self: ::Module] -> void | nil)`
 app/models/example109.rb:553:91: [warning] Empty hash doesn't have type annotation
 app/models/example109.rb:571:25: [warning] Empty array doesn't have type annotation
-app/models/example109.rb:599:33: [error] Type `nil` does not have method `association_class`
-app/models/example109.rb:611:10: [error] Cannot allow method body have type `(::Example109::Associations::HasManyAssociation | nil)` because declared as type `::Example109::Associations::HasManyAssociation`
 app/models/example125.rb:53:15: [warning] Empty array doesn't have type annotation
 app/models/example126.rb:12:46: [warning] Empty hash doesn't have type annotation
 app/models/example14.rb:15:17: [error] Type `(::Example14::User | nil)` does not have method `name`
