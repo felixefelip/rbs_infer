@@ -620,7 +620,15 @@ module Example109
     has_records :comments
   end
 
+  class Tag < Base
+  end
+
+  class Article < Base
+    has_records :tags
+  end
+
   class Feed
     def self.comments = Post.new.comments
+    def self.tags = Article.new.tags
   end
 end

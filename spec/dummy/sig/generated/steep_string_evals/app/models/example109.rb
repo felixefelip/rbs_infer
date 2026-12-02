@@ -42,3 +42,40 @@ module Example109::Post::GeneratedRelationMethods
     association(:comments).ids_writer(ids)
   end
 end
+
+class Example109::Tag::Example109_Relation < ::Example109::Relation
+end
+
+class Example109::Tag::Example109_Associations_CollectionProxy < ::Example109::Associations::CollectionProxy
+end
+
+class Example109::Article::Example109_Relation < ::Example109::Relation
+end
+
+class Example109::Article::Example109_Associations_CollectionProxy < ::Example109::Associations::CollectionProxy
+end
+
+module Example109::Article::GeneratedRelationMethods
+end
+
+class Example109::Article
+  include ::Example109::Article::GeneratedRelationMethods
+end
+
+module Example109::Article::GeneratedRelationMethods
+  def tags
+    association(:tags).reader
+  end
+
+  def tag_ids
+    association(:tags).ids_reader
+  end
+
+  def tags=(value)
+    association(:tags).writer(value)
+  end
+
+  def tag_ids=(ids)
+    association(:tags).ids_writer(ids)
+  end
+end

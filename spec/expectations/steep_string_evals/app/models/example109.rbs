@@ -42,3 +42,48 @@ module Example109
     include ::Example109::Post::GeneratedRelationMethods
   end
 end
+
+module Example109
+  class Tag
+    class Example109_Relation < ::Example109::Relation
+    end
+  end
+end
+
+module Example109
+  class Tag
+    class Example109_Associations_CollectionProxy < ::Example109::Associations::CollectionProxy
+    end
+  end
+end
+
+module Example109
+  class Article
+    class Example109_Relation < ::Example109::Relation
+    end
+  end
+end
+
+module Example109
+  class Article
+    class Example109_Associations_CollectionProxy < ::Example109::Associations::CollectionProxy
+    end
+  end
+end
+
+module Example109
+  class Article
+    module GeneratedRelationMethods
+      def tags: () -> Example109::Comment::Example109_Associations_CollectionProxy
+      def tag_ids: () -> nil
+      def tags=: (untyped value) -> nil
+      def tag_ids=: (untyped ids) -> nil
+    end
+  end
+end
+
+module Example109
+  class Article
+    include ::Example109::Article::GeneratedRelationMethods
+  end
+end
