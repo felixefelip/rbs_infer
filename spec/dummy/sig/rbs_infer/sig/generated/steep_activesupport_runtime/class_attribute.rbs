@@ -1,10 +1,10 @@
 module ActiveSupport
   module ClassAttribute
-    def self.redefine: ((singleton(Example110::Options) | singleton(Example109::Post)) owner, Symbol name, Symbol namespaced_name, (true | untyped)? value) -> (Symbol | nil | String | "__class_attr_plural_labels=")
-    def self.redefine_method: ((singleton(Example110::Options) | singleton(Example109::Post) | Class) owner, (Symbol | String) name, ?private: bool) { (*untyped) [self: top] -> (true | untyped | TrueClass | Symbol | String)? } -> (Symbol | nil | String)
+    def self.redefine: ((singleton(Example110::Options) | singleton(Example109::Article) | singleton(Example109::Post)) owner, Symbol name, Symbol namespaced_name, (true | untyped)? value) -> (Symbol | nil | String | "__class_attr_plural_labels=")
+    def self.redefine_method: ((singleton(Example110::Options) | singleton(Example109::Article) | singleton(Example109::Post) | Class) owner, (Symbol | String) name, ?private: bool) { (*untyped) [self: top] -> (true | untyped | TrueClass | Symbol | String)? } -> (Symbol | nil | String)
   end
 end
 
 class Class
-  def class_attribute: (*("before_add_for_comments" | "after_add_for_comments" | "before_remove_for_comments" | "after_remove_for_comments" | :plural_labels) attrs, ?instance_accessor: bool, ?instance_reader: untyped, ?instance_writer: false, ?instance_predicate: bool, ?default: true?) -> untyped | ...
+  def class_attribute: (*("before_add_for_comments" | "before_add_for_tags" | "after_add_for_comments" | "after_add_for_tags" | "before_remove_for_comments" | "before_remove_for_tags" | "after_remove_for_comments" | "after_remove_for_tags" | :plural_labels) attrs, ?instance_accessor: bool, ?instance_reader: untyped, ?instance_writer: false, ?instance_predicate: bool, ?default: true?) -> untyped | ...
 end

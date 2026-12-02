@@ -626,23 +626,12 @@ postconditions:
   method: initialize
   effects:
     may_write:
-    - "@owner"
     - "@reflection"
 - class: Example109::Associations::Builder::Association
   method: extensions=
   effects:
     may_write:
     - "@extensions"
-- class: Example109::Associations::CollectionAssociation
-  method: reader
-  effects:
-    may_write:
-    - "@proxy"
-- class: Example109::Associations::CollectionProxy
-  method: initialize
-  effects:
-    may_write:
-    - "@association"
 - class: Example109::Base
   method: initialize
   effects:
@@ -2830,7 +2819,7 @@ method_entry_facts:
 - class: Example109::Reflection::MacroReflection
   method: normalize_options
   ivars:
-    "@name": ":comments"
+    "@name": "(:comments | :tags)"
     "@scope": "::Proc"
 - class: Example10::Bar
   method: greet

@@ -67,35 +67,14 @@ call_sites:
   app/models/example109.rb:106:50:
   -
   -
-  -
-  app/models/example109.rb:110:19:
-  -
   app/models/example109.rb:110:26:
   -
-  app/models/example109.rb:118:8:
-  -
   app/models/example109.rb:127:10:
-  -
-  app/models/example109.rb:161:18:
   -
   app/models/example109.rb:214:23:
   -
   -
   app/models/example109.rb:215:10:
-  -
-  app/models/example109.rb:354:8:
-  -
-  -
-  app/models/example109.rb:359:10:
-  -
-  -
-  app/models/example109.rb:365:8:
-  -
-  -
-  app/models/example109.rb:367:19:
-  -
-  app/models/example109.rb:367:42:
-  -
   -
   app/models/example109.rb:470:12:
   -
@@ -160,8 +139,66 @@ call_sites:
                   end
     target: "::Example109::Post::GeneratedRelationMethods"
     kind: module
-  app/models/example109.rb:624:24:
+  app/models/example109.rb:623:14:
+  - source: |-
+      class Example109_Relation < ::Example109::Relation
+      end
+    target: "::Example109::Tag"
+  - source: |-
+      class Example109_Associations_CollectionProxy < ::Example109::Associations::CollectionProxy
+      end
+    target: "::Example109::Tag"
+  app/models/example109.rb:626:18:
+  - source: |-
+      class Example109_Relation < ::Example109::Relation
+      end
+    target: "::Example109::Article"
+  - source: |-
+      class Example109_Associations_CollectionProxy < ::Example109::Associations::CollectionProxy
+      end
+    target: "::Example109::Article"
+  app/models/example109.rb:627:4:
+  - source: |-
+      module GeneratedRelationMethods
+      end
+    target: "::Example109::Article"
+  - source: include ::Example109::Article::GeneratedRelationMethods
+    target: "::Example109::Article"
+  - source: |2
+                  def tags
+                    association(:tags).reader
+                  end
+    target: "::Example109::Article::GeneratedRelationMethods"
+    kind: module
   -
+  -
+  - source: |2
+                  def tag_ids
+                    association(:tags).ids_reader
+                  end
+    target: "::Example109::Article::GeneratedRelationMethods"
+    kind: module
+  - source: |2
+                  def tags=(value)
+                    association(:tags).writer(value)
+                  end
+    target: "::Example109::Article::GeneratedRelationMethods"
+    kind: module
+  -
+  -
+  - source: |2
+                  def tag_ids=(ids)
+                    association(:tags).ids_writer(ids)
+                  end
+    target: "::Example109::Article::GeneratedRelationMethods"
+    kind: module
+  app/models/example109.rb:631:24:
+  -
+  -
+  -
+  -
+  -
+  app/models/example109.rb:632:20:
   -
   -
   -
@@ -568,15 +605,32 @@ call_sites:
   sig/generated/steep_string_evals/app/models/example109.rb:30:4:
   -
   -
-  -
-  -
   sig/generated/steep_string_evals/app/models/example109.rb:34:4:
+  -
   -
   -
   sig/generated/steep_string_evals/app/models/example109.rb:38:4:
   -
   -
+  -
   sig/generated/steep_string_evals/app/models/example109.rb:42:4:
+  -
+  -
+  -
+  sig/generated/steep_string_evals/app/models/example109.rb:67:4:
+  -
+  -
+  -
+  sig/generated/steep_string_evals/app/models/example109.rb:71:4:
+  -
+  -
+  -
+  sig/generated/steep_string_evals/app/models/example109.rb:75:4:
+  -
+  -
+  -
+  sig/generated/steep_string_evals/app/models/example109.rb:79:4:
+  -
   -
   -
 folded:

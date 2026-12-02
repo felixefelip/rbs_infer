@@ -1,14 +1,14 @@
 module Example109
   module Reflection
-    def self.add_reflection: (singleton(Example109::Post) ar, :comments name, Example109::Reflection::HasManyReflection reflection) -> { comments: Example109::Reflection::HasManyReflection }
-    def self.create: (untyped macro, :comments name, Proc scope, {  } options, singleton(Example109::Post) ar) -> Example109::Reflection::HasManyReflection
+    def self.add_reflection: ((singleton(Example109::Base)) ar, (:comments | :tags) name, Example109::Reflection::HasManyReflection reflection) -> ({ comments: Example109::Reflection::HasManyReflection } | { tags: Example109::Reflection::HasManyReflection })
+    def self.create: (untyped macro, (:comments | :tags) name, Proc scope, {  } options, singleton(Example109::Base) ar) -> Example109::Reflection::HasManyReflection
     def self.reflection_class_for: (untyped macro) -> singleton(Example109::Reflection::HasManyReflection)
   end
 
   module Reflection::ClassMethods
     @__reflections: nil
 
-    def _reflect_on_association: (:comments association) -> Example109::Reflection::HasManyReflection
+    def _reflect_on_association: ((:comments | :tags) association) -> nil
     def clear_reflections_cache: () -> nil
   end
 
@@ -19,7 +19,7 @@ module Example109
   module Delegation::DelegateCache
     @relation_delegate_cache: Hash[untyped, untyped]?
 
-    def relation_delegate_class: (singleton(Example109::Associations::CollectionProxy) klass) -> singleton(Example109::Comment::Example109_Associations_CollectionProxy)
+    def relation_delegate_class: (singleton(Example109::Associations::CollectionProxy) klass) -> untyped
     def initialize_relation_delegate_cache: () -> [ singleton(Example109::Relation), singleton(Example109::Associations::CollectionProxy) ]
     def inherited: (untyped child_class) -> untyped
   end
@@ -28,18 +28,18 @@ module Example109
   end
 
   module Delegation::ClassMethods
-    def create: (singleton(Example109::Comment) model, Example109::Associations::HasManyAssociation association, **untyped) -> Example109::Comment::Example109_Associations_CollectionProxy
+    def create: ((singleton(Example109::Comment) | singleton(Example109::Base)) model, *untyped, **untyped) ?{ (*untyped) -> untyped } -> untyped
 
     private
 
-    def relation_class_for: (singleton(Example109::Comment) model) -> singleton(Example109::Comment::Example109_Associations_CollectionProxy)
+    def relation_class_for: ((singleton(Example109::Comment) | singleton(Example109::Base)) model) -> untyped
   end
 
   module Associations
   end
 
   module Associations::ClassMethods
-    def has_records: (:comments name, ?untyped scope) ?{ (*untyped) -> untyped } -> { comments: Example109::Reflection::HasManyReflection }
+    def has_records: ((:comments | :tags) name, ?untyped scope) ?{ (*untyped) -> untyped } -> ({ comments: Example109::Reflection::HasManyReflection } | { tags: Example109::Reflection::HasManyReflection })
   end
 
   module Associations::Builder
@@ -63,18 +63,18 @@ end
 module Example109
   module Reflection
     class MacroReflection < AbstractReflection
-      @klass: singleton(Example109::Comment)?
+      @klass: (singleton(Example109::Comment) | singleton(Example109::Base))?
 
-      attr_reader name: :comments
+      attr_reader name: (:comments | :tags)
       attr_reader scope: Proc
       attr_reader options: Hash[untyped, untyped]
-      attr_reader active_record: singleton(Example109::Post)
+      attr_reader active_record: singleton(Example109::Base)
       attr_reader plural_name: String
 
-      def initialize: (:comments name, Proc scope, {  } options, singleton(Example109::Post) active_record) -> void
-      def class_name: () -> "Comment"
-      def klass: () -> singleton(Example109::Comment)
-      def _klass: ("Comment" class_name) -> singleton(Example109::Comment)
+      def initialize: ((:comments | :tags) name, Proc scope, {  } options, singleton(Example109::Base) active_record) -> void
+      def class_name: () -> String
+      def klass: () -> (singleton(Example109::Comment) | singleton(Example109::Base))
+      def _klass: (String class_name) -> (singleton(Example109::Comment) | singleton(Example109::Base))
       def compute_class: (String name) -> untyped
 
       private
@@ -101,17 +101,17 @@ module Example109
       @association_primary_key: nil
 
       attr_reader type: String
-      attr_reader foreign_type: "comments_type"
+      attr_reader foreign_type: "comments_type" | "tags_type"
 
       def compute_class: (String name) -> untyped
-      def initialize: (:comments name, Proc scope, {  } options, singleton(Example109::Post) active_record) -> void
+      def initialize: ((:comments | :tags) name, Proc scope, {  } options, singleton(Example109::Base) active_record) -> void
       def collection?: () -> false
       def polymorphic?: () -> nil
 
       private
 
       def ensure_option_not_given_as_class!: (:class_name option_name) -> untyped
-      def derive_class_name: () -> "Comment"
+      def derive_class_name: () -> String
     end
   end
 end
@@ -156,10 +156,10 @@ end
 
 module Example109
   class AssociationNotFoundError < StandardError
-    attr_reader record: Example109::Post
-    attr_reader association_name: :comments
+    attr_reader record: Example109::Article | Example109::Post
+    attr_reader association_name: :comments | :tags
 
-    def initialize: (?Example109::Post record, ?:comments association_name) -> void
+    def initialize: (?(Example109::Article | Example109::Post) record, ?(:comments | :tags) association_name) -> void
   end
 end
 
@@ -171,19 +171,17 @@ module Example109
 
     alias klass model
 
-    attr_reader model: singleton(Example109::Comment)
+    attr_reader model: untyped
     attr_reader loaded: false
 
-    def initialize: (singleton(Example109::Comment) model, ?values: Hash[untyped, untyped]) -> void
+    def initialize: (untyped model, ?values: Hash[untyped, untyped]) -> void
   end
 end
 
 module Example109
   module Associations
     class CollectionProxy < Relation
-      @association: Example109::Associations::HasManyAssociation
-
-      def initialize: (singleton(Example109::Comment) klass, Example109::Associations::HasManyAssociation association, **untyped) -> void
+      def initialize: (untyped klass, untyped association, **untyped) -> void
     end
   end
 end
@@ -191,16 +189,14 @@ end
 module Example109
   module Associations
     class Association
-      @owner: Example109::Post
+      attr_reader reflection: untyped
 
-      attr_reader reflection: Example109::Reflection::HasManyReflection
-
-      def initialize: (Example109::Post owner, Example109::Reflection::HasManyReflection reflection) -> void
-      def klass: () -> singleton(Example109::Comment)
+      def initialize: (untyped owner, untyped reflection) -> void
+      def klass: () -> (singleton(Example109::Comment) | singleton(Example109::Base))
 
       private
 
-      def ensure_klass_exists!: () -> singleton(Example109::Comment)
+      def ensure_klass_exists!: () -> (singleton(Example109::Comment) | singleton(Example109::Base))
     end
   end
 end
@@ -208,8 +204,6 @@ end
 module Example109
   module Associations
     class CollectionAssociation < Association
-      @proxy: Example109::Comment::Example109_Associations_CollectionProxy?
-
       def reader: () -> Example109::Comment::Example109_Associations_CollectionProxy
     end
   end
@@ -229,17 +223,17 @@ module Example109
   module Associations
     module Builder
       class Association
-        def self.build: (singleton(Example109::Post) model, :comments name, untyped scope, {  } options) ?{ (*untyped) -> untyped } -> Example109::Reflection::HasManyReflection
-        def self.create_reflection: (singleton(Example109::Post) model, :comments name, untyped scope, {  } options) ?{ (*untyped) -> untyped } -> Example109::Reflection::HasManyReflection
+        def self.build: ((singleton(Example109::Base)) model, (:comments | :tags) name, untyped scope, {  } options) ?{ (*untyped) -> untyped } -> Example109::Reflection::HasManyReflection
+        def self.create_reflection: (singleton(Example109::Base) model, (:comments | :tags) name, untyped scope, {  } options) ?{ (*untyped) -> untyped } -> Example109::Reflection::HasManyReflection
         def self.build_scope: (Proc scope) -> Proc
         def self.macro: () -> untyped
-        def self.define_extensions: (singleton(Example109::Post) model, :comments name) -> nil
-        def self.define_callbacks: (singleton(Example109::Post) model, Example109::Reflection::HasManyReflection reflection) -> untyped
-        def self.define_accessors: (singleton(Example109::Post) model, Example109::Reflection::HasManyReflection reflection) -> :comment_ids=
-        def self.define_readers: (singleton(Example109::Post::GeneratedRelationMethods) mixin, :comments name) -> :comments
-        def self.define_writers: (singleton(Example109::Post::GeneratedRelationMethods) mixin, :comments name) -> :comments=
-        def self.define_validations: (singleton(Example109::Post) model, Example109::Reflection::HasManyReflection reflection) -> nil
-        def self.define_change_tracking_methods: (singleton(Example109::Post) model, Example109::Reflection::HasManyReflection reflection) -> nil
+        def self.define_extensions: (singleton(Example109::Base) model, (:comments | :tags) name) -> nil
+        def self.define_callbacks: (singleton(Example109::Base) model, Example109::Reflection::HasManyReflection reflection) -> untyped
+        def self.define_accessors: (singleton(Example109::Base) model, Example109::Reflection::HasManyReflection reflection) -> (:comment_ids= | :tag_ids=)
+        def self.define_readers: ((singleton(Example109::Post::GeneratedRelationMethods) | singleton(Example109::Article::GeneratedRelationMethods)) mixin, (:comments | :tags) name) -> (:comments | :tags)
+        def self.define_writers: ((singleton(Example109::Post::GeneratedRelationMethods) | singleton(Example109::Article::GeneratedRelationMethods)) mixin, (:comments | :tags) name) -> (:comments= | :tags=)
+        def self.define_validations: (singleton(Example109::Base) model, Example109::Reflection::HasManyReflection reflection) -> nil
+        def self.define_change_tracking_methods: (singleton(Example109::Base) model, Example109::Reflection::HasManyReflection reflection) -> nil
 
         attr_accessor self.extensions: untyped
       end
@@ -253,11 +247,11 @@ module Example109
       class CollectionAssociation < Association
         CALLBACKS: Array[(:before_add | :after_add | :before_remove | :after_remove)]
 
-        def self.define_callbacks: (singleton(Example109::Post) model, Example109::Reflection::HasManyReflection reflection) -> Array[(:before_add | :after_add | :before_remove | :after_remove)]
-        def self.define_extensions: (singleton(Example109::Post) model, :comments name) ?{ (*untyped) -> untyped } -> Module?
-        def self.define_callback: (singleton(Example109::Post) model, (:before_add | :after_add | :before_remove | :after_remove) callback_name, :comments name, Hash[untyped, untyped] options) -> untyped
-        def self.define_readers: (singleton(Example109::Post::GeneratedRelationMethods) mixin, :comments name) -> :comment_ids
-        def self.define_writers: (singleton(Example109::Post::GeneratedRelationMethods) mixin, :comments name) -> :comment_ids=
+        def self.define_callbacks: (singleton(Example109::Base) model, Example109::Reflection::HasManyReflection reflection) -> Array[(:before_add | :after_add | :before_remove | :after_remove)]
+        def self.define_extensions: (singleton(Example109::Base) model, (:comments | :tags) name) ?{ (*untyped) -> untyped } -> Module?
+        def self.define_callback: (singleton(Example109::Base) model, (:before_add | :after_add | :before_remove | :after_remove) callback_name, (:comments | :tags) name, Hash[untyped, untyped] options) -> untyped
+        def self.define_readers: ((singleton(Example109::Post::GeneratedRelationMethods) | singleton(Example109::Article::GeneratedRelationMethods)) mixin, (:comments | :tags) name) -> (:comment_ids | :tag_ids)
+        def self.define_writers: ((singleton(Example109::Post::GeneratedRelationMethods) | singleton(Example109::Article::GeneratedRelationMethods)) mixin, (:comments | :tags) name) -> (:comment_ids= | :tag_ids=)
       end
     end
   end
@@ -275,7 +269,7 @@ end
 
 module Example109
   class Base
-    @association_cache: Hash[:comments, Example109::Associations::HasManyAssociation]
+    @association_cache: Hash[:comments | :tags, Example109::Associations::HasManyAssociation?]
 
     extend Delegation::DelegateCache
     extend Core::ClassMethods
@@ -283,18 +277,18 @@ module Example109
     extend Associations::ClassMethods
 
     def self.pluralize_table_names: () -> ::TrueClass
-    def self._reflections: () -> { comments: Example109::Reflection::HasManyReflection }
-    def self._reflections=: ({ comments: Example109::Reflection::HasManyReflection } value) -> { comments: Example109::Reflection::HasManyReflection }
+    def self._reflections: () -> { }
+    def self._reflections=: (Hash[bot, bot] value) -> ({ comments: Example109::Reflection::HasManyReflection } | { tags: Example109::Reflection::HasManyReflection })
     def self.inherited: (untyped subclass) -> Concurrent::Map[untyped, untyped]
     def self.compute_type: (String type_name) -> untyped
 
     def initialize: () -> void
-    def association: (:comments name) -> Associations::HasManyAssociation
+    def association: ((:comments | :tags) name) -> Example109::Associations::HasManyAssociation
 
     private
 
-    def association_instance_get: (:comments name) -> Example109::Associations::HasManyAssociation?
-    def association_instance_set: (:comments name, Example109::Associations::HasManyAssociation association) -> Associations::HasManyAssociation
+    def association_instance_get: ((:comments | :tags) name) -> Example109::Associations::HasManyAssociation?
+    def association_instance_set: ((:comments | :tags) name, Example109::Associations::HasManyAssociation? association) -> Example109::Associations::HasManyAssociation
   end
 end
 
@@ -309,7 +303,18 @@ module Example109
 end
 
 module Example109
+  class Tag < Base
+  end
+end
+
+module Example109
+  class Article < Base
+  end
+end
+
+module Example109
   class Feed
     def self.comments: () -> Example109::Comment::Example109_Associations_CollectionProxy
+    def self.tags: () -> Example109::Comment::Example109_Associations_CollectionProxy
   end
 end
