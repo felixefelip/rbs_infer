@@ -23600,6 +23600,7 @@ declarations:
   Example109::Associations::Builder::Association.define_accessors: "(:comment_ids=
     | :tag_ids=)"
   Example109::Associations::Builder::Association.define_readers: "(:comments | :tags)"
+  Example109::Associations::Builder::Association.define_writers: "(:comments= | :tags=)"
   Example109::Associations::Builder::CollectionAssociation.define_extensions: nil
   Example109::Associations::Builder::CollectionAssociation.define_readers: "(:comment_ids
     | :tag_ids)"
@@ -23906,7 +23907,13 @@ selves:
   - "::Concurrent::Collection::MriMapBackend"
   Concurrent::Collection::NonConcurrentMapBackend#clear:
   - "::Concurrent::Collection::MriMapBackend"
+  Concurrent::Collection::NonConcurrentMapBackend#compute:
+  - "::Concurrent::Collection::MriMapBackend"
   Concurrent::Collection::NonConcurrentMapBackend#compute_if_absent:
+  - "::Concurrent::Collection::MriMapBackend"
+  Concurrent::Collection::NonConcurrentMapBackend#compute_if_present:
+  - "::Concurrent::Collection::MriMapBackend"
+  Concurrent::Collection::NonConcurrentMapBackend#delete:
   - "::Concurrent::Collection::MriMapBackend"
   Concurrent::Collection::NonConcurrentMapBackend#delete_pair:
   - "::Concurrent::Collection::MriMapBackend"
@@ -24006,6 +24013,8 @@ selves:
   - singleton(::Example109::Associations::Builder::CollectionAssociation)
   Example109::Associations::Builder::Association.define_validations:
   - singleton(::Example109::Associations::Builder::HasMany)
+  Example109::Associations::Builder::Association.define_writers:
+  - singleton(::Example109::Associations::Builder::CollectionAssociation)
   Example109::Associations::Builder::CollectionAssociation.define_callback:
   - singleton(::Example109::Associations::Builder::HasMany)
   Example109::Associations::Builder::CollectionAssociation.define_callbacks:
@@ -24307,11 +24316,15 @@ selves:
   - "::I18n::Locale::Tag::Simple"
   IncludedHook::HomeMade#included:
   - singleton(::IncludedHook::Homespun)
+  IncludedHook::Slots#badge:
+  - "::IncludedHook"
   IncludedHook::Slots#badge=:
   - "::IncludedHook"
   IncludedHook::Slots#slot:
   - "::IncludedHook"
   IncludedHook::Slots#slot=:
+  - "::IncludedHook"
+  IncludedHook::Slots#stamp:
   - "::IncludedHook"
   IncludedHook::Slots#stamp=:
   - "::IncludedHook"
