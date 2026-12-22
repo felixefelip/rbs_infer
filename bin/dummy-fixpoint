@@ -7,6 +7,10 @@
 #
 #   bin/dummy-fixpoint [MAX_ROUNDS]     (default 6; OUT=dir for the logs)
 #
+# STEEP_RUST=<steep checkout> checks with that checkout's Rust port instead:
+# rust/scripts/steep_project.rb writes the project manifest, then
+# rust/target/release/steep_check (build it first) writes the same sidecars.
+#
 # `--jobs 2` because the dummy check with more workers can reach 13-14 GB.
 # Per round, OUT gets steep_N.log, rbs_N.log, diff_N.patch (spec/dummy/sig
 # against HEAD) and a line in summary.txt.
@@ -19,22 +23,38 @@ OUT=${OUT:-$ROOT/tmp/dummy-fixpoint}
 mkdir -p "$OUT"
 OUT=$(cd "$OUT" && pwd)
 : > "$OUT/summary.txt"
+[ -n "${STEEP_RUST:-}" ] && STEEP_RUST=$(cd "$STEEP_RUST" && pwd)
 
 sig_state() {
   (cd "$ROOT" && { git diff -- spec/dummy/sig; git ls-files -o --exclude-standard spec/dummy/sig; } | sha1sum | cut -c1-12)
 }
 
+steep_check() {
+  if [ -z "${STEEP_RUST:-}" ]; then
+    bundle exec timeout 1500 steep check --jobs 2
+    return
+  fi
+  local manifest=$OUT/manifest_$round.txt generated=sig/generated
+  bundle exec ruby -I"$STEEP_RUST/lib" "$STEEP_RUST/rust/scripts/steep_project.rb" . "$manifest" || return
+  SPECIALIZATIONS_SIDECAR=$generated/.steep_specializations.yml \
+    DEFINED_METHODS_SIDECAR=$generated/.steep_defined_methods.yml \
+    STRING_EVALS_SIDECAR=$generated/.steep_string_evals.yml \
+    POSTCONDITIONS_SIDECAR=$generated/.steep_postconditions.yml \
+    CONTRACTS_SIDECAR=$generated/.steep_contracts.yml \
+    timeout 1500 "$STEEP_RUST/rust/target/release/steep_check" "$manifest" "$OUT/diagnostics_$round.tsv"
+}
+
 previous=""
 for round in $(seq 1 "${1:-6}"); do
   t0=$(date +%s)
-  (cd "$DUMMY" && STEEP_ERB_CONVENTION=1 STEEP_MODULE_CONVENTION=1 \
-    bundle exec timeout 1500 steep check --jobs 2 > "$OUT/steep_$round.log" 2>&1)
+  (cd "$DUMMY" && export STEEP_ERB_CONVENTION=1 STEEP_MODULE_CONVENTION=1 &&
+    steep_check > "$OUT/steep_$round.log" 2>&1)
   t1=$(date +%s)
   (cd "$ROOT" && make rbs_infer > "$OUT/rbs_$round.log" 2>&1)
   t2=$(date +%s)
 
   state=$(sig_state)
-  problems=$(grep -oE "Detected [0-9]+ problems" "$OUT/steep_$round.log" | tail -1)
+  problems=$(grep -oE "Detected [0-9]+ problems|diagnostics=[0-9]+" "$OUT/steep_$round.log" | tail -1)
   failures=$(grep -c "inference failed\|Unexpected worker" "$OUT/steep_$round.log")
   echo "round $round steep=$((t1 - t0))s rbs=$((t2 - t1))s ${problems:-no problems line} failures=$failures sig=$state" \
     | tee -a "$OUT/summary.txt"
