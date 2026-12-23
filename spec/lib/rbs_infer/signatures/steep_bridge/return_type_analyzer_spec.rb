@@ -4,7 +4,8 @@ require "rbs_infer"
 RSpec.describe RbsInfer::Signatures::SteepBridge::ReturnTypeAnalyzer, :dummy_app do
   subject(:bridge) do
     RbsInfer::Signatures::SteepBridge.new(literal_method_registry: Steep::Project::LiteralMethodRegistry.new,
-                                          constructor_bindings: Steep::Project::ConstructorBindingRegistry.new)
+                                          constructor_bindings: Steep::Project::ConstructorBindingRegistry.new,
+                                          source_files: [])
   end
 
   describe "#method_return_types" do

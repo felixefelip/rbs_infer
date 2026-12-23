@@ -367,6 +367,8 @@ bundle exec rspec spec/lib/rbs_infer/analyzer_spec.rb
 
 Everything derived from that environment hangs off it and is invalidated with it: `SteepBridge` shares its type-check results and its sidecar stores (`Steep::Contracts` / `Postconditions` / `Callbacks`) in a bucket keyed by the environment's identity, so one `reset!` drops the lot and no cache can outlive the RBS it was computed against.
 
+`RBS_INFER_BRIDGE` picks who answers the bridge's queries: `ruby` (the default), `rust` (steep's Rust port, loaded from the `steep_ext.so` named by `RBS_INFER_STEEP_EXT`), or `compare`, where Ruby answers and every answer the port gives otherwise is logged to `RBS_INFER_BRIDGE_LOG` (stderr without it). Only `all_expression_types` is answered by the port so far (felixefelip/steep#929).
+
 ## Performance
 
 The hot paths are file parsing and RBS lookups. Caches that materially affect throughput:

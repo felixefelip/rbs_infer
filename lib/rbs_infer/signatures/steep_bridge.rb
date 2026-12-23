@@ -4,6 +4,10 @@ require_relative "../inference/ivar_type_set"
 require_relative "../project/base_dir"
 require_relative "steep_bridge/type_relations"
 require_relative "steep_bridge/checked_path"
+require_relative "steep_bridge/rust_checker"
+require_relative "steep_bridge/rust_typing"
+require_relative "steep_bridge/expression_types"
+require_relative "steep_bridge/sidecar_stores"
 
 module RbsInfer::Signatures
   # Bridge to Steep's TypeConstruction for resolving expression types.
@@ -20,17 +24,21 @@ module RbsInfer::Signatures
   # - RBS generation
   class SteepBridge
     include TypeRelations
+    include RustTyping
+    include ExpressionTypes
+    include SidecarStores
     extend Forwardable
 
     def_delegators :@ivar_write_analyzer, :ivar_write_types, :ivar_write_types_per_method, :with_stored_keys
 
-    def initialize(literal_method_registry:, constructor_bindings:)
+    def initialize(literal_method_registry:, constructor_bindings:, source_files:)
       # The corpus registry is a project-wide snapshot. Each bridge augments it
       # with its expanded in-memory source, so it needs a private copy: a parse
       # failure or generated reopen in one target must not taint every target
       # analysed after it.
       @literal_method_registry = literal_method_registry.dup
       @constructor_bindings = constructor_bindings
+      @source_files = source_files
       @ivar_write_analyzer = IvarWriteAnalyzer.new(steep_bridge: self, constructor_bindings: constructor_bindings,
                                                    literal_methods: @literal_method_registry)
     end
@@ -335,29 +343,6 @@ module RbsInfer::Signatures
                      location.end_line, location.end_character_column)
     end
 
-    # Returns the type of a specific node within the typing result.
-    # Useful for resolving argument types in call sites.
-    # Returns { expression_key => "Type" } for all typed expressions.
-    def all_expression_types(source_code, file:)
-      typing = type_check(source_code, file:)
-      return {} unless typing
-
-      result = {}
-
-      typing.each_typing do |node, type|
-        loc = node.loc&.expression
-        next unless loc
-
-        type_str = RbsInfer::Signatures::SteepBridge::TypeFormatter.format_type(type)
-        next if %w[untyped bot].include?(type_str)
-
-        key = self.class.expression_key(loc.first_line, loc.column, loc.last_line, loc.last_column)
-        result[key] = type_str
-      end
-
-      result.merge(CallSelves.types(typing, specializations: specializations_store, factory: steep_subtyping.factory))
-    end
-
     # Returns `{ "method_name" => "Self & Self::Validated" }` for `class_name`,
     # derived from the `applies_self` callback sidecar entries
     # (`.steep_callbacks.yml`, felixefelip/steep#27) loaded into the
@@ -485,6 +470,7 @@ module RbsInfer::Signatures
       # the current source as a safe minimum; Analyzer supplies the complete
       # corpus registry, which catches overrides living in another file too.
       @literal_method_registry.ingest_source(source_code, path_name: CheckedPath::UNFILED.to_s)
+      rust_ingest(context, source_code)
       registry_key = @literal_method_registry.to_set.freeze
 
       path = CheckedPath.of(source_code, file)
@@ -542,6 +528,7 @@ module RbsInfer::Signatures
 
     def type_check_uncached(source_code, path)
       subtyping = steep_subtyping or return nil
+      rust_shadow_check(source_code, path)
 
       source = Steep::Source.parse(source_code, path: path, factory: subtyping.factory)
       Steep::Services::TypeCheckService.type_check(
@@ -578,81 +565,6 @@ module RbsInfer::Signatures
 
     def return_alias_store
       @return_alias_store ||= Steep::Project::ReturnAliasRegistry.new
-    end
-
-    # Loads Steep's auto-inferred precondition contracts from the project's
-    # sidecar (`sig/generated/.steep_contracts.yml`). With these in hand,
-    # `Steep::TypeConstruction#contract_narrowed_type` fires inside method
-    # bodies — so `Comment#author_name` reads `user` (a pure attr-style
-    # method) as non-nil when the contract for that method requires it, and
-    # `user.name` typechecks cleanly. Without this hook the store stayed
-    # empty and no narrowing applied, which made rbs_infer fall back to
-    # `untyped`.
-    # The read-only sidecars (`Steep::Contracts` / `Postconditions` /
-    # `Callbacks`), loaded from YAML under the project root. Every bridge loaded
-    # its own copy, so a run parsed the same three files once per target — 2% of
-    # wall time in Psych alone. Shared per (kind, base dir) inside the context
-    # bucket, which is also the right lifetime: they are read out of `sig/`, and
-    # `sig/` is exactly what the CLI regenerates before each `reset!`.
-    #
-    # Without a context there is no bucket to share through — and no
-    # type-checking either — so it falls back to the instance.
-    def sidecar(kind)
-      context = SteepEnvironment.steep_context
-      store = context ? self.class.shared(context)[:sidecars] : (@sidecars ||= {})
-      key = [kind, contracts_base_dir]
-      return store[key] if store.key?(key)
-
-      store[key] = yield Pathname(contracts_base_dir).expand_path
-    end
-
-    def contracts_store
-      sidecar(:contracts) do |base|
-        Steep::Contracts.load(base)
-      rescue StandardError => e
-        warn "[rbs_infer] failed to load Steep contracts from #{base}: #{e.class}: #{e.message}"
-        Steep::Contracts::Store.empty
-      end
-    end
-
-    # Loads conditional postconditions written by external generators
-    # (rbs_rails, rbs_inline, hand-authored) into a glob under `sig/`.
-    # Required by Steep's TypeCheckService since felixefelip/steep#10.
-    def postconditions_store
-      sidecar(:postconditions) do |base|
-        Steep::Postconditions.load(base)
-      rescue StandardError => e
-        warn "[rbs_infer] failed to load Steep postconditions from #{base}: #{e.class}: #{e.message}"
-        Steep::Postconditions::Store.empty
-      end
-    end
-
-    # Loads the generic callback sidecar (felixefelip/steep#27) from
-    # `sig/**/.steep_callbacks.yml`. rbs_rails emits this from
-    # `before_action` declarations; combined with postconditions it
-    # narrows ivars at the entry of every covered action without an
-    # explicit setter call in the body. Required by `TypeCheckService`
-    # since Steep made `callbacks:` a mandatory keyword.
-    def callbacks_store
-      sidecar(:callbacks) do |base|
-        Steep::Callbacks.load(base)
-      rescue StandardError => e
-        warn "[rbs_infer] failed to load Steep callbacks from #{base}: #{e.class}: #{e.message}"
-        Steep::Callbacks::Store.empty
-      end
-    end
-
-    # Loads the per-argument-tuple return types (felixefelip/rbs_infer#345, stage
-    # S4) from `sig/generated/.steep_specializations.yml`. `steep check` writes
-    # it, so a call site passing a literal reads the return its own arguments
-    # produce instead of the one the declaration states for every caller.
-    def specializations_store
-      sidecar(:specializations) do |base|
-        Steep::Specializations.load(base)
-      rescue StandardError => e
-        warn "[rbs_infer] failed to load Steep specializations from #{base}: #{e.class}: #{e.message}"
-        Steep::Specializations::Store.empty
-      end
     end
 
     def contracts_base_dir

@@ -4,7 +4,8 @@ require "rbs_infer"
 RSpec.describe RbsInfer::Signatures::SteepBridge::BlockAnalyzer, :dummy_app do
   subject(:bridge) do
     RbsInfer::Signatures::SteepBridge.new(literal_method_registry: Steep::Project::LiteralMethodRegistry.new,
-                                          constructor_bindings: Steep::Project::ConstructorBindingRegistry.new)
+                                          constructor_bindings: Steep::Project::ConstructorBindingRegistry.new,
+                                          source_files: [])
   end
 
   # A method that only hands its block to someone else says nothing about it on

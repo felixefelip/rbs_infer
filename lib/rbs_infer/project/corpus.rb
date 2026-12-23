@@ -98,7 +98,8 @@ module RbsInfer::Project
         mixin_index: mixin_index,
         steep_bridge: RbsInfer::Signatures::SteepBridge.new(
           literal_method_registry: literal_method_registry,
-          constructor_bindings: constructor_bindings
+          constructor_bindings: constructor_bindings,
+          source_files: @source_files
         )
       )
     end

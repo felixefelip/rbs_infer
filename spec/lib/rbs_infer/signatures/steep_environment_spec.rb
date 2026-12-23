@@ -13,7 +13,8 @@ RSpec.describe RbsInfer::Signatures::SteepEnvironment, :dummy_app do
       expect(ctx).to be(described_class.steep_context)
       bridge = lambda do
         RbsInfer::Signatures::SteepBridge.new(literal_method_registry: Steep::Project::LiteralMethodRegistry.new,
-                                              constructor_bindings: Steep::Project::ConstructorBindingRegistry.new)
+                                              constructor_bindings: Steep::Project::ConstructorBindingRegistry.new,
+                                              source_files: [])
       end
       expect(bridge.call.send(:steep_subtyping)).to be(ctx[:subtyping])
       expect(bridge.call.send(:steep_subtyping)).to be(bridge.call.send(:steep_subtyping))
