@@ -1,7 +1,5 @@
 # frozen_string_literal: true
 
-require "steep/source/module_self_types"
-
 module RbsInfer::Project
   # Registry of plugins that inject `@type self:` / `@type instance:`
   # annotations into the target file's source BEFORE the parse, so the
@@ -55,10 +53,10 @@ module RbsInfer::Project
       [module_name, *declared_modules(detect_source)].uniq.product(@annotators).each do |name, annotator|
         entries_from(annotator, path: path, module_name: name, source: detect_source, mixin_index: mixin_index,
                                 invoker_self_types: invoker_self_types).each do |entry|
-          target_source = Steep::Source::ModuleSelfTypes.inject(
+          target_source = RbsInfer::Signatures::SteepCalls.inject_annotations(
             target_source, annotations: entry["annotations"], anchor: entry["anchor"]
           )
-          target_source = Steep::Source::ModuleSelfTypes.inject_defs(
+          target_source = RbsInfer::Signatures::SteepCalls.inject_defs(
             target_source, defs: entry["defs"], anchor: entry["anchor"]
           )
         end

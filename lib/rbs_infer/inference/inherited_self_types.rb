@@ -58,7 +58,7 @@ module RbsInfer
       # sidecar has it annotated for `steep check`.
       def inject(source)
         entries_for(Prism.parse(source).value).reduce(source) do |code, entry|
-          Steep::Source::ModuleSelfTypes.inject_defs(code, defs: entry["defs"], anchor: entry["anchor"])
+          RbsInfer::Signatures::SteepCalls.inject_defs(code, defs: entry["defs"], anchor: entry["anchor"])
         end
       end
 
