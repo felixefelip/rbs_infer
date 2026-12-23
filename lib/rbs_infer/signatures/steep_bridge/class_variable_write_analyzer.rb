@@ -8,8 +8,8 @@ module RbsInfer
       # body assigns it, the rule `self.@x` follows. One a superclass already
       # declares is that slot, so it is left to the superclass.
       class ClassVariableWriteAnalyzer
-        def initialize(steep_bridge:)
-          @steep_bridge = steep_bridge
+        def initialize(trees:)
+          @trees = trees
         end
 
         # `{ owner => types }`, the class's own under `nil` and each nested
@@ -24,10 +24,10 @@ module RbsInfer
         private
 
         def types(source_code, file:, target_class:)
-          typing = @steep_bridge.type_check(source_code, file:)
-          node = typing&.source&.node or return {}
+          tree = @trees.checked(source_code, file:)
+          node = tree&.node or return {}
 
-          Writes.new(typing, target_class).of(node).reject { |name, _| declared_above?(name, target_class) }
+          Writes.new(tree, target_class).of(node).reject { |name, _| declared_above?(name, target_class) }
         end
 
         def declared_above?(name, target_class)
@@ -42,10 +42,10 @@ module RbsInfer
         end
 
         class Writes
-          def initialize(typing, target_class)
-            @typing = typing
+          def initialize(tree, target_class)
+            @tree = tree
             @target_class = target_class
-            @dead = DeadBranches.new(typing)
+            @dead = tree.dead_branches
             @sets = Hash.new { |sets, name| sets[name] = RbsInfer::Inference::IvarTypeSet.new }
             @initialized = Set.new
           end
@@ -91,8 +91,8 @@ module RbsInfer
             return if @dead.cover?(node)
 
             @initialized << name if in_body
-            type = TypeFormatter.intrinsic_type_of(value, @typing) or return
-            @sets[name].add(TypeFormatter.format_type(type))
+            type = @tree.intrinsic_type_text(value) or return
+            @sets[name].add(type)
           end
         end
       end

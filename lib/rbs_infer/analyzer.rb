@@ -345,8 +345,8 @@ module RbsInfer
       rbs_builder.build(target_members, init_arg_types, attr_types, optional_params, method_param_types,
                         ivar_types: ivar_types, singleton_ivar_types: singleton_ivar_types, module_ivar_types: module_ivar_types,
                         module_singleton_ivar_types: ivar_inference.singleton_by_module, markers: markers, nested_modules: @nested_modules,
-                        class_variable_types: RbsInfer::Signatures::SteepBridge::ClassVariableWriteAnalyzer.new(steep_bridge: steep_bridge)
-                                                                                                           .by_owner(@parsed_target, target_class: @target_class, owners: target_members.filter_map(&:owner).uniq))
+                        class_variable_types: steep_bridge.class_variable_types(@parsed_target, target_class: @target_class,
+                                                                                                owners: target_members.filter_map(&:owner).uniq))
     end
 
     # Builds the marker class list to inject into the generated RBS.

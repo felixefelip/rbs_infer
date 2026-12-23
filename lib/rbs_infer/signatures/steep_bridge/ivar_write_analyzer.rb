@@ -1,7 +1,7 @@
 class RbsInfer::Signatures::SteepBridge
   class IvarWriteAnalyzer
-    def initialize(steep_bridge:, constructor_bindings:, literal_methods:)
-      @steep_bridge = steep_bridge
+    def initialize(trees:, constructor_bindings:, literal_methods:)
+      @trees = trees
       @constructor_bindings = constructor_bindings
       @literal_methods = literal_methods
     end
@@ -37,10 +37,10 @@ class RbsInfer::Signatures::SteepBridge
     # one silently returns `{}` rather than failing, which is why the argument
     # is required rather than defaulted (felixefelip/rbs_infer#252).
     def ivar_write_types(source_code, file:, target_class:, singleton:) # rubocop:todo Metrics/MethodLength
-      typing = @steep_bridge.type_check(source_code, file:)
-      return {} unless typing
+      tree = @trees.checked(source_code, file:)
+      return {} unless tree
 
-      source_node = typing.source.node
+      source_node = tree.node
       return {} unless source_node
 
       type_sets = Hash.new { |h, k| h[k] = RbsInfer::Inference::IvarTypeSet.new }
@@ -52,13 +52,13 @@ class RbsInfer::Signatures::SteepBridge
       # like `initialize` — pool into each other (felixefelip/rbs_infer#38).
       # `each_typing` enumerates the whole file, so we filter it by node
       # identity against the set of writes that belong to `target_class`.
-      elements = hash_element_writes(typing, attr_writer_to_ivar, target_class, singleton)
+      elements = hash_element_writes(tree, attr_writer_to_ivar, target_class, singleton)
       in_scope = collect_scoped_write_node_ids(source_node, attr_writer_to_ivar, target_class, singleton, elements: elements)
       masgn_values = collect_masgn_target_values(source_node)
       empty_hashes = Set.new
-      dead = DeadBranches.new(typing)
+      dead = tree.dead_branches
 
-      typing.each_typing do |node, _type|
+      tree.each_typed_node do |node|
         next if !in_scope.include?(node.object_id) || dead.cover?(node)
 
         case node.type
@@ -71,10 +71,10 @@ class RbsInfer::Signatures::SteepBridge
           var_name, rhs = parts
           next empty_hashes << var_name if rhs.type == :hash && rhs.children.empty?
 
-          rhs_type = RbsInfer::Signatures::SteepBridge::TypeFormatter.intrinsic_type_of(rhs, typing)
+          rhs_type = tree.intrinsic_type_text(rhs)
           next unless rhs_type
 
-          type_sets[var_name].add(RbsInfer::Signatures::SteepBridge::TypeFormatter.format_type(rhs_type))
+          type_sets[var_name].add(rhs_type)
         when :send
           next if elements.store?(node)
 
@@ -84,11 +84,11 @@ class RbsInfer::Signatures::SteepBridge
           next if args.empty?
 
           arg = args[0]
-          arg_type = RbsInfer::Signatures::SteepBridge::TypeFormatter.intrinsic_type_of(arg, typing)
+          arg_type = tree.intrinsic_type_text(arg)
           next unless arg_type
 
           ivar = attr_writer_to_ivar.fetch(method_name)
-          type_sets[ivar].add(RbsInfer::Signatures::SteepBridge::TypeFormatter.format_type(arg_type))
+          type_sets[ivar].add(arg_type)
         end
       end
 
@@ -105,9 +105,9 @@ class RbsInfer::Signatures::SteepBridge
 
     # `type`, the type of `@ivar`, with the keys the class stores into it.
     def with_stored_keys(source_code, file:, target_class:, ivar:, type:)
-      typing = @steep_bridge.type_check(source_code, file:) or return type
+      tree = @trees.checked(source_code, file:) or return type
 
-      hash_element_writes(typing, collect_attr_writers(typing.source.node), target_class, false).widen(ivar, type)
+      hash_element_writes(tree, collect_attr_writers(tree.node), target_class, false).widen(ivar, type)
     end
 
     # Returns `{ "method_name" => { "ivar_name" => "type" } }` for every
@@ -131,10 +131,10 @@ class RbsInfer::Signatures::SteepBridge
     # class body) is intentionally NOT recorded here — there's no method
     # to attribute it to. Use `collect_initialized_ivars` for that case.
     def ivar_write_types_per_method(source_code, file:, target_class:)
-      typing = @steep_bridge.type_check(source_code, file:)
-      return {} unless typing
+      tree = @trees.checked(source_code, file:)
+      return {} unless tree
 
-      source_node = typing.source.node
+      source_node = tree.node
       return {} unless source_node
 
       attr_writer_to_ivar = collect_attr_writers(source_node)
@@ -144,7 +144,7 @@ class RbsInfer::Signatures::SteepBridge
 
       collect_ivar_writes_per_method(
         source_node,
-        typing: typing,
+        tree: tree,
         attr_writer_to_ivar: attr_writer_to_ivar,
         current_method: nil,
         namespace: [],
@@ -171,10 +171,10 @@ class RbsInfer::Signatures::SteepBridge
 
     private
 
-    def hash_element_writes(typing, attr_writers, target_class, singleton)
-      HashElementWrites.recorded(typing, target_class:, singleton:, constructor_bindings: @constructor_bindings,
-                                         literal_methods: @literal_methods) do |elements|
-        collect_scoped_write_node_ids(typing.source.node, attr_writers, target_class, singleton, elements: elements)
+    def hash_element_writes(tree, attr_writers, target_class, singleton)
+      HashElementWrites.recorded(tree, target_class:, singleton:, constructor_bindings: @constructor_bindings,
+                                       literal_methods: @literal_methods) do |elements|
+        collect_scoped_write_node_ids(tree.node, attr_writers, target_class, singleton, elements: elements)
       end
     end
 
@@ -417,7 +417,7 @@ class RbsInfer::Signatures::SteepBridge
     # filter logic of `ivar_write_types` for both `:ivasgn` and
     # attr_writer-style `:send`.
     # rubocop:todo-next Metrics/MethodLength
-    def collect_ivar_writes_per_method(node, typing:, attr_writer_to_ivar:, current_method:, namespace:, target_class:,
+    def collect_ivar_writes_per_method(node, tree:, attr_writer_to_ivar:, current_method:, namespace:, target_class:,
                                        masgn_values:, result:)
       return unless node.is_a?(::Parser::AST::Node)
 
@@ -425,7 +425,7 @@ class RbsInfer::Signatures::SteepBridge
       when :class, :module
         body = node.type == :class ? node.children[2] : node.children[1]
         if body
-          collect_ivar_writes_per_method(body, typing: typing,
+          collect_ivar_writes_per_method(body, tree: tree,
                                                attr_writer_to_ivar: attr_writer_to_ivar,
                                                current_method: nil,
                                                namespace: RbsInfer::Signatures::SteepBridge::LexicalScope.push_namespace(namespace, node),
@@ -438,7 +438,7 @@ class RbsInfer::Signatures::SteepBridge
         # namespace so writes inside still attribute to the enclosing class.
         body = node.children[1]
         if body
-          collect_ivar_writes_per_method(body, typing: typing,
+          collect_ivar_writes_per_method(body, tree: tree,
                                                attr_writer_to_ivar: attr_writer_to_ivar,
                                                current_method: nil,
                                                namespace: namespace,
@@ -450,7 +450,7 @@ class RbsInfer::Signatures::SteepBridge
         method_name = node.children[0].to_s
         body = node.children[2]
         if body
-          collect_ivar_writes_per_method(body, typing: typing,
+          collect_ivar_writes_per_method(body, tree: tree,
                                                attr_writer_to_ivar: attr_writer_to_ivar,
                                                current_method: method_name,
                                                namespace: namespace,
@@ -467,7 +467,7 @@ class RbsInfer::Signatures::SteepBridge
         if current_method && parts && RbsInfer::Signatures::SteepBridge::LexicalScope.class_scope_match?(namespace,
                                                                                                          target_class)
           var_name = parts.first
-          # Use the RHS's INTRINSIC type, not what `typing` recorded.
+          # Use the RHS's INTRINSIC type, not what the check recorded.
           # When the ivar is already declared in RBS (e.g.,
           # `@name: String?`), Steep's `:ivasgn` synthesize widens
           # the literal's typing via hint propagation — `@name = "TBA"`
@@ -477,13 +477,13 @@ class RbsInfer::Signatures::SteepBridge
           # node shape, matching `synthesize(node, hint: nil)`.
           # Mirrors the same fix in Steep's
           # `Postconditions::Inferrer` (felixefelip/steep#35).
-          rhs_type = RbsInfer::Signatures::SteepBridge::TypeFormatter.intrinsic_type_of(rhs, typing)
+          rhs_type = tree.intrinsic_type_text(rhs)
           if rhs_type
-            result[current_method][var_name].add(RbsInfer::Signatures::SteepBridge::TypeFormatter.format_type(rhs_type))
+            result[current_method][var_name].add(rhs_type)
           end
         end
         if rhs
-          collect_ivar_writes_per_method(rhs, typing: typing,
+          collect_ivar_writes_per_method(rhs, tree: tree,
                                               attr_writer_to_ivar: attr_writer_to_ivar,
                                               current_method: current_method,
                                               namespace: namespace,
@@ -497,14 +497,14 @@ class RbsInfer::Signatures::SteepBridge
            (receiver.nil? || (receiver.respond_to?(:type) && receiver.type == :self)) &&
            !args.empty? && RbsInfer::Signatures::SteepBridge::LexicalScope.class_scope_match?(namespace, target_class)
           arg = args[0]
-          arg_type = RbsInfer::Signatures::SteepBridge::TypeFormatter.intrinsic_type_of(arg, typing)
+          arg_type = tree.intrinsic_type_text(arg)
           if arg_type
             ivar = attr_writer_to_ivar.fetch(method_name)
-            result[current_method][ivar].add(RbsInfer::Signatures::SteepBridge::TypeFormatter.format_type(arg_type))
+            result[current_method][ivar].add(arg_type)
           end
         end
         node.children.each do |c|
-          collect_ivar_writes_per_method(c, typing: typing,
+          collect_ivar_writes_per_method(c, tree: tree,
                                             attr_writer_to_ivar: attr_writer_to_ivar,
                                             current_method: current_method,
                                             namespace: namespace,
@@ -514,7 +514,7 @@ class RbsInfer::Signatures::SteepBridge
         end
       when :begin
         node.children.each do |c|
-          collect_ivar_writes_per_method(c, typing: typing,
+          collect_ivar_writes_per_method(c, tree: tree,
                                             attr_writer_to_ivar: attr_writer_to_ivar,
                                             current_method: current_method,
                                             namespace: namespace,
@@ -524,7 +524,7 @@ class RbsInfer::Signatures::SteepBridge
         end
       else
         node.children.each do |c|
-          collect_ivar_writes_per_method(c, typing: typing,
+          collect_ivar_writes_per_method(c, tree: tree,
                                             attr_writer_to_ivar: attr_writer_to_ivar,
                                             current_method: current_method,
                                             namespace: namespace,
@@ -539,7 +539,7 @@ class RbsInfer::Signatures::SteepBridge
     # nodes Steep's `:ivasgn` synthesize widens the recorded type to
     # match the LHS declared type via hint propagation — so a
     # `@name = "TBA"` against `@name: String?` ends up with the str
-    # node typed as `String?` in `typing`. The widening is intentional
+    # node typed as `String?` by the check. The widening is intentional
     # for collections (`@x: Array[Numeric] = [1, 2, 3]` needs hint to
     # type-check), but for narrowing-detection it silently swallows
     # the writer's actual contribution.
@@ -547,7 +547,7 @@ class RbsInfer::Signatures::SteepBridge
     # For literal nodes we compute the type directly from the node
     # shape, mirroring `synthesize(node, hint: nil)`. Non-literal RHS
     # nodes (sends, lvars, dstrs without interpolation, arrays, hashes)
-    # fall back to `typing.type_of` — those rarely suffer the widening
+    # fall back to `tree.type_text` — those rarely suffer the widening
     # since the hint mostly affects literal value-class lookups.
     #
     # Same pattern as `Steep::Postconditions::Inferrer#intrinsic_type_of`

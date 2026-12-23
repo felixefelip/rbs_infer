@@ -13,12 +13,12 @@ module RbsInfer
 
         # The stores the class makes into its hashes, recorded once per checked
         # file; the block answers which nodes are the class's own.
-        def self.recorded(typing, target_class:, singleton:, constructor_bindings:, literal_methods:)
-          memo = (@recorded ||= ObjectSpace::WeakKeyMap.new)[typing] ||= {}
+        def self.recorded(tree, target_class:, singleton:, constructor_bindings:, literal_methods:)
+          memo = (@recorded ||= ObjectSpace::WeakKeyMap.new)[tree] ||= {}
           memo[[target_class, singleton]] ||=
-            new(typing.source.node, target_class:, singleton:, constructor_bindings:,
-                                    literal_methods:).tap do |elements|
-              elements.record_all(typing, yield(elements))
+            new(tree.node, target_class:, singleton:, constructor_bindings:,
+                           literal_methods:).tap do |elements|
+              elements.record_all(tree, yield(elements))
             end
         end
 
@@ -39,23 +39,23 @@ module RbsInfer
           STORES.include?(method_name) && args.size == 2 && !held_ivar(receiver).nil?
         end
 
-        def record(node, typing)
+        def record(node, tree)
           receiver, _, *args = stored(node)
-          return if store_on_another_class?(node.type == :or_asgn ? node.children[0] : node, typing)
+          return if store_on_another_class?(node.type == :or_asgn ? node.children[0] : node, tree)
 
           ivar = held_ivar(receiver)
           @stores[ivar] += 1
           args.zip(@elements[ivar]).each do |arg, set|
-            type = TypeFormatter.intrinsic_type_of(arg, typing)
-            set.add(TypeFormatter.format_type(type)) if type
+            type = tree.intrinsic_type_text(arg)
+            set.add(type) if type
           end
-          record_keyed(ivar, *args, typing)
+          record_keyed(ivar, *args, tree)
         end
 
-        def record_all(typing, in_scope)
-          dead = DeadBranches.new(typing)
-          typing.each_typing do |node, _type|
-            record(node, typing) if in_scope.include?(node.object_id) && !dead.cover?(node) && store?(node)
+        def record_all(tree, in_scope)
+          dead = tree.dead_branches
+          tree.each_typed_node do |node|
+            record(node, tree) if in_scope.include?(node.object_id) && !dead.cover?(node) && store?(node)
           end
         end
 
@@ -76,11 +76,11 @@ module RbsInfer
 
         private
 
-        def record_keyed(ivar, key, value, typing)
-          type = TypeFormatter.intrinsic_type_of(value, typing) if key.is_a?(::Parser::AST::Node) && key.type == :sym
+        def record_keyed(ivar, key, value, tree)
+          type = tree.intrinsic_type_text(value) if key.is_a?(::Parser::AST::Node) && key.type == :sym
           return unless type
 
-          (@keyed[ivar][key.children[0]] ||= RbsInfer::Inference::IvarTypeSet.new).add(TypeFormatter.format_type(type))
+          (@keyed[ivar][key.children[0]] ||= RbsInfer::Inference::IvarTypeSet.new).add(type)
         end
 
         def with_stored_keys(ivar, member)
@@ -155,13 +155,8 @@ module RbsInfer
 
         # An untyped receiver is still the object the ivar was given; only a store
         # Steep resolved to another class's method is not one on that hash.
-        def store_on_another_class?(node, typing)
-          call = typing.call_of(node: node)
-          return false unless call.respond_to?(:method_decls)
-
-          call.method_decls.any? { |decl| decl.method_name.type_name.to_s != "::Hash" }
-        rescue Steep::Typing::UnknownNodeError
-          false
+        def store_on_another_class?(node, tree)
+          tree.decls(node).to_a.any? { |decl| decl.class_name != "::Hash" }
         end
       end
     end

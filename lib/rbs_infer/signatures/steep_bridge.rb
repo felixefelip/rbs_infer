@@ -10,6 +10,8 @@ require_relative "steep_bridge/expression_types"
 require_relative "steep_bridge/sidecar_stores"
 require_relative "steep_bridge/typed_nodes"
 require_relative "steep_bridge/sidecar_reads"
+require_relative "steep_bridge/checked_tree"
+require_relative "steep_bridge/tree_queries"
 
 module RbsInfer::Signatures
   # Bridge to Steep's TypeConstruction for resolving expression types.
@@ -31,9 +33,7 @@ module RbsInfer::Signatures
     include SidecarStores
     include TypedNodes
     include SidecarReads
-    extend Forwardable
-
-    def_delegators :@ivar_write_analyzer, :ivar_write_types, :ivar_write_types_per_method, :with_stored_keys
+    include TreeQueries
 
     def initialize(literal_method_registry:, constructor_bindings:, source_files:)
       # The corpus registry is a project-wide snapshot. Each bridge augments it
@@ -43,23 +43,7 @@ module RbsInfer::Signatures
       @literal_method_registry = literal_method_registry.dup
       @constructor_bindings = constructor_bindings
       @source_files = source_files
-      @ivar_write_analyzer = IvarWriteAnalyzer.new(steep_bridge: self, constructor_bindings: constructor_bindings,
-                                                   literal_methods: @literal_method_registry)
     end
-
-    def forwarded_block_requirements(source_code, file:, open_signatures:)
-      block_analyzer.forwarded_block_requirements(source_code, file:, open_signatures:)
-    end
-
-    def forwarded_call_targets(source_code, file:)
-      ForwardingAnalyzer.new(steep_bridge: self).forwarded_call_targets(source_code, file:)
-    end
-
-    def handed_block_params(source_code, file:) = block_analyzer.handed_block_params(source_code, file:)
-
-    def stored_block_self_types(source_code, file:) = block_analyzer.stored_block_self_types(source_code, file:)
-
-    def block_analyzer = BlockAnalyzer.new(steep_bridge: self)
 
     def method_return_types(source_code, file:) = method_return_types_by_kind(source_code, file:)[:instance].to_h
 

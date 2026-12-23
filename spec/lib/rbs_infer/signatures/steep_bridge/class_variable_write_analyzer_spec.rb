@@ -9,10 +9,8 @@ RSpec.describe RbsInfer::Signatures::SteepBridge::ClassVariableWriteAnalyzer, :d
                                           constructor_bindings: Steep::Project::ConstructorBindingRegistry.new,
                                           source_files: [])
   end
-  let(:analyzer) { described_class.new(steep_bridge: bridge) }
-
   def by_owner(code, target_class: "Foo", owners: [])
-    analyzer.by_owner(Struct.new(:source, :path).new(code, nil), target_class:, owners:)
+    bridge.class_variable_types(Struct.new(:source, :path).new(code, nil), target_class:, owners:)
   end
 
   it "declares what a class body assigns as non-nilable" do
@@ -66,6 +64,6 @@ RSpec.describe RbsInfer::Signatures::SteepBridge::ClassVariableWriteAnalyzer, :d
   end
 
   it "answers nothing for a file it could not parse" do
-    expect(analyzer.by_owner(nil, target_class: "Foo", owners: [])).to eq({})
+    expect(bridge.class_variable_types(nil, target_class: "Foo", owners: [])).to eq({})
   end
 end
