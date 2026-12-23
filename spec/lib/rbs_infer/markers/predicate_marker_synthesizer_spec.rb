@@ -3,35 +3,25 @@ require "rbs_infer"
 require "steep"
 
 # Unit specs for the predicate-marker synthesizer. The input here is
-# `Steep::Postconditions::InferredEntry` instances (hand-built, no
+# `SteepBridge::PostconditionEntries::Entry` values (hand-built, no
 # live type-checker) so the rules are tested in isolation from
 # Steep's source-walking machinery — that machinery is covered by
 # Steep's own `PostconditionsInferrerTest`.
 RSpec.describe RbsInfer::Markers::PredicateMarkerSynthesizer do
   Member = RbsInfer::Inference::Member
-  InferredEntry = Steep::Postconditions::InferredEntry
+  Entry = RbsInfer::Signatures::SteepBridge::PostconditionEntries::Entry
 
   def member(kind:, name:)
     Member.new(kind: kind, name: name, signature: "#{name}: untyped", visibility: :public)
   end
 
-  def entry(class_name:, method_name:, when_true_ivars: {}, when_true_methods: {}, when_true_self_type_string: nil,
-            ivars: {}, self_type_string: nil, singleton: false)
-    InferredEntry.new(
-      class_name: class_name,
-      method_name: method_name,
-      singleton: singleton,
-      ivars: ivars,
-      self_type_string: self_type_string,
-      when_true_ivars: when_true_ivars,
-      when_true_methods: when_true_methods,
-      when_true_self_type_string: when_true_self_type_string
-    )
+  def entry(class_name:, method_name:, when_true_ivars: {}, when_true_methods: {}, singleton: false)
+    Entry.new(class_name:, method_name: method_name.to_s, singleton:,
+              when_true_ivars: when_true_ivars.transform_keys(&:to_s),
+              when_true_methods: when_true_methods.transform_keys(&:to_s))
   end
 
-  def string_type
-    Steep::AST::Types::Name::Instance.new(name: RBS::TypeName.parse("::String"), args: [])
-  end
+  def string_type = "::String"
 
   it "emits a marker for a predicate whose when_true narrows an attr_reader ivar" do
     markers = described_class.synthesize(
@@ -39,8 +29,7 @@ RSpec.describe RbsInfer::Markers::PredicateMarkerSynthesizer do
         entry(
           class_name: "Venue",
           method_name: :confirmed?,
-          when_true_ivars: { "@name": string_type },
-          when_true_self_type_string: "::Venue & ::Venue::AfterConfirmed"
+          when_true_ivars: { "@name": string_type }
         )
       ],
       target_class: "Venue",
@@ -62,8 +51,7 @@ RSpec.describe RbsInfer::Markers::PredicateMarkerSynthesizer do
         entry(
           class_name: "Source",
           method_name: :windowed?,
-          when_true_methods: { window: string_type },
-          when_true_self_type_string: "::Source & ::Source::AfterWindowed"
+          when_true_methods: { window: string_type }
         )
       ],
       target_class: "Source",
@@ -83,8 +71,7 @@ RSpec.describe RbsInfer::Markers::PredicateMarkerSynthesizer do
           class_name: "Source",
           method_name: :both?,
           when_true_ivars: { "@cache": string_type },
-          when_true_methods: { window: string_type },
-          when_true_self_type_string: "::Source & ::Source::AfterBoth"
+          when_true_methods: { window: string_type }
         )
       ],
       target_class: "Source",
@@ -106,8 +93,7 @@ RSpec.describe RbsInfer::Markers::PredicateMarkerSynthesizer do
         entry(
           class_name: "Notification",
           method_name: :read?,
-          when_true_methods: { read_at: string_type },
-          when_true_self_type_string: "::Notification & ::Notification::AfterRead"
+          when_true_methods: { read_at: string_type }
         )
       ],
       target_class: "Notification",
@@ -153,7 +139,7 @@ RSpec.describe RbsInfer::Markers::PredicateMarkerSynthesizer do
     expect(markers).to be_empty
   end
 
-  it "ignores entries that only have unconditional narrowing" do
+  it "ignores entries with no when_true narrowing" do
     # Setter-style entries are handled by `SetterMarkerSynthesizer`.
     # This synthesizer focuses on `when_true` narrowings; mixing
     # would double-emit markers for the same method.
@@ -161,9 +147,7 @@ RSpec.describe RbsInfer::Markers::PredicateMarkerSynthesizer do
       inferred_entries: [
         entry(
           class_name: "Venue",
-          method_name: :set_default_name,
-          ivars: { "@name": string_type },
-          self_type_string: "::Venue & ::Venue::AfterSetDefaultName"
+          method_name: :set_default_name
         )
       ],
       target_class: "Venue",
@@ -226,8 +210,7 @@ RSpec.describe RbsInfer::Markers::PredicateMarkerSynthesizer do
         entry(
           class_name: "Venue",
           method_name: :confirmed?,
-          when_true_ivars: { "@name": string_type },
-          when_true_self_type_string: expected
+          when_true_ivars: { "@name": string_type }
         )
       ],
       target_class: "Venue",

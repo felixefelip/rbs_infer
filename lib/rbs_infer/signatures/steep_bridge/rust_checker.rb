@@ -67,11 +67,21 @@ module RbsInfer
         def report(query, file, ruby, rust)
           return if ruby == rust
 
-          header = "#{query} #{file || "(no file)"}"
-          return log("#{header}: ruby=#{ruby.inspect} rust=#{rust.inspect}") unless ruby.is_a?(Hash)
+          log("#{query} #{file || "(no file)"}: #{difference(ruby, rust)}")
+        end
+
+        def difference(ruby, rust)
+          return array_differences(ruby, rust) if ruby.is_a?(Array) && rust.is_a?(Array)
+          return "ruby=#{ruby.inspect} rust=#{rust.inspect}" unless ruby.is_a?(Hash)
 
           differing = (ruby.keys | rust.keys).reject { |key| ruby.fetch(key, nil) == rust.fetch(key, nil) }
-          log("#{header}: #{differing.size} differ\n#{differences(differing, ruby, rust).join("\n")}")
+          "#{differing.size} differ\n#{differences(differing, ruby, rust).join("\n")}"
+        end
+
+        def array_differences(ruby, rust)
+          return "same elements, in another order" if (ruby - rust).empty? && (rust - ruby).empty?
+
+          "only ruby=#{(ruby - rust).inspect} only rust=#{(rust - ruby).inspect}"
         end
 
         def differences(keys, ruby, rust)

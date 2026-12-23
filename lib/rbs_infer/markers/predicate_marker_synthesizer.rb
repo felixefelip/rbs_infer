@@ -28,8 +28,8 @@ module RbsInfer::Markers
     # and `RbsBuilder` consume one shape regardless of origin.
     MarkerClass = SetterMarkerSynthesizer::MarkerClass
 
-    # @param inferred_entries [Array<Steep::Postconditions::InferredEntry>]
-    #   The entries `Steep::Postconditions::Inferrer.infer(...)` returned
+    # @param inferred_entries [Array<RbsInfer::Signatures::SteepBridge::PostconditionEntries::Entry>]
+    #   The entries `SteepBridge#postcondition_inferred_entries` returned
     #   for the source under analysis.
     # @param target_class [String] only entries matching this class
     #   contribute markers — the analyzer scopes synthesis per file.
@@ -93,7 +93,7 @@ module RbsInfer::Markers
         ivar_name = ivar_sym.to_s.sub(/\A@/, "")
         next unless reader_ivars.include?(ivar_name)
 
-        overrides[ivar_name] = format_type(refined_type)
+        overrides[ivar_name] = refined_type
       end
       overrides
     end
@@ -110,16 +110,8 @@ module RbsInfer::Markers
         name = method_sym.to_s
         next if name.empty?
 
-        overrides[name] = format_type(refined_type)
+        overrides[name] = refined_type
       end
-    end
-
-    # The `InferredEntry` carries `Steep::AST::Types::t` instances; we
-    # need RBS-printable strings for the `attr_reader x: Type` line.
-    # `Steep::AST::Types::*#to_s` already produces RBS-compatible
-    # output (with leading `::`); use it directly.
-    def format_type(type)
-      type.to_s
     end
 
     def marker_short_name_for(method_name)
