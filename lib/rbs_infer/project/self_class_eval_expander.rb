@@ -4,8 +4,6 @@ require "prism"
 require_relative "source_expanders"
 require_relative "reopening_call"
 require_relative "block_reopen"
-require "steep/postconditions/marker_naming"
-
 module RbsInfer::Project
   # Desugars `self.class.class_eval do … end` written inside an INSTANCE method
   # into a reopening of the class that method is defined in:

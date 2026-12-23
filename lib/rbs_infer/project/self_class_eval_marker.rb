@@ -1,7 +1,6 @@
 # frozen_string_literal: true
 
 require "prism"
-require "steep/postconditions/marker_naming"
 require_relative "self_class_eval_expander"
 
 module RbsInfer::Project
