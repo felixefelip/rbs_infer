@@ -167,6 +167,21 @@ RSpec.describe RbsInfer::Signatures::SteepBridge, :dummy_app do
       expect(result["bar"]["idx"]).to eq("Integer")
     end
 
+    it "names the variables of a destructured block parameter, not the parameter" do
+      code = <<~RUBY
+        class Foo
+          def bar
+            [[1, "a"]].each do |(num, str)|
+              num
+            end
+          end
+        end
+      RUBY
+
+      result = bridge.local_var_types_per_method(code, file: nil)
+      expect(result["bar"].keys).to contain_exactly("num", "str")
+    end
+
     it "captures hash each block parameters" do
       code = <<~RUBY
         class Foo

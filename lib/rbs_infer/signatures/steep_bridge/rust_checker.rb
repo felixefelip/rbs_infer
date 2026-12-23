@@ -47,11 +47,6 @@ module RbsInfer
           end
         end
 
-        def expression_types(session, typing)
-          typed = keyed(session.expression_types(typing)) { |type| !%w[untyped bot].include?(type) }
-          typed.merge(keyed(session.call_self_types(typing)))
-        end
-
         def keyed(rows)
           rows.each_with_object({}) do |(first_line, column, last_line, last_column, answer), result|
             type = TypeFormatter.format_answer(answer)
@@ -72,9 +67,15 @@ module RbsInfer
         def report(query, file, ruby, rust)
           return if ruby == rust
 
-          differing = (ruby.keys | rust.keys).reject { |key| ruby[key] == rust[key] }
-          lines = differing.map { |key| "  #{key}: ruby=#{ruby[key].inspect} rust=#{rust[key].inspect}" }
-          log("#{query} #{file || "(no file)"}: #{differing.size} differ\n#{lines.join("\n")}")
+          header = "#{query} #{file || "(no file)"}"
+          return log("#{header}: ruby=#{ruby.inspect} rust=#{rust.inspect}") unless ruby.is_a?(Hash)
+
+          differing = (ruby.keys | rust.keys).reject { |key| ruby.fetch(key, nil) == rust.fetch(key, nil) }
+          log("#{header}: #{differing.size} differ\n#{differences(differing, ruby, rust).join("\n")}")
+        end
+
+        def differences(keys, ruby, rust)
+          keys.map { |key| "  #{key}: ruby=#{ruby.fetch(key, nil).inspect} rust=#{rust.fetch(key, nil).inspect}" }
         end
 
         def log(text)

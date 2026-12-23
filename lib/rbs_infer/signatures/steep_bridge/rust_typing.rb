@@ -6,6 +6,20 @@ module RbsInfer
       # What a query asks of `RustChecker`'s session: a typing of the source, and
       # the registry it was checked with.
       module RustTyping
+        def answered(query, file, *arguments, **keywords)
+          return send(:"rust_#{query}", *arguments, **keywords) if RustChecker.mode == "rust"
+
+          ruby = send(:"ruby_#{query}", *arguments, **keywords)
+          RustChecker.compare(query, file, ruby) { send(:"rust_#{query}", *arguments, **keywords) }
+          ruby
+        end
+
+        def rust_checked(source_code, file)
+          context = SteepEnvironment.steep_context or return []
+          session = rust_session(context)
+          [session, rust_type_check(source_code, CheckedPath.of(source_code, file), context)]
+        end
+
         def rust_type_check(source_code, path, context)
           session = rust_session(context)
           cache = (self.class.shared(context)[:rust_type_checks] ||= {}.compare_by_identity)[session] ||= {}
