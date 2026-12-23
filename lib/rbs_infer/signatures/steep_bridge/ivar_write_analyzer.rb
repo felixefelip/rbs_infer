@@ -1,9 +1,7 @@
 class RbsInfer::Signatures::SteepBridge
   class IvarWriteAnalyzer
-    def initialize(trees:, constructor_bindings:, literal_methods:)
+    def initialize(trees:)
       @trees = trees
-      @constructor_bindings = constructor_bindings
-      @literal_methods = literal_methods
     end
 
     # Returns { "var_name" => "Type" } for instance variable writes
@@ -172,8 +170,7 @@ class RbsInfer::Signatures::SteepBridge
     private
 
     def hash_element_writes(tree, attr_writers, target_class, singleton)
-      HashElementWrites.recorded(tree, target_class:, singleton:, constructor_bindings: @constructor_bindings,
-                                       literal_methods: @literal_methods) do |elements|
+      HashElementWrites.recorded(tree, target_class:, singleton:) do |elements|
         collect_scoped_write_node_ids(tree.node, attr_writers, target_class, singleton, elements: elements)
       end
     end

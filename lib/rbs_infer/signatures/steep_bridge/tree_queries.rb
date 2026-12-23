@@ -43,7 +43,8 @@ module RbsInfer
           return rust_checked_tree(source_code, file) if side == :rust
 
           typing = type_check(source_code, file:) or return nil
-          checked_trees[typing] ||= CheckedTree::Steep.new(typing)
+          checked_trees[typing] ||= CheckedTree::Steep.new(typing, constructor_bindings: @constructor_bindings,
+                                                                   literal_methods: @literal_method_registry)
         end
 
         private
@@ -68,15 +69,15 @@ module RbsInfer
 
         def ivar_write_analyzer(side)
           (@ivar_write_analyzers ||= {})[side] ||=
-            IvarWriteAnalyzer.new(trees: trees(side), constructor_bindings: @constructor_bindings,
-                                  literal_methods: @literal_method_registry)
+            IvarWriteAnalyzer.new(trees: trees(side))
         end
 
         def rust_checked_tree(source_code, file)
           session, typing = rust_checked(source_code, file)
           return nil unless typing
 
-          checked_trees[typing] ||= CheckedTree::Rust.new(session, typing)
+          checked_trees[typing] ||= CheckedTree::Rust.new(session, typing,
+                                                          registry: rust_registry(SteepEnvironment.steep_context))
         end
 
         def checked_trees = @checked_trees ||= {}.compare_by_identity
