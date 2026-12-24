@@ -7,15 +7,11 @@ module RbsInfer
         # Returns the type of a specific node within the typing result.
         # Useful for resolving argument types in call sites.
         # Returns { expression_key => "Type" } for all typed expressions.
-        def all_expression_types(source_code, file:)
-          return rust_expression_types(source_code, file:) if RustChecker.mode == "rust"
+        def all_expression_types(source_code, file:) = answered(:all_expression_types, file, source_code, file:)
 
-          ruby = ruby_expression_types(source_code, file:)
-          RustChecker.compare("all_expression_types", file, ruby) { rust_expression_types(source_code, file:) }
-          ruby
-        end
+        private
 
-        def ruby_expression_types(source_code, file:)
+        def ruby_all_expression_types(source_code, file:)
           typing = type_check(source_code, file:) or return {}
 
           typed_expressions(typing).merge(
@@ -35,11 +31,19 @@ module RbsInfer
           result
         end
 
-        def rust_expression_types(source_code, file:)
-          context = SteepEnvironment.steep_context or return {}
-          typing = rust_type_check(source_code, CheckedPath.of(source_code, file), context) or return {}
+        def rust_all_expression_types(source_code, file:)
+          session, typing = rust_checked(source_code, file)
+          return {} unless typing
 
-          RustChecker.expression_types(rust_session(context), typing)
+          nodes, = rust_nodes(source_code, file)
+
+          typed = nodes.each_with_object({}) do |node, result|
+            next if %w[untyped bot].include?(node.type)
+
+            result[SteepBridge.expression_key(node.first_line, node.column, node.last_line, node.last_column)] =
+              node.type
+          end
+          typed.merge(RustChecker.keyed(session.call_self_types(typing)))
         end
       end
     end

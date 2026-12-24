@@ -8,6 +8,8 @@ require_relative "steep_bridge/rust_checker"
 require_relative "steep_bridge/rust_typing"
 require_relative "steep_bridge/expression_types"
 require_relative "steep_bridge/sidecar_stores"
+require_relative "steep_bridge/typed_nodes"
+require_relative "steep_bridge/sidecar_reads"
 
 module RbsInfer::Signatures
   # Bridge to Steep's TypeConstruction for resolving expression types.
@@ -27,6 +29,8 @@ module RbsInfer::Signatures
     include RustTyping
     include ExpressionTypes
     include SidecarStores
+    include TypedNodes
+    include SidecarReads
     extend Forwardable
 
     def_delegators :@ivar_write_analyzer, :ivar_write_types, :ivar_write_types_per_method, :with_stored_keys
@@ -41,75 +45,6 @@ module RbsInfer::Signatures
       @source_files = source_files
       @ivar_write_analyzer = IvarWriteAnalyzer.new(steep_bridge: self, constructor_bindings: constructor_bindings,
                                                    literal_methods: @literal_method_registry)
-    end
-
-    # Returns { "var_name" => "Type" } for all local variable assignments
-    # in all methods of the given source code.
-    # Result is keyed by method name: { "method_name" => { "var" => "Type" } }
-    def local_var_types_per_method(source_code, file:)
-      typing = type_check(source_code, file:)
-      return {} unless typing
-
-      result = Hash.new { |h, k| h[k] = {} }
-
-      typing.each_typing do |node, type|
-        # :lvasgn = local variable assignment (x = expr)
-        # :procarg0 = single block parameter (|x|)
-        # :arg = block parameter in multi-param blocks (|x, y|);
-        #        also matches def params, but those are typically untyped and get filtered below
-        next unless %i[lvasgn procarg0 arg].include?(node.type)
-
-        type_str = RbsInfer::Signatures::SteepBridge::TypeFormatter.format_type(type)
-        next if %w[untyped nil bot].include?(type_str)
-
-        var_name = node.children[0].to_s
-        # A body checked with `@type self_method:` has no enclosing `def` — an ERB template
-        # compiles to a method at runtime, so its code is top-level in the source. Dropping
-        # those locals loses every block param a template binds (`@posts.each do |post|`),
-        # which is what types a helper's argument at the call site.
-        method_name = find_enclosing_method(node, typing) || self_method_name(typing)
-        next unless method_name
-
-        result[method_name][var_name] = type_str
-      end
-
-      result
-    end
-
-    # Types of local variable READS, keyed by `[line, column]` of the read.
-    #
-    # `local_var_types_per_method` above answers "what type does this variable
-    # have in this method": one answer per variable, which therefore cannot
-    # express narrowing, a positional property. Steep has already computed the
-    # narrowed type — it is sitting on the `:lvar` node:
-    #
-    #   if session = find_session_by_cookie   # :lvasgn -> (Session & Validated)?
-    #     set_current_session session          # :lvar   -> (Session & Validated)
-    #   end
-    #
-    # Reading the assignment's type for that argument is what had a caller
-    # passing "possibly nil" where the code cannot (felixefelip/rbs_infer#142).
-    #
-    # Keyed by line and CHARACTER column so a Prism node can look itself up:
-    # Prism counts columns in bytes (`start_column`) and in characters
-    # (`start_character_column`), while Parser counts characters — matching on
-    # the character column is what keeps a source with multibyte text aligned.
-    def local_var_read_types(source_code, file:)
-      typing = type_check(source_code, file:)
-      return {} unless typing
-
-      result = {}
-      typing.each_typing do |node, type|
-        next unless node.type == :lvar
-
-        type_str = RbsInfer::Signatures::SteepBridge::TypeFormatter.format_type(type)
-        # An unusable answer defers to the per-method map rather than
-        # overriding it with nothing.
-        next if %w[untyped bot].include?(type_str)
-
-        result[[node.loc.line, node.loc.column]] = type_str
-      end
-      result
     end
 
     def forwarded_block_requirements(source_code, file:, open_signatures:)
@@ -130,31 +65,6 @@ module RbsInfer::Signatures
 
     def method_return_types_by_kind(source_code, file:)
       return_type_analyzer.method_return_types_by_kind(source_code, file:)
-    end
-
-    # Returns { "CONSTANT_NAME" => "Type" } for every `NAME = expr` /
-    # `Foo::NAME = expr` in the source, typed from the RHS expression.
-    # Keyed by the bare constant name (the `:casgn` node's name child), so
-    # a path write (`Foo::BAR = ...`) keys as `"BAR"` — matching how
-    # `ClassMemberCollector` records the member. Same oracle role as
-    # `method_return_types`: Steep types the whole RHS (arrays, hashes,
-    # comparison/arithmetic chains, and — once the class's RBS exists —
-    # `new`-bearing collection builders), so rbs_infer#37 doesn't
-    # re-implement chain typing.
-    def constant_types(source_code, file:)
-      typing = type_check(source_code, file:)
-      return {} unless typing
-
-      result = {}
-      typing.each_typing do |node, type|
-        next unless node.type == :casgn
-
-        type_str = RbsInfer::Signatures::SteepBridge::TypeFormatter.format_type(type)
-        next if %w[untyped bot void].include?(type_str)
-
-        result[node.children[1].to_s] = type_str
-      end
-      result
     end
 
     # Cross-file complement to `constant_types`: resolves a constant reference
@@ -262,32 +172,6 @@ module RbsInfer::Signatures
       candidates.uniq
     end
 
-    # Byte ranges of the branches Steep proved cannot run in `source_code`.
-    #
-    # Steep decides this while typing an `if`/`unless`: when the condition makes
-    # the truthy (or falsy) environment `unreachable`, the clause is dead, and it
-    # says so as a `Ruby::UnreachableBranch`. That verdict is the entire answer to
-    # "does this `return` happen" — a question a syntactic walk over the body
-    # cannot ask, and the reason a guard the checker has already refuted still
-    # widened the method's return type (felixefelip/rbs_infer#286).
-    #
-    # Answered in BYTE offsets, because the caller reads Prism nodes: Steep's
-    # parser indexes its buffer by CHARACTER, so one non-ASCII byte earlier in the
-    # file is enough to slide every range onto the wrong node.
-    def unreachable_branch_ranges(source_code, file:)
-      typing = type_check(source_code, file:)
-      return [] unless typing
-
-      typing.errors.filter_map do |error|
-        next unless error.is_a?(Steep::Diagnostic::Ruby::UnreachableBranch)
-
-        range = error.node&.loc&.expression
-        next unless range
-
-        byte_offset(source_code, range.begin_pos)...byte_offset(source_code, range.end_pos)
-      end
-    end
-
     # Runs Steep's `Postconditions::Inferrer` against the source and
     # returns the resulting `InferredEntry` array. These describe what
     # ivars each method narrows (unconditional for setters, when_true
@@ -343,106 +227,6 @@ module RbsInfer::Signatures
                      location.end_line, location.end_character_column)
     end
 
-    # Returns `{ "method_name" => "Self & Self::Validated" }` for `class_name`,
-    # derived from the `applies_self` callback sidecar entries
-    # (`.steep_callbacks.yml`, felixefelip/steep#27) loaded into the
-    # callbacks store. rbs_rails' `ModelCallbacksGenerator` emits these for
-    # after-validation lifecycle callbacks (`after_create`, `after_save`, …)
-    # and their transitive self-call closure — so inside such a handler the
-    # record is known validated and `self` refines to `Model & Model::Validated`.
-    #
-    # rbs_infer needs this because Steep keeps a `self` node as the abstract
-    # `self` token in its typing output (the refinement only affects dispatch,
-    # never the recorded node type), so the narrowed self type can't be read
-    # back from `each_typing`. Reading the sidecar — the same source of truth
-    # Steep consumes — lets call-site inference resolve `Klass.new(self)`
-    # inside a callback to the validated type instead of the bare class.
-    def callback_self_types(class_name)
-      return {} unless class_name
-
-      store = callbacks_store
-      return {} if store.nil? || store.empty?
-
-      key = class_name.to_s.sub(/\A::/, "")
-      entries = store.entries_by_class[key]
-      return {} unless entries
-
-      result = {}
-      entries.each do |entry|
-        next unless entry.applies_self
-
-        entry.runs_before.each do |method_sym|
-          result[method_sym.to_s] ||= entry.applies_self
-        end
-      end
-      result
-    end
-
-    # `{ "set_post" => { "@post" => "(::Post & ::Post::Validated)" } }` — for each
-    # instance method of `class_name`, the ivars its postcondition proves populated
-    # once it has run.
-    #
-    # rbs_infer needs this for the same reason it needs `callback_self_types`: the
-    # narrowing is a FLOW fact, and the analyzer has no flow analysis. A controller's
-    # declared `@post` is `(Post | (Post & Post::Validated))?` — nilable, because the
-    # ivar is assigned in `set_post` rather than in `initialize` — but at a call site
-    # that the pseudo-code shows running AFTER `set_post`, the narrowed type holds.
-    # Reading the same sidecar Steep consumes lets call-site inference use it
-    # (felixefelip/rbs_infer#109).
-    def postcondition_established_ivars(class_name)
-      return {} unless class_name
-
-      store = postconditions_store
-      return {} if store.nil? || store.empty?
-
-      key = class_name.to_s.sub(/\A::/, "")
-      result = {}
-      store.entries.each do |(entry_class, method_name), entry|
-        next unless entry_class == key
-
-        types = entry.unconditional&.ivar_type_strings
-        next if types.nil? || types.empty?
-
-        result[method_name.to_s] = types.transform_keys(&:to_s)
-      end
-      result
-    end
-
-    # `{ "render" => [{ param: "target", pattern: ":edit", ivars: { "@post" => "..." } }] }`
-    # — the argument-sensitive partitions of `class_name`'s methods
-    # (felixefelip/steep#89, #91, #95).
-    #
-    # The fork records, per (method, parameter, literal), what the callers passing that
-    # literal had established. Inside a `when :edit` branch the facts of the `:edit`
-    # partition hold, which is how a shared dispatcher like a controller's `render`
-    # override stays precise instead of collapsing to the meet over all its callers.
-    # rbs_infer needs it for the same reason it needs `postcondition_established_ivars`:
-    # the narrowing is a flow fact and the analyzer has no flow analysis.
-    def argument_entry_partitions(class_name)
-      return {} unless class_name
-
-      store = postconditions_store
-      return {} if store.nil? || store.empty?
-
-      key = class_name.to_s.sub(/\A::/, "")
-      result = Hash.new { |h, k| h[k] = [] }
-      store.argument_entry_facts.each do |(entry_class, method_name), partitions|
-        next unless entry_class == key
-
-        partitions.each do |partition|
-          ivars = partition[:ivars]
-          next if ivars.nil? || ivars.empty?
-
-          result[method_name.to_s] << {
-            param: partition[:param_name].to_s,
-            pattern: partition[:pattern].to_s,
-            ivars: ivars.transform_keys(&:to_s).transform_values(&:to_s)
-          }
-        end
-      end
-      result
-    end
-
     # Type-checks a source string and returns Steep's `typing` (or nil). This
     # is the single most expensive operation in the pipeline (a full Steep
     # synthesize), and the ~7 oracle methods above each call it — so one
@@ -492,10 +276,6 @@ module RbsInfer::Signatures
         @shared
       end
     end
-
-    # `"Class#method"` for each method a class body defines only in a branch
-    # the checker found it never takes (felixefelip/steep#378).
-    def unreached_definitions = postconditions_store&.unreached_definitions || Set[]
 
     # What every call of `method_key` returned together, which the checker
     # answers that method's whole body with (`CallSiteUnions.body_answer`).
@@ -569,50 +349,6 @@ module RbsInfer::Signatures
 
     def contracts_base_dir
       RbsInfer::Project::BaseDir.current
-    end
-
-    # The method a top-level body stands for, from its `@type self_method:` annotation
-    # (felixefelip/steep#85), or nil when the body carries none.
-    def self_method_name(typing)
-      root = typing.source.node or return nil
-      (typing.source.mapping[root] || []).each do |annot|
-        return annot.method_name.to_s if annot.is_a?(Steep::AST::Annotation::SelfMethod)
-      end
-      nil
-    rescue StandardError
-      nil
-    end
-
-    def find_enclosing_method(node, typing)
-      # Walk up from the node to find the enclosing def
-      # Since Parser AST nodes don't have parent pointers, we search
-      # through the typing's source node tree
-      source_node = typing.source.node
-      find_method_for_node(source_node, node)
-    end
-
-    def find_method_for_node(root, target)
-      current_method = nil
-      search_for_method(root, target, current_method)
-    end
-
-    def search_for_method(node, target, current_method)
-      return nil unless node.is_a?(Parser::AST::Node)
-
-      if node.type == :def
-        current_method = node.children[0].to_s
-      elsif node.type == :defs
-        current_method = node.children[1].to_s
-      end
-
-      return current_method if node.equal?(target)
-
-      node.children.each do |child|
-        result = search_for_method(child, target, current_method)
-        return result if result
-      end
-
-      nil
     end
   end
 end
