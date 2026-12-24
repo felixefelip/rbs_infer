@@ -23,32 +23,14 @@ module RbsInfer::Inference
     end
 
     def compute(source, path)
-      buffer = ::Parser::Source::Buffer.new(path.to_s, 1, source: source)
-      root = Steep::Source.new_parser.parse(buffer)
-      result = {}
-      each_def(root) do |node|
-        name = node.type == :defs ? node.children[1] : node.children[0]
-        body = node.type == :defs ? node.children[3] : node.children[2]
-        next unless body
-
-        locals = Steep::Contracts::AliasResolver.local_aliases(body).keys.map(&:to_s)
-        result[[name.to_s, node.loc.line]] = locals.to_set unless locals.empty?
-      end
-      result
-    rescue ::Parser::SyntaxError => e
+      RbsInfer::Signatures::SteepCalls.local_aliases(source, path:)
+    rescue ::Parser::SyntaxError, ArgumentError => e
       # The source Prism parsed, refused by the checker's parser (a construct
       # its translation does not take). No local is then read as a reader,
       # which costs types and nothing else — said here, since nothing else
       # shows it. Any other error is a bug, and is left to surface.
       warn "[rbs_infer] could not read the locals of #{path}: #{e.class}: #{e.message}"
       {}
-    end
-
-    def each_def(node, &block)
-      return unless node.is_a?(::Parser::AST::Node)
-
-      yield node if %i[def defs].include?(node.type)
-      node.children.each { |child| each_def(child, &block) }
     end
   end
 end

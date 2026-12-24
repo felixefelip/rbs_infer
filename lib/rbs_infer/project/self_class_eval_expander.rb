@@ -100,9 +100,9 @@ module RbsInfer::Project
     # the methods entirely.
     def marker_for(relocation)
       return nil unless relocation.method
-      return nil unless Steep::Postconditions::MarkerNaming.valid_method_name?(relocation.method)
+      return nil unless RbsInfer::Signatures::SteepCalls.valid_method_name?(relocation.method)
 
-      name = Steep::Postconditions::MarkerNaming.marker_name_for(relocation.target, relocation.method)
+      name = RbsInfer::Signatures::SteepCalls.marker_name_for(relocation.target, relocation.method)
       name.split("::").last&.match?(/\A[A-Z]\w*\z/) ? name : nil
     end
 

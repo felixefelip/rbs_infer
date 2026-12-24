@@ -141,9 +141,9 @@ module RbsInfer::Markers
     # full prefix-and-segment rule visible in one place. Returns nil
     # for method names that strip to empty (e.g. `:"="`).
     def marker_short_name_for(method_name)
-      return nil unless Steep::Postconditions::MarkerNaming.valid_method_name?(method_name)
+      return nil unless RbsInfer::Signatures::SteepCalls.valid_method_name?(method_name)
 
-      "After#{Steep::Postconditions::MarkerNaming.pascal_case(method_name)}"
+      "After#{RbsInfer::Signatures::SteepCalls.pascal_case(method_name)}"
     end
   end
 end
