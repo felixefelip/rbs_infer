@@ -20,6 +20,16 @@ module RbsInfer
       # `self`, for the methods that have any.
       def local_aliases(source, path:) = answered(:local_aliases, source, path.to_s)
 
+      # `source` with `annotations` written into each declaration of the scope
+      # `anchor` names, or appended where it has none.
+      def inject_annotations(source, annotations:, anchor:)
+        answered(:inject_annotations, source, Array(annotations), anchor.to_s)
+      end
+
+      # `source` with `# @type self:` on the signature line of each method of
+      # the scope `anchor` names that `defs` gives a self type.
+      def inject_defs(source, defs:, anchor:) = answered(:inject_defs, source, defs, anchor.to_s)
+
       def answered(query, *arguments)
         rust = lambda do
           SteepBridge::RustChecker.load!
@@ -45,6 +55,22 @@ module RbsInfer
       def ruby_valid_method_name?(method_name) = Steep::Postconditions::MarkerNaming.valid_method_name?(method_name)
 
       def rust_valid_method_name?(method_name) = SteepRust.valid_method_name?(method_name)
+
+      def ruby_inject_annotations(source, annotations, anchor)
+        Steep::Source::ModuleSelfTypes.inject(source, annotations:, anchor:)
+      end
+
+      def rust_inject_annotations(source, annotations, anchor)
+        SteepRust.inject_annotations(source, annotations, anchor)
+      end
+
+      def ruby_inject_defs(source, defs, anchor) = Steep::Source::ModuleSelfTypes.inject_defs(source, defs:, anchor:)
+
+      def rust_inject_defs(source, defs, anchor)
+        return source unless defs.is_a?(Hash)
+
+        SteepRust.inject_defs(source, defs.map { |name, type| [name.to_s, (type if type.is_a?(String))] }, anchor)
+      end
 
       def ruby_local_aliases(source, path)
         root = Steep::Source.new_parser.parse(::Parser::Source::Buffer.new(path, 1, source: source))
