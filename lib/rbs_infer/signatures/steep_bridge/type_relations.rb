@@ -6,6 +6,12 @@ module RbsInfer
       # How a signature's type relates to the one Steep gives a body, asked of
       # Steep's own subtyping so the answer cannot drift from its diagnostics.
       module TypeRelations
+        def accepts?(declared, value) = answered(:accepts?, nil, declared, value)
+
+        def literal_refinement?(declared, value) = answered(:literal_refinement?, nil, declared, value)
+
+        def refinement?(declared, value) = answered(:refinement?, nil, declared, value)
+
         # Whether a body typed `value` satisfies a declaration of `declared` —
         # exactly the relation `Ruby::MethodBodyTypeMismatch` reports on, asked of
         # Steep's own subtyping check so the answer cannot drift from the error.
@@ -15,7 +21,7 @@ module RbsInfer
         # does not have (`self`/`instance`/`class`, whose referent is the enclosing
         # definition). A caller that corrects a signature on `false` must not
         # correct on `nil`, so the two are never collapsed here.
-        def accepts?(declared, value)
+        def ruby_accepts?(declared, value)
           types = comparable_types(declared, value) or return nil
           declared_type, value_type = types
 
@@ -29,7 +35,7 @@ module RbsInfer
         # `["a", "b"]` against `Array[String]`, `false` against `bool`.
         #
         # Three-valued like `accepts?`.
-        def literal_refinement?(declared, value)
+        def ruby_literal_refinement?(declared, value)
           types = comparable_types(declared, value) or return nil
           declared_type, value_type = types
           return false unless literal_bearing?(value_type)
@@ -46,7 +52,7 @@ module RbsInfer
         # `(String | Integer)`, `"a"` against `String`.
         #
         # Three-valued like `accepts?`.
-        def refinement?(declared, value)
+        def ruby_refinement?(declared, value)
           types = comparable_types(declared, value) or return nil
           declared_type, value_type = types
 
@@ -55,6 +61,18 @@ module RbsInfer
         end
 
         private
+
+        def rust_accepts?(declared, value) = rust_relation("accepts", declared, value)
+
+        def rust_literal_refinement?(declared, value) = rust_relation("literal_refinement", declared, value)
+
+        def rust_refinement?(declared, value) = rust_relation("refinement", declared, value)
+
+        def rust_relation(relation, declared, value)
+          context = SteepEnvironment.steep_context or return nil
+
+          rust_session(context).relation(relation, declared.to_s, value.to_s)
+        end
 
         # Both types as Steep types, or nil where either cannot be compared.
         def comparable_types(declared, value)
