@@ -80,7 +80,7 @@ RSpec.describe "a block a method passes on through super" do
     expect(rbs).to include("def blockless: (untyped key) -> untyped")
   end
 
-  it "takes no block when super is given one of its own" do
+  it "takes no block when super is given one of its own", rust_port_gap: "felixefelip/steep#939" do
     rbs = child_rbs(<<~RUBY)
       def required(key)
         super(key) { |n| n }
