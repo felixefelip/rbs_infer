@@ -12,6 +12,7 @@ require_relative "steep_bridge/typed_nodes"
 require_relative "steep_bridge/sidecar_reads"
 require_relative "steep_bridge/checked_tree"
 require_relative "steep_bridge/tree_queries"
+require_relative "steep_bridge/postcondition_entries"
 
 module RbsInfer::Signatures
   # Bridge to Steep's TypeConstruction for resolving expression types.
@@ -34,6 +35,7 @@ module RbsInfer::Signatures
     include TypedNodes
     include SidecarReads
     include TreeQueries
+    include PostconditionEntries
 
     def initialize(literal_method_registry:, constructor_bindings:, source_files:)
       # The corpus registry is a project-wide snapshot. Each bridge augments it
@@ -167,19 +169,6 @@ module RbsInfer::Signatures
     # the rbs_infer side) keeps the two emitters semantically aligned
     # for free: whenever Steep learns a new predicate shape, rbs_infer
     # picks it up without code change.
-    def postcondition_inferred_entries(source_code, file:)
-      typing = type_check(source_code, file:)
-      return [] unless typing
-
-      subtyping = steep_subtyping
-      return [] unless subtyping
-
-      Steep::Postconditions::Inferrer.infer(typing.source, typing, subtyping)
-    rescue StandardError => e
-      Steep.logger.warn { "[rbs_infer] postcondition inferrer failed: #{e.message}" } if defined?(Steep.logger)
-      []
-    end
-
     # The key an expression is filed under in `all_expression_types`: its full
     # RANGE, both ends.
     #
