@@ -61,7 +61,8 @@ RSpec.describe RbsInfer::Inference::InheritedSelfTypes do
       mixin_index: RbsInfer::Project::MixinIndex.new(files),
       steep_bridge: RbsInfer::Signatures::SteepBridge.new(
         literal_method_registry: Steep::Project::LiteralMethodRegistry.from_paths(files),
-        constructor_bindings: Steep::Project::ConstructorBindingRegistry.from_paths(files)
+        constructor_bindings: Steep::Project::ConstructorBindingRegistry.from_paths(files),
+        source_files: files
       )
     ).narrow(class_name, method_name)
   end

@@ -6,7 +6,8 @@ require "rbs_infer"
 RSpec.describe RbsInfer::Signatures::SteepBridge::ClassVariableWriteAnalyzer, :dummy_app do
   let(:bridge) do
     RbsInfer::Signatures::SteepBridge.new(literal_method_registry: Steep::Project::LiteralMethodRegistry.new,
-                                          constructor_bindings: Steep::Project::ConstructorBindingRegistry.new)
+                                          constructor_bindings: Steep::Project::ConstructorBindingRegistry.new,
+                                          source_files: [])
   end
   let(:analyzer) { described_class.new(steep_bridge: bridge) }
 

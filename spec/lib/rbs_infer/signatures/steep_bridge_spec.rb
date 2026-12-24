@@ -6,7 +6,7 @@ RSpec.describe RbsInfer::Signatures::SteepBridge, :dummy_app do
 
   def new_bridge(literal_method_registry = Steep::Project::LiteralMethodRegistry.new)
     described_class.new(literal_method_registry: literal_method_registry,
-                        constructor_bindings: Steep::Project::ConstructorBindingRegistry.new)
+                        constructor_bindings: Steep::Project::ConstructorBindingRegistry.new, source_files: [])
   end
 
   describe "#initialize" do

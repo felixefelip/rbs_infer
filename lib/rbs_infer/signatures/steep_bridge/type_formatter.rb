@@ -1,7 +1,7 @@
 class RbsInfer::Signatures::SteepBridge
   class TypeFormatter
     class << self
-      def format_type(steep_type) # rubocop:todo Metrics/MethodLength
+      def format_type(steep_type)
         # `Steep::AST::Types::Logic::*` are internal types Steep uses for
         # predicate-narrowing flow analysis (e.g., the body of
         # `def x?; !@y.nil?; end` types as `Logic::Not`). They have no
@@ -29,8 +29,20 @@ class RbsInfer::Signatures::SteepBridge
           return "[ #{steep_type.types.map { |element| format_type(element) }.join(", ")} ]"
         end
 
-        str = erase_type_variables(steep_type).to_s
+        format_text(erase_type_variables(steep_type).to_s)
+      end
 
+      # A type as `SteepRust::Session` answers it: `:logic`, a tuple's
+      # elements, or the text `format_type` rewrites.
+      def format_answer(answer)
+        case answer
+        when :logic then "bool"
+        when Array then "[ #{answer.map { |element| format_answer(element) }.join(", ")} ]"
+        else format_text(answer)
+        end
+      end
+
+      def format_text(str) # rubocop:todo Metrics/MethodLength
         # Remove leading :: from all type names
         str = str.gsub(/(^|[\[(, |])::/) { ::Regexp.last_match(1) }
 
