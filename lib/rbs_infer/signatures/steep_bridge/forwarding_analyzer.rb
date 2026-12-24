@@ -1,7 +1,7 @@
 class RbsInfer::Signatures::SteepBridge
   class ForwardingAnalyzer
-    def initialize(steep_bridge:)
-      @steep_bridge = steep_bridge
+    def initialize(trees:)
+      @trees = trees
     end
 
     # Methods whose parameter list ends in `...`, after required positionals
@@ -32,12 +32,12 @@ class RbsInfer::Signatures::SteepBridge
     # every nilable call follows (`MethodTypeResolver#optimistic_receiver`).
     # Nothing here decides it.
     def forwarded_call_targets(source_code, file:)
-      typing = @steep_bridge.type_check(source_code, file:)
-      return {} unless typing
+      tree = @trees.checked(source_code, file:)
+      return {} unless tree
 
       targets = {}
-      each_forwarding_def(typing.source.node) do |def_node, method_key|
-        callees = forwarding_calls(def_node).map { |send_node| target(typing, send_node) }
+      each_forwarding_def(tree.node) do |def_node, method_key|
+        callees = forwarding_calls(def_node).map { |send_node| target(tree, send_node) }
         next if callees.empty? || callees.any?(&:nil?) || callees.uniq.size != 1
 
         targets[method_key] = callees.first
@@ -66,9 +66,9 @@ class RbsInfer::Signatures::SteepBridge
       args.children[..-2].all? { |arg| arg.type == :arg }
     end
 
-    def target(typing, send_node)
+    def target(tree, send_node)
       count = leading(send_node) or return nil
-      callee(typing, send_node)&.merge(leading: count)
+      callee(tree, send_node)&.merge(leading: count)
     end
 
     # How many plain positionals the call writes ahead of `...`; nil for
@@ -102,29 +102,23 @@ class RbsInfer::Signatures::SteepBridge
     # The one method a call resolved to, or nil when it resolved to several
     # (a union receiver whose halves declare it apart). A call the checker
     # resolved to none answers with its receiver's type.
-    def callee(typing, send_node)
-      call = typing.call_of(node: send_node)
-      decls = call.respond_to?(:method_decls) ? call.method_decls.to_a : []
-      return unresolved(typing, send_node) if decls.empty?
+    def callee(tree, send_node)
+      decls = tree.decls(send_node) or return nil
+      return unresolved(tree, send_node) if decls.empty?
 
-      names = decls.map(&:method_name).uniq
+      names = decls.map { |decl| [decl.singleton, decl.class_name, decl.method_name] }.uniq
       return nil unless names.size == 1
 
-      name = names.first
-      kind = name.is_a?(Steep::SingletonMethodName) ? :singleton : :instance
-      { kind: kind, class_name: name.type_name.to_s.delete_prefix("::"), method_name: name.method_name.to_s }
-    rescue Steep::Typing::UnknownNodeError
-      nil
+      singleton, class_name, method_name = names.first
+      { kind: singleton ? :singleton : :instance, class_name: class_name.delete_prefix("::"), method_name: }
     end
 
-    def unresolved(typing, send_node)
+    def unresolved(tree, send_node)
       receiver = send_node.children[0] or return nil
-      type = RbsInfer::Signatures::SteepBridge::TypeFormatter.format_type(typing.type_of(node: receiver))
+      type = tree.type_text(receiver)
       return nil if type.nil? || type == "untyped"
 
       { receiver_type: type, method_name: send_node.children[1].to_s }
-    rescue Steep::Typing::UnknownNodeError
-      nil
     end
   end
 end

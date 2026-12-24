@@ -2,8 +2,8 @@ class RbsInfer::Signatures::SteepBridge
   class BlockAnalyzer
     SUPERS = %i[super zsuper].freeze
 
-    def initialize(steep_bridge:)
-      @steep_bridge = steep_bridge
+    def initialize(trees:)
+      @trees = trees
     end
 
     # Methods that hand their own block to someone else, mapped to what that
@@ -28,14 +28,14 @@ class RbsInfer::Signatures::SteepBridge
     # block is required would type the forwarded proc as non-nil, and the callee
     # would then be asked the wrong question (felixefelip/rbs_infer#487).
     def forwarded_block_requirements(source_code, file:, open_signatures:)
-      typing = @steep_bridge.type_check(with_open_signatures(source_code, open_signatures), file:)
-      return {} unless typing
+      tree = @trees.checked(with_open_signatures(source_code, open_signatures), file:)
+      return {} unless tree
 
       sites = Hash.new { |hash, key| hash[key] = [] }
       bindings = Hash.new { |hash, key| hash[key] = [] }
-      each_forwarded_block(typing) do |send_node, method_key|
-        sites[method_key] << callee_block(typing, send_node)
-        bindings[method_key] << callee_block_self_type(typing, send_node)
+      each_forwarded_block(tree) do |send_node, method_key|
+        sites[method_key] << callee_block(tree, send_node)
+        bindings[method_key] << callee_block_self_type(tree, send_node)
       end
 
       # Any site that requires a block makes the method require one — calling it
@@ -82,15 +82,15 @@ class RbsInfer::Signatures::SteepBridge
     # it are routinely different (`included` stores, an `append_features` replays).
     # Keys as above: `name`, or `self.name` for singletons.
     def stored_block_self_types(source_code, file:)
-      typing = @steep_bridge.type_check(source_code, file:)
-      return {} unless typing
+      tree = @trees.checked(source_code, file:)
+      return {} unless tree
 
       stores = Hash.new { |hash, key| hash[key] = Set.new } # method key → ivar names it stores into
       sites = Hash.new { |hash, key| hash[key] = [] }       # ivar name → the calls it is handed to
-      walk_stored_blocks(typing.source.node, nil, nil, false, stores, sites)
+      walk_stored_blocks(tree.node, nil, nil, false, stores, sites)
 
       bindings = sites.transform_values do |send_nodes|
-        found = send_nodes.filter_map { |send_node| callee_block_self_type(typing, send_node) }.uniq
+        found = send_nodes.filter_map { |send_node| callee_block_self_type(tree, send_node) }.uniq
         # Sites that disagree say nothing: a block cannot have been written
         # against two different `self`s.
         found.first if found.size == 1
@@ -113,12 +113,12 @@ class RbsInfer::Signatures::SteepBridge
     # `(^(self, untyped) -> untyped)?`, so the block is called with those two.
     # Calls that disagree say nothing.
     def handed_block_params(source_code, file:)
-      typing = @steep_bridge.type_check(source_code, file:)
-      return {} unless typing
+      tree = @trees.checked(source_code, file:)
+      return {} unless tree
 
       sites = Hash.new { |hash, key| hash[key] = [] }
-      walk_handed_blocks(typing.source.node, nil, nil, false) do |send_node, index, method_key|
-        sites[method_key] << handed_params(typing, send_node, index)
+      walk_handed_blocks(tree.node, nil, nil, false) do |send_node, index, method_key|
+        sites[method_key] << handed_params(tree, send_node, index)
       end
       sites.each_with_object({}) do |(method_key, found), params|
         params[method_key] = found.first if found.uniq.size == 1 && found.first.is_a?(Array)
@@ -157,18 +157,15 @@ class RbsInfer::Signatures::SteepBridge
 
     # What the receiving method's positional parameter at `index` declares, if
     # it is a proc with a plain list of required parameters; `:unknown` otherwise.
-    def handed_params(typing, send_node, index)
-      call = typing.call_of(node: send_node)
-      decls = call.respond_to?(:method_decls) ? call.method_decls.to_a : []
+    def handed_params(tree, send_node, index)
+      decls = tree.decls(send_node) or return :unknown
       shapes = decls.map do |decl|
         function = decl.method_type.type
         param = [*function.required_positionals, *function.optional_positionals][index]
         proc_type = param && handed_proc(param.type)
-        proc_type ? callee_block_params(proc_type, receiver_type(typing, send_node)) : :unknown
+        proc_type ? callee_block_params(proc_type, receiver_type(tree, send_node)) : :unknown
       end.uniq
       shapes.size == 1 ? shapes.first : :unknown
-    rescue Steep::Typing::UnknownNodeError
-      :unknown
     end
 
     def handed_proc(type)
@@ -210,8 +207,8 @@ class RbsInfer::Signatures::SteepBridge
       open_signatures.key?(key) ? [[node.location.start_line, open_signatures[key]], *nested] : nested
     end
 
-    def each_forwarded_block(typing, &)
-      walk_forwarded_blocks(typing.source.node, nil, false, &)
+    def each_forwarded_block(tree, &)
+      walk_forwarded_blocks(tree.node, nil, false, &)
     end
 
     def walk_forwarded_blocks(node, method_key, singleton, &block)
@@ -295,13 +292,12 @@ class RbsInfer::Signatures::SteepBridge
 
     # What the callee binds `self` to inside the block it receives, as a type
     # string, or nil when it binds nothing (or the declarations disagree).
-    def callee_block_self_type(typing, send_node)
-      call = typing.call_of(node: send_node)
-      decls = call.respond_to?(:method_decls) ? call.method_decls.to_a : []
+    def callee_block_self_type(tree, send_node)
+      decls = tree.decls(send_node).to_a
       return nil if decls.empty?
 
       blocks = decls.filter_map { |decl| decl.method_type.block }
-      bindings = blocks.map { |block| block_self_binding(typing, send_node, block) }.uniq
+      bindings = blocks.map { |block| block_self_binding(tree, send_node, block) }.uniq
       bindings.size == 1 ? bindings.first : nil
     rescue StandardError
       nil
@@ -309,20 +305,15 @@ class RbsInfer::Signatures::SteepBridge
 
     # `class_eval` declares `[self: self]`, and `self` there is the RECEIVER —
     # the one thing a declaration cannot spell, so it is read off the call.
-    def block_self_binding(typing, send_node, block)
+    def block_self_binding(tree, send_node, block)
       self_type = block&.self_type or return nil
 
-      if self_type.is_a?(RBS::Types::Bases::Self)
-        receiver = send_node.children[0] or return nil
-        self_type = begin
-          typing.type_of(node: receiver)
-        rescue StandardError
-          nil
-        end
-        return nil unless self_type
-      end
-
-      formatted = RbsInfer::Signatures::SteepBridge::TypeFormatter.format_type(self_type)
+      formatted = if self_type.is_a?(RBS::Types::Bases::Self)
+                    receiver = send_node.children[0] or return nil
+                    tree.type_text(receiver) or return nil
+                  else
+                    TypeFormatter.format_type(self_type)
+                  end
       formatted unless %w[untyped bot void].include?(formatted)
     end
 
@@ -333,27 +324,23 @@ class RbsInfer::Signatures::SteepBridge
     #
     # Every declaration has to require it: a union receiver whose halves
     # disagree cannot force a block on this method.
-    def callee_block(typing, send_node)
-      call = typing.call_of(node: typing.explicit_super_of(node: send_node) || send_node)
-      blocks = (call.respond_to?(:method_decls) ? call.method_decls.to_a : []).map { |decl| decl.method_type.block }
+    def callee_block(tree, send_node)
+      decls = tree.super_decls(send_node) || tree.decls(send_node) or return nil
+      blocks = decls.map { |decl| decl.method_type.block }
       return nil if blocks.none?
 
-      receiver = receiver_type(typing, send_node)
+      receiver = receiver_type(tree, send_node)
       shapes = blocks.map { |block| block ? callee_block_params(block, receiver) : :unknown }.uniq
       shape = shapes.size == 1 ? shapes.first : :unknown
       blocks.all? { |block| block&.required } ? shape : Optional.new(shape)
-    rescue Steep::Typing::UnknownNodeError
-      nil
     end
 
-    def receiver_type(typing, send_node)
+    def receiver_type(tree, send_node)
       node = send_node.children[0]
       return "self" if node.nil? || SUPERS.include?(send_node.type)
       return nil unless node.is_a?(Parser::AST::Node)
 
-      RbsInfer::Signatures::SteepBridge::TypeFormatter.format_type(typing.type_of(node: node))
-    rescue Steep::Typing::UnknownNodeError
-      nil
+      tree.type_text(node)
     end
 
     # Only a plain list of required positionals is transcribable — an optional
