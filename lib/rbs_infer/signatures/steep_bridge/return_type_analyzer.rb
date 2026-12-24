@@ -52,6 +52,12 @@ class RbsInfer::Signatures::SteepBridge
         @types[[owners.first, name]] if owners.size == 1
       end
 
+      def ==(other)
+        other.is_a?(ReturnTable) && types == other.types && owners == other.owners
+      end
+
+      def inspect = "#<ReturnTable #{@types.inspect}>"
+
       # `{ name => type }` for the names one owner defines.
       def to_h
         @owners.each_with_object({}) do |(name, owners), hash|
@@ -61,21 +67,46 @@ class RbsInfer::Signatures::SteepBridge
           hash[name] = type if type
         end
       end
+
+      protected
+
+      attr_reader :types, :owners
     end
+
+    # The tables `method_return_types_by_kind` answers, from the rows
+    # `SteepRust::Session#method_returns` gives.
+    def self.from_rows(rows)
+      tables = { instance: ReturnTable.new, singleton: ReturnTable.new }
+      rows.each do |singleton, owner, name, answer, mismatch, block_body|
+        table = tables[singleton ? :singleton : :instance]
+        next table.define(owner, name, "nil") if answer.nil?
+
+        type_str = TypeFormatter.format_answer(answer)
+        mismatch_type = mismatch && TypeFormatter.format_answer(mismatch)
+        resolved = block_generic(type_str, mismatch_type) { block_body && TypeFormatter.format_answer(block_body) }
+        type_str = resolved if resolved
+        table.define(owner, name, type_str == "untyped" ? nil : type_str)
+      end
+      tables
+    end
+
+    # For `.map`/`.collect` the return is always `Array[block body type]`: the
+    # actual type of a `BlockBodyTypeMismatch` when there is one, or the type of
+    # the block's last expression (yielded) when it is more precise.
+    def self.block_generic(type_str, mismatch_type)
+      return "Array[#{mismatch_type}]" if usable?(mismatch_type)
+
+      block_body_type = yield
+      return nil unless usable?(block_body_type)
+
+      resolved = "Array[#{block_body_type}]"
+      resolved unless resolved == type_str
+    end
+
+    def self.usable?(type) = type && !%w[untyped bot].include?(type)
 
     def initialize(steep_bridge:)
       @steep_bridge = steep_bridge
-    end
-
-    # Returns { "method_name" => "ReturnType" } for all def nodes.
-    # The return type is inferred from the body of the method.
-    # Return types of instance methods (`def x`), keyed by name — for the
-    # names one module in the file defines (`ReturnTable#to_h`). Singleton
-    # methods (`def self.x`) are excluded — fetch those via
-    # `method_return_types_by_kind(...)[:singleton]` so a class method and an
-    # instance method sharing a name don't clobber each other's entry.
-    def method_return_types(source_code, file:)
-      method_return_types_by_kind(source_code, file:)[:instance].to_h
     end
 
     # Return types split by receiver kind: `{ instance: {name=>type},
@@ -128,7 +159,7 @@ class RbsInfer::Signatures::SteepBridge
 
         answered = (key = definition_keys[node]) && @steep_bridge.declaration_type(key)
         body_type = answered ? typing.type_of(node: body) : returned_type(typing, body, unreachable)
-        type_str = RbsInfer::Signatures::SteepBridge::TypeFormatter.format_type(body_type)
+        type_str = TypeFormatter.format_type(body_type)
 
         # When Steep can't resolve generic type params in block calls,
         # resolve from the block body type or from BlockBodyTypeMismatch errors.
@@ -245,7 +276,7 @@ class RbsInfer::Signatures::SteepBridge
     # that Steep already typed correctly and substitute it.
     # Also corrects cases where bidirectional checking from a wrong RBS declaration
     # produces BlockBodyTypeMismatch — uses the actual block body type.
-    def resolve_block_generic_type(typing, body, type_str, block_mismatches) # rubocop:todo Metrics/MethodLength
+    def resolve_block_generic_type(typing, body, type_str, block_mismatches)
       last_expr = body
       last_expr = body.children.last if body.type == :begin
 
@@ -257,31 +288,13 @@ class RbsInfer::Signatures::SteepBridge
       called_method = send_node.children[1].to_s
       return nil unless BLOCK_GENERIC_METHODS.include?(called_method)
 
-      # Check for BlockBodyTypeMismatch — the actual type is the correct block body type
       mismatch = block_mismatches[last_expr.__id__]
-      if mismatch
-        actual_type = RbsInfer::Signatures::SteepBridge::TypeFormatter.format_type(mismatch.actual)
-        if actual_type && actual_type != "untyped" && actual_type != "bot"
-          return "Array[#{actual_type}]"
-        end
+      mismatch_type = mismatch && TypeFormatter.format_type(mismatch.actual)
+      self.class.block_generic(type_str, mismatch_type) do
+        block_body = last_expr.children[2]
+        block_body = block_body.children.last if block_body&.type == :begin
+        block_body && TypeFormatter.format_type(typing.type_of(node: block_body))
       end
-
-      # Extract block body type from Steep and construct Array[block_body_type].
-      # For .map/.collect the return is always Array[block_body_type].
-      # This handles both:
-      # - Array[untyped]: Steep couldn't resolve the generic at all
-      # - Array[{record with untyped}]: Steep's bidirectional typing used the
-      #   declared type, but the actual block body has a more precise type
-      #   (e.g., test_hash refined order: untyped → order: Nokogiri::XML::Node)
-      block_body = last_expr.children[2]
-      block_body = block_body.children.last if block_body&.type == :begin
-      return nil unless block_body
-
-      block_body_type = RbsInfer::Signatures::SteepBridge::TypeFormatter.format_type(typing.type_of(node: block_body))
-      return nil if !block_body_type || block_body_type == "untyped" || block_body_type == "bot"
-
-      resolved = "Array[#{block_body_type}]"
-      resolved == type_str ? nil : resolved
     end
   end
 end

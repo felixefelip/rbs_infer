@@ -61,10 +61,10 @@ module RbsInfer::Signatures
 
     def block_analyzer = BlockAnalyzer.new(steep_bridge: self)
 
-    def method_return_types(source_code, file:) = return_type_analyzer.method_return_types(source_code, file:)
+    def method_return_types(source_code, file:) = method_return_types_by_kind(source_code, file:)[:instance].to_h
 
     def method_return_types_by_kind(source_code, file:)
-      return_type_analyzer.method_return_types_by_kind(source_code, file:)
+      answered(:method_return_types_by_kind, file, source_code, file:)
     end
 
     # Cross-file complement to `constant_types`: resolves a constant reference
@@ -300,6 +300,17 @@ module RbsInfer::Signatures
       return char_offset if source.ascii_only?
 
       source[0, char_offset].to_s.bytesize
+    end
+
+    def ruby_method_return_types_by_kind(source_code, file:)
+      return_type_analyzer.method_return_types_by_kind(source_code, file:)
+    end
+
+    def rust_method_return_types_by_kind(source_code, file:)
+      session, typing = rust_checked(source_code, file)
+      return ReturnTypeAnalyzer.from_rows([]) unless typing
+
+      ReturnTypeAnalyzer.from_rows(session.method_returns(typing))
     end
 
     def return_type_analyzer
