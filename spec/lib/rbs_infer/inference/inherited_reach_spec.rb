@@ -532,7 +532,7 @@ RSpec.describe RbsInfer::Inference::InheritedReach do
 
     # What the block passed to `super` returns, as for any call
     # (felixefelip/rbs_infer#155).
-    it "reads the block passed to a super", rust_port_gap: "felixefelip/steep#939" do
+    it "reads the block passed to a super" do
       write("app/base.rb", <<~RUBY)
         class Base
           def each_row(&blk)
