@@ -1,5 +1,3 @@
-require "steep/postconditions/marker_naming"
-
 module RbsInfer::Markers
   # Produces "marker" class declarations to attach to a generated RBS
   # so that Steep's `unconditional.self` postcondition refinements have

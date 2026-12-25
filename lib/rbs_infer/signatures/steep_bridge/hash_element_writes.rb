@@ -6,27 +6,25 @@ module RbsInfer
       # The element types of the empty `{}` an ivar is given, from the stores made
       # into that object: on the ivar itself, or through a method of the class
       # whose body answers it (`@x ||= {}`, `@x`). Only for a hash the project
-      # only reads or stores into (`Steep::HashMutation.confined?`), and whose
+      # only reads or stores into (`CheckedTree#hash_uses`), and whose
       # every store is one made here.
       class HashElementWrites
         STORES = %i[[]= store].freeze
 
         # The stores the class makes into its hashes, recorded once per checked
         # file; the block answers which nodes are the class's own.
-        def self.recorded(tree, target_class:, singleton:, constructor_bindings:, literal_methods:)
+        def self.recorded(tree, target_class:, singleton:)
           memo = (@recorded ||= ObjectSpace::WeakKeyMap.new)[tree] ||= {}
           memo[[target_class, singleton]] ||=
-            new(tree.node, target_class:, singleton:, constructor_bindings:,
-                           literal_methods:).tap do |elements|
+            new(tree, target_class:, singleton:).tap do |elements|
               elements.record_all(tree, yield(elements))
             end
         end
 
-        def initialize(source_node, target_class:, singleton:, constructor_bindings:, literal_methods:)
-          @constructor_bindings = constructor_bindings
+        def initialize(tree, target_class:, singleton:)
+          @tree = tree
           @singleton = singleton
-          @literal_methods = literal_methods
-          @holders = holders(source_node, target_class, singleton)
+          @holders = target_class ? tree.hash_holders(target_class, singleton) : {}
           @elements = Hash.new { |h, k| h[k] = [RbsInfer::Inference::IvarTypeSet.new, RbsInfer::Inference::IvarTypeSet.new] }
           @stores = Hash.new(0)
           @keyed = Hash.new { |h, k| h[k] = {} }
@@ -104,16 +102,8 @@ module RbsInfer
 
         def confined?(ivar)
           names = [:"@#{ivar}", *@holders.filter_map { |name, held| name if held == ivar }]
-          uses = names.flat_map { |name| uses_of(name) }
-          Steep::HashMutation.confined?(@literal_methods, uses) && stores_seen(names) == @stores[ivar]
-        end
-
-        def stores_seen(names)
-          names.sum { |name| uses_of(name).count { |use| STORES.include?(use.called) } }
-        end
-
-        def uses_of(name)
-          @singleton ? @constructor_bindings.uses_of(name) : @constructor_bindings.instance_uses_of(name)
+          confined, stores = @tree.hash_uses(names, @singleton)
+          confined && stores == @stores[ivar]
         end
 
         def stored(node)
@@ -122,23 +112,6 @@ module RbsInfer
 
           receiver, method_name, *keys = node.children[0].children
           [receiver, :[]=, *keys, node.children[1]] if method_name == :[]
-        end
-
-        def holders(source_node, target_class, singleton)
-          return {} unless target_class
-
-          scan = Steep::TypeInference::ConstructorBindingAnalyzer.scan(source_node,
-                                                                       folded_evals: @constructor_bindings.folded_evals)
-          methods = (singleton ? scan.singleton_methods : scan.methods)[target_class.delete_prefix("::")] || {}
-          methods.filter_map do |name, bodies|
-            ivar = held_by(bodies)
-            [name, ivar.to_s.delete_prefix("@")] if ivar
-          end.to_h
-        end
-
-        def held_by(bodies)
-          body = bodies.first if bodies.size == 1
-          body && (body.memoizes || body.returns)
         end
 
         def held_ivar(receiver)

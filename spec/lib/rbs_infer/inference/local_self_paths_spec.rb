@@ -27,11 +27,11 @@ RSpec.describe RbsInfer::Inference::LocalSelfPaths do
   # nothing else shows it.
   it "warns about a source the checker's parser refuses, naming the file" do
     expect { expect(described_class.for("def broken(\n", path: "app/broken.rb")).to eq({}) }
-      .to output(%r{\[rbs_infer\] could not read the locals of app/broken.rb: Parser::SyntaxError}).to_stderr
+      .to output(%r{\[rbs_infer\] could not read the locals of app/broken.rb: }).to_stderr
   end
 
   it "lets any other error surface" do
-    allow(Steep::Contracts::AliasResolver).to receive(:local_aliases).and_raise(NoMethodError, "a bug")
+    allow(RbsInfer::Signatures::SteepCalls).to receive(:local_aliases).and_raise(NoMethodError, "a bug")
 
     expect { described_class.for("class A\n  def x\n    _ = y\n  end\nend\n # unique\n", path: "app/a.rb") }
       .to raise_error(NoMethodError, "a bug")

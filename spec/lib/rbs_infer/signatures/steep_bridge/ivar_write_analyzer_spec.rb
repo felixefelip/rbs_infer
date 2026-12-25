@@ -305,11 +305,16 @@ RSpec.describe RbsInfer::Signatures::SteepBridge::IvarWriteAnalyzer, :dummy_app 
 
   describe "#ivar_write_types of a hash memo" do
     def hash_types(code, *elsewhere, singleton: true)
-      bindings = Steep::Project::ConstructorBindingRegistry.new
-      [code, *elsewhere].each_with_index { |source, index| bindings.ingest_source(source, path_name: "#{index}.rb") }
-      bridge = RbsInfer::Signatures::SteepBridge.new(literal_method_registry: Steep::Project::LiteralMethodRegistry.new,
-                                                     constructor_bindings: bindings, source_files: [])
-      bridge.ivar_write_types(code, target_class: "Registry", singleton: singleton, file: nil)
+      Dir.mktmpdir do |dir|
+        paths = [code, *elsewhere].each_with_index.map do |source, index|
+          File.join(dir, "#{index}.rb").tap { |path| File.write(path, source) }
+        end
+        bridge = RbsInfer::Signatures::SteepBridge.new(
+          literal_method_registry: Steep::Project::LiteralMethodRegistry.from_paths(paths),
+          constructor_bindings: Steep::Project::ConstructorBindingRegistry.from_paths(paths), source_files: paths
+        )
+        bridge.ivar_write_types(code, target_class: "Registry", singleton: singleton, file: paths.first)
+      end
     end
 
     def registry(stores)

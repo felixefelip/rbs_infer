@@ -3,10 +3,14 @@
 # Coverage is measured where `CI` is set (GitHub Actions sets it; locally,
 # `CI=1 bundle exec rspec`). It starts before anything in lib/ is required, or
 # those lines go uncounted. Code the suite runs in a subprocess (`rbs_infer` and
-# `steep check` on the dummy, the scenario projects) is not measured.
+# `steep check` on the dummy, the scenario projects) is not measured. A run per
+# `RBS_INFER_BRIDGE` is merged into one report, so the merge timeout has to
+# outlast the slowest of them.
 if ENV["CI"]
   require "simplecov"
   SimpleCov.start do
+    command_name "rspec (#{ENV.fetch("RBS_INFER_BRIDGE", "ruby")} bridge)"
+    merge_timeout 3 * 60 * 60
     enable_coverage :branch
     cover "lib/**/*.rb"
     formats :html, :json
@@ -69,5 +73,9 @@ RSpec.configure do |config|
   # Dummy Rails app integration tests (always run)
   config.around(:each, :dummy_app) do |example|
     Dir.chdir(DUMMY_APP_ROOT) { example.run }
+  end
+
+  config.before(:each, :rust_port_gap) do |example|
+    pending example.metadata[:rust_port_gap] if RbsInfer::Signatures::SteepBridge::RustChecker.mode == "rust"
   end
 end

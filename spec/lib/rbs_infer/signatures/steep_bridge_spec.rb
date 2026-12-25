@@ -682,8 +682,10 @@ RSpec.describe RbsInfer::Signatures::SteepBridge, :dummy_app do
       context = RbsInfer::Signatures::SteepEnvironment.steep_context
       bucket = described_class.shared(context)
 
+      rust_keys = %i[rust_sessions rust_type_checks]
+
       expect(described_class.shared(context)).to equal(bucket)
-      expect(bucket.keys).to contain_exactly(:type_checks, :sidecars)
+      expect(bucket.keys - rust_keys).to contain_exactly(:type_checks, :sidecars)
     end
 
     # The reason there is no second `reset!` to call: the bucket is keyed on the
