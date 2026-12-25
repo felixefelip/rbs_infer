@@ -74,8 +74,4 @@ RSpec.configure do |config|
   config.around(:each, :dummy_app) do |example|
     Dir.chdir(DUMMY_APP_ROOT) { example.run }
   end
-
-  config.before(:each, :rust_port_gap) do |example|
-    pending example.metadata[:rust_port_gap] if RbsInfer::Signatures::SteepBridge::RustChecker.mode == "rust"
-  end
 end
