@@ -5,9 +5,7 @@ require "rbs_infer"
 
 RSpec.describe RbsInfer::Signatures::SteepBridge::ClassVariableWriteAnalyzer, :dummy_app do
   let(:bridge) do
-    RbsInfer::Signatures::SteepBridge.new(literal_method_registry: Steep::Project::LiteralMethodRegistry.new,
-                                          constructor_bindings: Steep::Project::ConstructorBindingRegistry.new,
-                                          source_files: [])
+    RbsInfer::Signatures::SteepBridge.new(source_files: [])
   end
   def by_owner(code, target_class: "Foo", owners: [])
     bridge.class_variable_types(Struct.new(:source, :path).new(code, nil), target_class:, owners:)

@@ -1,4 +1,4 @@
-require "steep"
+require "pathname"
 
 module RbsInfer::Signatures
   # The project's RBS environment, loaded once per process and shared.
@@ -9,9 +9,9 @@ module RbsInfer::Signatures
   # rather than inside the bridge so neither has to reach through a type
   # checker to get an RBS environment.
   #
-  # Loading it costs ~1s, so both the builder and the Steep context derived
-  # from it are memoized at the module level, keyed by working directory —
-  # a `chdir` (the CLI never does mid-run, but tests do) starts fresh.
+  # Loading it costs ~1s, so the builder is memoized at the module level, keyed
+  # by working directory — a `chdir` (the CLI never does mid-run, but tests do)
+  # starts fresh.
   module SteepEnvironment
     class << self
       def definition_builder
@@ -25,32 +25,10 @@ module RbsInfer::Signatures
         @definition_builder = build_definition_builder
       end
 
-      # Steep's type-checking context (factory → interface builder → subtyping
-      # + constant resolver), derived from the shared `definition_builder` and
-      # cached at the class level. The interface builder memoizes each type's
-      # method "shape"; sharing it across every Analyzer means a type's shape is
-      # built once per env instead of rebuilt per file — the dominant cost after
-      # #48/#49 (felixefelip/rbs_infer#47). Keyed by builder identity, so it
-      # rebuilds exactly when `definition_builder` does (reset! / chdir).
-      def steep_context
-        db = definition_builder
-        return nil unless db
-        return @steep_context if @steep_context_builder.equal?(db)
-
-        @steep_context_builder = db
-        factory = Steep::AST::Types::Factory.new(builder: db)
-        interface_builder = Steep::Interface::Builder.new(factory, implicitly_returns_nil: false,
-                                                                   underscore_casts: false)
-        @steep_context = {
-          subtyping: Steep::Subtyping::Check.new(builder: interface_builder),
-          constant_resolver: RBS::Resolver::ConstantResolver.new(builder: db)
-        }
-      end
-
       # Each class's direct subclasses, as the environment declares them:
       # `{ "::Base" => ["::Kid"] }`. The env indexes a class by name, not by
       # parent, so a question about who inherits from a class has nowhere else
-      # to be answered. Keyed by builder identity, like `steep_context`.
+      # to be answered. Keyed by builder identity.
       def direct_subclasses
         db = definition_builder
         return {} unless db
@@ -69,8 +47,6 @@ module RbsInfer::Signatures
         @definition_builder = nil
         @definition_builder_loaded = false
         @definition_builder_dir = nil
-        @steep_context = nil
-        @steep_context_builder = nil
         @direct_subclasses = nil
         @direct_subclasses_builder = nil
       end

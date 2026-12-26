@@ -1,7 +1,7 @@
 class RbsInfer::Signatures::SteepBridge
   class ForwardingAnalyzer
-    def initialize(trees:)
-      @trees = trees
+    def initialize(steep_bridge:)
+      @steep_bridge = steep_bridge
     end
 
     # Methods whose parameter list ends in `...`, after required positionals
@@ -32,7 +32,7 @@ class RbsInfer::Signatures::SteepBridge
     # every nilable call follows (`MethodTypeResolver#optimistic_receiver`).
     # Nothing here decides it.
     def forwarded_call_targets(source_code, file:)
-      tree = @trees.checked(source_code, file:)
+      tree = @steep_bridge.checked_tree(source_code, file:)
       return {} unless tree
 
       targets = {}

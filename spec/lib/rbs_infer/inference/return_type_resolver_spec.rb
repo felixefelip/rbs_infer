@@ -168,9 +168,9 @@ RSpec.describe RbsInfer::Inference::ReturnTypeResolver do
         kind: :method, name: "notify", visibility: :public,
         signature: "notify: (String message) -> { to: untyped, body: untyped }"
       )
-      instance = RbsInfer::Signatures::SteepBridge::ReturnTypeAnalyzer::ReturnTable.new
+      instance = RbsInfer::Signatures::SteepBridge::ReturnTypes::ReturnTable.new
       instance.define("X", "notify", steep_type)
-      steep_returns = { instance: instance, singleton: RbsInfer::Signatures::SteepBridge::ReturnTypeAnalyzer::ReturnTable.new }
+      steep_returns = { instance: instance, singleton: RbsInfer::Signatures::SteepBridge::ReturnTypes::ReturnTable.new }
       resolver.send(:refine_untyped_records, [member], steep_returns, parsed_target)
       RbsInfer::Signatures::RbsParserUtil.return_type_of(member.signature)
     end
@@ -207,9 +207,9 @@ RSpec.describe RbsInfer::Inference::ReturnTypeResolver do
       member = RbsInfer::Inference::Member.new(
         kind: :method, name: "proxy", visibility: :public, signature: "proxy: () -> #{declared}"
       )
-      instance = RbsInfer::Signatures::SteepBridge::ReturnTypeAnalyzer::ReturnTable.new
+      instance = RbsInfer::Signatures::SteepBridge::ReturnTypes::ReturnTable.new
       instance.define("X", "proxy", steep_type)
-      steep_returns = { instance: instance, singleton: RbsInfer::Signatures::SteepBridge::ReturnTypeAnalyzer::ReturnTable.new }
+      steep_returns = { instance: instance, singleton: RbsInfer::Signatures::SteepBridge::ReturnTypes::ReturnTable.new }
       resolver.send(:refine_to_subtype, [member], steep_returns, parsed_target)
       RbsInfer::Signatures::RbsParserUtil.return_type_of(member.signature)
     end

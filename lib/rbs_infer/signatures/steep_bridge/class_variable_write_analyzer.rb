@@ -8,8 +8,8 @@ module RbsInfer
       # body assigns it, the rule `self.@x` follows. One a superclass already
       # declares is that slot, so it is left to the superclass.
       class ClassVariableWriteAnalyzer
-        def initialize(trees:)
-          @trees = trees
+        def initialize(steep_bridge:)
+          @steep_bridge = steep_bridge
         end
 
         # `{ owner => types }`, the class's own under `nil` and each nested
@@ -24,7 +24,7 @@ module RbsInfer
         private
 
         def types(source_code, file:, target_class:)
-          tree = @trees.checked(source_code, file:)
+          tree = @steep_bridge.checked_tree(source_code, file:)
           node = tree&.node or return {}
 
           Writes.new(tree, target_class).of(node).reject { |name, _| declared_above?(name, target_class) }

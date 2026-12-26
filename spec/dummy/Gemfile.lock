@@ -32,6 +32,7 @@ PATH
   remote: ../..
   specs:
     rbs_infer (0.1.0)
+      parser
       prism (>= 1.0)
       rbs
       steep

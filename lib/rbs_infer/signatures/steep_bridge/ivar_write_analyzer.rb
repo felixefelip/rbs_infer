@@ -1,7 +1,7 @@
 class RbsInfer::Signatures::SteepBridge
   class IvarWriteAnalyzer
-    def initialize(trees:)
-      @trees = trees
+    def initialize(steep_bridge:)
+      @steep_bridge = steep_bridge
     end
 
     # Returns { "var_name" => "Type" } for instance variable writes
@@ -35,7 +35,7 @@ class RbsInfer::Signatures::SteepBridge
     # one silently returns `{}` rather than failing, which is why the argument
     # is required rather than defaulted (felixefelip/rbs_infer#252).
     def ivar_write_types(source_code, file:, target_class:, singleton:) # rubocop:todo Metrics/MethodLength
-      tree = @trees.checked(source_code, file:)
+      tree = @steep_bridge.checked_tree(source_code, file:)
       return {} unless tree
 
       source_node = tree.node
@@ -103,7 +103,7 @@ class RbsInfer::Signatures::SteepBridge
 
     # `type`, the type of `@ivar`, with the keys the class stores into it.
     def with_stored_keys(source_code, file:, target_class:, ivar:, type:)
-      tree = @trees.checked(source_code, file:) or return type
+      tree = @steep_bridge.checked_tree(source_code, file:) or return type
 
       hash_element_writes(tree, collect_attr_writers(tree.node), target_class, false).widen(ivar, type)
     end
@@ -129,7 +129,7 @@ class RbsInfer::Signatures::SteepBridge
     # class body) is intentionally NOT recorded here — there's no method
     # to attribute it to. Use `collect_initialized_ivars` for that case.
     def ivar_write_types_per_method(source_code, file:, target_class:)
-      tree = @trees.checked(source_code, file:)
+      tree = @steep_bridge.checked_tree(source_code, file:)
       return {} unless tree
 
       source_node = tree.node

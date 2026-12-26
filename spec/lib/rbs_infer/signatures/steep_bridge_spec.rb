@@ -4,21 +4,7 @@ require "rbs_infer"
 RSpec.describe RbsInfer::Signatures::SteepBridge, :dummy_app do
   subject(:bridge) { new_bridge }
 
-  def new_bridge(literal_method_registry = Steep::Project::LiteralMethodRegistry.new)
-    described_class.new(literal_method_registry: literal_method_registry,
-                        constructor_bindings: Steep::Project::ConstructorBindingRegistry.new, source_files: [])
-  end
-
-  describe "#initialize" do
-    it "does not taint a supplied project registry with another bridge's source" do
-      registry = Steep::Project::LiteralMethodRegistry.new
-      isolated_bridge = new_bridge(registry)
-
-      isolated_bridge.method_return_types("class Broken\n  def", file: nil)
-
-      expect(registry).to be_empty
-    end
-  end
+  def new_bridge = described_class.new(source_files: [])
 
   describe "#local_var_read_types" do
     # felixefelip/rbs_infer#142. The per-method map holds one type per variable
@@ -291,72 +277,95 @@ RSpec.describe RbsInfer::Signatures::SteepBridge, :dummy_app do
     end
   end
 
-  describe "#contracts_store" do
-    # Regression: the bridge used to call Steep with `Steep::Contracts::Store.empty`,
-    # so `Steep::TypeConstruction#contract_narrowed_type` never fired even when
-    # the project had a `sig/generated/.steep_contracts.yml` describing
-    # preconditions for the methods being analyzed. The bridge now loads the
-    # sidecar on first access; `method_return_types` consumes it transparently.
-    context "with the dummy app's sidecar present" do
-      it "loads precondition contracts from sig/generated/.steep_contracts.yml" do
-        store = bridge.send(:contracts_store)
-
-        expect(store).to be_a(Steep::Contracts::Store)
-        expect(store.empty?).to be false
-      end
-
-      it "exposes individual entries via lookup_instance" do
-        store = bridge.send(:contracts_store)
-        contract = store.lookup_instance("Comment", :author_name)
-
-        expect(contract).not_to be_nil
-        expect(contract.requires).not_to be_empty
-      end
-
-      it "memoizes the loaded store across calls" do
-        first = bridge.send(:contracts_store)
-        second = bridge.send(:contracts_store)
-
-        expect(first).to equal(second)
+  # `steep check` writes what a method requires of its callers; its body is read
+  # under those facts, so `body.truncate` in `Comment#short_body` is not a call on nil.
+  describe "the project's sidecars" do
+    def in_project(sidecars, &block)
+      Dir.mktmpdir do |dir|
+        FileUtils.mkdir_p(File.join(dir, "sig/generated"))
+        sidecars.each { |name, text| File.write(File.join(dir, "sig/generated", name), text) }
+        Dir.chdir(dir, &block)
       end
     end
 
-    context "without a sidecar" do
-      around do |example|
-        Dir.mktmpdir do |tmp|
-          Dir.chdir(tmp) { example.run }
-        end
-      end
+    let(:callbacks) do
+      <<~YAML
+        callbacks:
+          - class: Comment
+            runs_before: [notify]
+            applies_self: "Comment & Comment::Validated"
+      YAML
+    end
 
-      it "returns an empty store without raising" do
-        fresh = new_bridge
-        store = fresh.send(:contracts_store)
+    it "types a body under the contracts of sig/generated/.steep_contracts.yml" do
+      file = "app/models/comment.rb"
 
-        expect(store).to be_a(Steep::Contracts::Store)
-        expect(store.empty?).to be true
+      expect(bridge.method_return_types(File.read(file), file:)["short_body"]).to eq("String")
+    end
+
+    it "reads a malformed sidecar as an empty one" do
+      in_project(".steep_contracts.yml" => "not: valid: yaml:\n  - [unbalanced") do
+        expect(bridge.method_return_types("def go = 1", file: nil)["go"]).to eq("Integer")
       end
     end
 
-    context "with a malformed sidecar" do
-      around do |example|
-        Dir.mktmpdir do |tmp|
-          dir = File.join(tmp, "sig", "generated")
-          FileUtils.mkdir_p(dir)
-          File.write(File.join(dir, ".steep_contracts.yml"), "not: valid: yaml:\n  - [unbalanced")
-          Dir.chdir(tmp) { example.run }
-        end
-      end
+    it "reads a sidecar written after the first check once reset" do
+      in_project({}) do
+        expect(new_bridge.callback_self_types("Comment")).to eq({})
 
-      it "warns and falls back to an empty store" do
-        fresh = new_bridge
-        # The Steep loader catches Psych::SyntaxError internally and returns
-        # Store.empty, so our rescue isn't exercised — but the path is still
-        # safe and produces an empty store rather than blowing up.
-        store = fresh.send(:contracts_store)
+        File.write("sig/generated/.steep_callbacks.yml", callbacks)
+        expect(new_bridge.callback_self_types("Comment")).to eq({})
 
-        expect(store).to be_a(Steep::Contracts::Store)
-        expect(store.empty?).to be true
+        described_class.reset!
+        expect(new_bridge.callback_self_types("Comment")).to eq("notify" => "Comment & Comment::Validated")
       end
+    end
+  end
+
+  # `RBS::Environment` raises on a broken `sig/`; the pipeline goes on with what
+  # it reads off the syntax alone.
+  describe "without an RBS environment" do
+    before { allow(RbsInfer::Signatures::SteepEnvironment).to receive(:definition_builder).and_return(nil) }
+
+    it "answers every query as undecided" do
+      code = "class Foo\n  def bar(x) = @x = x\nend\n"
+
+      expect(bridge.all_expression_types(code, file: nil)).to eq({})
+      expect(bridge.local_var_types_per_method(code, file: nil)).to eq({})
+      expect(bridge.method_return_types(code, file: nil)).to eq({})
+      expect(bridge.unreachable_branch_ranges(code, file: nil)).to eq([])
+      expect(bridge.ivar_write_types(code, file: nil, target_class: "Foo", singleton: false)).to eq({})
+      expect(bridge.postcondition_inferred_entries(code, file: nil)).to eq([])
+      expect(bridge.callback_self_types("Foo")).to eq({})
+      expect(bridge.postcondition_established_ivars("Foo")).to eq({})
+      expect(bridge.argument_entry_partitions("Foo")).to eq({})
+      expect(bridge.unreached_definitions).to be_empty
+      expect(bridge.accepts?("String", "String")).to be_nil
+    end
+  end
+
+  # A reopen of a core method stops the checker from folding calls to it.
+  describe "a source that reopens a core method" do
+    let(:call) { "class Caller\n  def go = \"a\".upcase\nend\n" }
+    let(:reopen) { "class String\n  def upcase = self\nend\n" }
+
+    it "is not folded over, in the source itself or in what its bridge checks next" do
+      expect(bridge.method_return_types(call, file: nil)["go"]).to eq('"A"')
+      expect(bridge.method_return_types(reopen + call, file: nil)["go"]).to eq("String")
+      expect(bridge.method_return_types(call, file: nil)["go"]).to eq("String")
+    end
+
+    it "does not taint another bridge" do
+      bridge.method_return_types(reopen, file: nil)
+
+      expect(new_bridge.method_return_types(call, file: nil)["go"]).to eq('"A"')
+    end
+
+    it "still counts after the environment is reset" do
+      bridge.method_return_types(reopen, file: nil)
+      RbsInfer::Signatures::SteepEnvironment.reset!
+
+      expect(bridge.method_return_types(call, file: nil)["go"]).to eq("String")
     end
   end
 
@@ -640,66 +649,42 @@ RSpec.describe RbsInfer::Signatures::SteepBridge, :dummy_app do
     end
   end
 
-  describe "#type_check" do
-    it "checks a file's own text under the file's path" do
-      Dir.mktmpdir do |dir|
-        file = File.join(dir, "path_probe.rb")
-        File.write(file, "class PathProbe\nend\n")
+  describe RbsInfer::Signatures::SteepBridge::CheckedPath do
+    let(:source) { "class PathProbe\nend\n" }
 
-        expect(new_bridge.type_check(File.read(file), file: file).source.path).to eq(Pathname(file))
+    around do |example|
+      Dir.mktmpdir do |dir|
+        @file = File.join(dir, "path_probe.rb")
+        File.write(@file, source)
+        example.run
       end
     end
 
-    it "checks any other text under no path, since its sites are not the file's" do
-      Dir.mktmpdir do |dir|
-        file = File.join(dir, "path_probe.rb")
-        File.write(file, "class PathProbe\nend\n")
+    it "is the file's for its own text" do
+      expect(described_class.of(source, @file)).to eq(Pathname(@file))
+    end
 
-        expect(new_bridge.type_check("# @type self: untyped\n#{File.read(file)}", file: file).source.path)
-          .to eq(described_class::CheckedPath::UNFILED)
-      end
+    it "is none for any other text, since its sites are not the file's" do
+      expect(described_class.of("# @type self: untyped\n#{source}", @file)).to eq(described_class::UNFILED)
     end
   end
 
-  # Type-check results and the sidecar stores depend on (source, env, stores) —
-  # never on the target class — so they are shared across bridges rather than
-  # rebuilt per analysis. What makes that safe is the key: the Steep context,
-  # which `SteepEnvironment.reset!` replaces.
+  # A check depends on its source, the environment and the sidecars, never on the
+  # target class, so bridges share them. `SteepEnvironment.reset!` drops them all.
   describe "sharing across bridges" do
-    it "hands two bridges the same sidecar store" do
-      expect(new_bridge.send(:contracts_store))
-        .to equal(new_bridge.send(:contracts_store))
+    let(:source) { "class SharedProbe\n  def go = 1\nend\n" }
+
+    def typing(bridge) = bridge.send(:checked, source, nil).last
+
+    it "hands two bridges the same check" do
+      expect(typing(new_bridge)).to equal(typing(new_bridge))
     end
 
-    it "hands two bridges the same type-check result" do
-      source = "class SharedProbe\n  def go = 1\nend\n"
-
-      expect(new_bridge.type_check(source, file: nil))
-        .to equal(new_bridge.type_check(source, file: nil))
-    end
-
-    it "buckets everything under one context, so one key invalidates all of it" do
-      context = RbsInfer::Signatures::SteepEnvironment.steep_context
-      bucket = described_class.shared(context)
-
-      rust_keys = %i[rust_sessions rust_type_checks]
-
-      expect(described_class.shared(context)).to equal(bucket)
-      expect(bucket.keys - rust_keys).to contain_exactly(:type_checks, :sidecars)
-    end
-
-    # The reason there is no second `reset!` to call: the bucket is keyed on the
-    # context object, so dropping the environment drops what was computed
-    # against it. A result must never outlive the RBS it was derived from.
-    it "drops the shared bucket when the environment is reset" do
-      before_reset = described_class.shared(RbsInfer::Signatures::SteepEnvironment.steep_context)
-
+    it "checks again once the environment is reset" do
+      before_reset = typing(bridge)
       RbsInfer::Signatures::SteepEnvironment.reset!
-      after_reset = described_class.shared(RbsInfer::Signatures::SteepEnvironment.steep_context)
 
-      expect(after_reset).not_to equal(before_reset)
-      expect(after_reset[:type_checks]).to be_empty
-      expect(after_reset[:sidecars]).to be_empty
+      expect(typing(bridge)).not_to equal(before_reset)
     end
   end
 

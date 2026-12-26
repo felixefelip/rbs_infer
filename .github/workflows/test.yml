@@ -70,18 +70,12 @@ jobs:
           bundle config set --local path "$HOME/dummy-bundle"
           bundle install --jobs 4
 
-      - name: Run the suite
-        working-directory: rbs_infer
-        run: bundle exec rspec
-
-      # steep-ext, the extension `RBS_INFER_BRIDGE=rust` loads, built from the
-      # steep checkout above against this job's Ruby.
+      # The extension rbs_infer checks through, which Bundler does not build
+      # for a path gem.
       - name: Install libclang (bindgen)
-        if: ${{ !cancelled() }}
         run: sudo apt-get update && sudo apt-get install -y libclang-dev
 
-      - name: Cache the steep-ext build
-        if: ${{ !cancelled() }}
+      - name: Cache the steep_ext build
         uses: actions/cache@v4
         with:
           path: |
@@ -90,20 +84,15 @@ jobs:
             steep/rust/target
           key: steep-ext-${{ runner.os }}-${{ hashFiles('rbs_infer/.ruby-version', 'steep/rust/Cargo.lock') }}
 
-      - name: Build steep-ext
-        if: ${{ !cancelled() }}
-        working-directory: steep/rust
-        run: |
-          cargo build --release -p steep-ext
-          cp target/release/libsteep_ext.so target/release/steep_ext.so
-
-      - name: Run the unit specs with steep's Rust port answering the bridge
-        if: ${{ !cancelled() }}
+      - name: Build steep_ext
         working-directory: rbs_infer
         env:
-          RBS_INFER_BRIDGE: rust
-          RBS_INFER_STEEP_EXT: ${{ github.workspace }}/steep/rust/target/release/steep_ext.so
-        run: bundle exec rspec spec/lib
+          RB_SYS_CARGO_TARGET_DIR: ${{ github.workspace }}/steep/rust/target
+        run: make steep_ext
+
+      - name: Run the suite
+        working-directory: rbs_infer
+        run: bundle exec rspec
 
       # SimpleCov writes it even when an example fails.
       - name: Read the coverage totals

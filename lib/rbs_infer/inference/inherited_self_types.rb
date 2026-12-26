@@ -95,12 +95,12 @@ module RbsInfer
         selves.sort.join(" | ") if selves && !selves.empty? && !selves.include?(class_name)
       end
 
-      # Hung off the checker's context, as `SteepBridge.shared` does: every answer
+      # Hung off the environment, as `SteepBridge.shared` is: every answer
       # is read off the RBS and off the checker's types, so a reset drops it.
       def memo
-        context = RbsInfer::Signatures::SteepEnvironment.steep_context
-        unless @context.equal?(context)
-          @context = context
+        environment = RbsInfer::Signatures::SteepEnvironment.definition_builder
+        unless @memo && @environment.equal?(environment)
+          @environment = environment
           @memo = { answers: {}, open: Set.new, inheritors: {} }
           @resolver = RbsInfer::Signatures::RbsDefinitionResolver.new
         end

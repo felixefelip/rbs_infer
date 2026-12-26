@@ -2,8 +2,8 @@ class RbsInfer::Signatures::SteepBridge
   class BlockAnalyzer
     SUPERS = %i[super zsuper].freeze
 
-    def initialize(trees:)
-      @trees = trees
+    def initialize(steep_bridge:)
+      @steep_bridge = steep_bridge
     end
 
     # Methods that hand their own block to someone else, mapped to what that
@@ -28,7 +28,7 @@ class RbsInfer::Signatures::SteepBridge
     # block is required would type the forwarded proc as non-nil, and the callee
     # would then be asked the wrong question (felixefelip/rbs_infer#487).
     def forwarded_block_requirements(source_code, file:, open_signatures:)
-      tree = @trees.checked(with_open_signatures(source_code, open_signatures), file:)
+      tree = @steep_bridge.checked_tree(with_open_signatures(source_code, open_signatures), file:)
       return {} unless tree
 
       sites = Hash.new { |hash, key| hash[key] = [] }
@@ -82,7 +82,7 @@ class RbsInfer::Signatures::SteepBridge
     # it are routinely different (`included` stores, an `append_features` replays).
     # Keys as above: `name`, or `self.name` for singletons.
     def stored_block_self_types(source_code, file:)
-      tree = @trees.checked(source_code, file:)
+      tree = @steep_bridge.checked_tree(source_code, file:)
       return {} unless tree
 
       stores = Hash.new { |hash, key| hash[key] = Set.new } # method key → ivar names it stores into
@@ -113,7 +113,7 @@ class RbsInfer::Signatures::SteepBridge
     # `(^(self, untyped) -> untyped)?`, so the block is called with those two.
     # Calls that disagree say nothing.
     def handed_block_params(source_code, file:)
-      tree = @trees.checked(source_code, file:)
+      tree = @steep_bridge.checked_tree(source_code, file:)
       return {} unless tree
 
       sites = Hash.new { |hash, key| hash[key] = [] }

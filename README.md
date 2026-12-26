@@ -48,7 +48,7 @@ gem "rbs_infer", path: "../rbs_infer"
 gem "rbs_infer", git: "https://github.com/felixefelip/rbs_infer.git"
 ```
 
-Requires Ruby >= 3.3.0 and the runtime deps in [`rbs_infer.gemspec`](rbs_infer.gemspec): `prism (>= 1.0)`, `rbs`, `steep`.
+Requires Ruby >= 3.3.0 and the runtime deps in [`rbs_infer.gemspec`](rbs_infer.gemspec): `parser`, `prism (>= 1.0)`, `rbs`, `steep`.
 
 ## CLI
 
@@ -319,6 +319,7 @@ make rbs_infer_enumerize  # rake rbs_infer:enumerize:all
 make rbs_infer_devise     # rake rbs_infer:devise:all (after rbs_rails_generator)
 make rbs_generators_all   # every generator above, in order
 
+make steep_ext            # build ../steep's Rust extension, which rbs_infer checks through
 make test                 # bundle exec rspec
 make lint                 # bundle exec rubocop (double-quoted strings; debt in .rubocop_todo.yml)
 make steep                # STEEP_ERB_CONVENTION=1 STEEP_MODULE_CONVENTION=1 steep check
@@ -365,9 +366,15 @@ bundle exec rspec spec/lib/rbs_infer/analyzer_spec.rb
 
 `RbsInfer::Signatures::SteepEnvironment` keeps a long-lived Steep environment loaded so the analyzer can resolve method return types against existing RBS (stdlib, gems, Rails, your own previously-generated `sig/`). When `--output` regenerates files, `SteepEnvironment.reset!` is called between dependency levels so each pass sees the previously-emitted RBS. This is what lets call-chains across files converge in `--max-passes` iterations.
 
-Everything derived from that environment hangs off it and is invalidated with it: `SteepBridge` shares its type-check results and its sidecar stores (`Steep::Contracts` / `Postconditions` / `Callbacks`) in a bucket keyed by the environment's identity, so one `reset!` drops the lot and no cache can outlive the RBS it was computed against.
+The checks themselves run in Steep's Rust checker, the `steep_ext` extension (`require "steep_rust"`, felixefelip/steep#929). `SteepBridge` hands it the environment's signatures, the sidecars and the corpus as a `SteepRust::Session`, and reads the answers back as plain data. Steep's Ruby code is still loaded: the Steepfile is evaluated by it, and the extension reads its tables of core methods from it.
 
-`RBS_INFER_BRIDGE` picks who answers the bridge's queries: `ruby` (the default), `rust` (steep's Rust port, loaded from the `steep_ext.so` named by `RBS_INFER_STEEP_EXT`), or `compare`, where Ruby answers and every answer the port gives otherwise is logged to `RBS_INFER_BRIDGE_LOG` (stderr without it). The port answers the queries read off a typing's nodes (`all_expression_types`, `local_var_types_per_method`, `local_var_read_types`, `constant_types`, `unreachable_branch_ranges`) the sidecar reads (`callback_self_types`, `postcondition_established_ivars`, `argument_entry_partitions`, `unreached_definitions`) the return types (`method_return_types`, `method_return_types_by_kind`) the type relations (`accepts?`, `refinement?`, `literal_refinement?`) and the queries that walk a checked source (`forwarded_call_targets`, `forwarded_block_requirements`, `handed_block_params`, `stored_block_self_types`, `ivar_write_types`, `ivar_write_types_per_method`, `with_stored_keys`, `class_variable_types`) and the postconditions inferrer's entries (`postcondition_inferred_entries`) so far (felixefelip/steep#929).
+Installing the steep gem builds the extension, which needs Rust and libclang. Bundler builds none for a gem used by `path:`, as `../steep` is here, so build it once per Ruby version and again whenever steep's Rust code changes:
+
+```bash
+make steep_ext
+```
+
+Everything derived from the environment is invalidated with it: bridges share their sessions and check results in a bucket keyed by the environment's identity, so one `reset!` drops the lot and no cache can outlive the RBS it was computed against. `SteepBridge.reset!` drops the bucket alone, for a sidecar written after a session read it.
 
 ## Performance
 

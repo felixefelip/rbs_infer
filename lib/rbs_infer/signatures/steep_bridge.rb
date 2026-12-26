@@ -1,13 +1,11 @@
 require "forwardable"
-require "steep"
+require "steep_rust"
 require_relative "../inference/ivar_type_set"
 require_relative "../project/base_dir"
 require_relative "steep_bridge/type_relations"
 require_relative "steep_bridge/checked_path"
-require_relative "steep_bridge/rust_checker"
-require_relative "steep_bridge/rust_typing"
+require_relative "steep_bridge/checking"
 require_relative "steep_bridge/expression_types"
-require_relative "steep_bridge/sidecar_stores"
 require_relative "steep_bridge/typed_nodes"
 require_relative "steep_bridge/sidecar_reads"
 require_relative "steep_bridge/checked_tree"
@@ -15,7 +13,7 @@ require_relative "steep_bridge/tree_queries"
 require_relative "steep_bridge/postcondition_entries"
 
 module RbsInfer::Signatures
-  # Bridge to Steep's TypeConstruction for resolving expression types.
+  # Bridge to Steep's checker for resolving expression types.
   #
   # Steep is a full Ruby type checker. We use it as an oracle to resolve
   # expression types (local variables, return types, method chains, ternaries,
@@ -28,29 +26,24 @@ module RbsInfer::Signatures
   # - Attr inference via initialize
   # - RBS generation
   class SteepBridge
+    include Checking
     include TypeRelations
-    include RustTyping
     include ExpressionTypes
-    include SidecarStores
     include TypedNodes
     include SidecarReads
     include TreeQueries
     include PostconditionEntries
 
-    def initialize(literal_method_registry:, constructor_bindings:, source_files:)
-      # The corpus registry is a project-wide snapshot. Each bridge augments it
-      # with its expanded in-memory source, so it needs a private copy: a parse
-      # failure or generated reopen in one target must not taint every target
-      # analysed after it.
-      @literal_method_registry = literal_method_registry.dup
-      @constructor_bindings = constructor_bindings
+    def initialize(source_files:)
       @source_files = source_files
+      @ingested = Set.new
     end
 
     def method_return_types(source_code, file:) = method_return_types_by_kind(source_code, file:)[:instance].to_h
 
     def method_return_types_by_kind(source_code, file:)
-      answered(:method_return_types_by_kind, file, source_code, file:)
+      session, typing = checked(source_code, file)
+      ReturnTypes.tables(typing ? session.method_returns(typing) : [])
     end
 
     # Cross-file complement to `constant_types`: resolves a constant reference
@@ -158,17 +151,6 @@ module RbsInfer::Signatures
       candidates.uniq
     end
 
-    # Runs Steep's `Postconditions::Inferrer` against the source and
-    # returns the resulting `InferredEntry` array. These describe what
-    # ivars each method narrows (unconditional for setters, when_true
-    # for predicates) and which marker class names the inferrer would
-    # reference in the sidecar — exactly the info rbs_infer needs to
-    # generate the matching marker class declarations in RBS.
-    #
-    # Using Steep's inferrer (instead of re-implementing detection on
-    # the rbs_infer side) keeps the two emitters semantically aligned
-    # for free: whenever Steep learns a new predicate shape, rbs_infer
-    # picks it up without code change.
     # The key an expression is filed under in `all_expression_types`: its full
     # RANGE, both ends.
     #
@@ -200,72 +182,22 @@ module RbsInfer::Signatures
                      location.end_line, location.end_character_column)
     end
 
-    # Type-checks a source string and returns Steep's `typing` (or nil). This
-    # is the single most expensive operation in the pipeline (a full Steep
-    # synthesize), and the ~7 oracle methods above each call it — so one
-    # analysis type-checks the same target source ~5x and each caller source
-    # ~2x.
-    #
-    # The result depends on (source, env, sidecar stores). None of those is the
-    # target class, so the cache has no business being per-analysis: a caller
-    # file is type-checked once per target that sees it as a caller, and on
-    # Fizzy `Card`/`User`/`Account` are referenced by 63/54/53 files each. It
-    # was per-instance because the bridge is (felixefelip/rbs_infer#47); the
-    # answer is to key on what it actually depends on instead.
-    #
-    # `SteepEnvironment.steep_context` is that key, and it needs no new
-    # invalidation hook: the context is itself keyed by `definition_builder`
-    # identity, so `SteepEnvironment.reset!` — which the CLI already calls
-    # between dependency levels and stabilization passes — makes the next
-    # `steep_context` a different object, and everything hung off the old one
-    # is dropped with it. The returned `typing` is only ever read by callers,
-    # never mutated.
-    def type_check(source_code, file:)
-      context = SteepEnvironment.steep_context or return nil
-
-      # Standalone bridge users may not have supplied a project corpus. Scan
-      # the current source as a safe minimum; Analyzer supplies the complete
-      # corpus registry, which catches overrides living in another file too.
-      @literal_method_registry.ingest_source(source_code, path_name: CheckedPath::UNFILED.to_s)
-      rust_ingest(context, source_code)
-      registry_key = @literal_method_registry.to_set.freeze
-
-      path = CheckedPath.of(source_code, file)
-      cache = self.class.shared(context)[:type_checks]
-      key = [source_code, path, registry_key]
-      cache.fetch(key) { cache[key] = type_check_uncached(source_code, path) }
-    end
-
     class << self
-      # Everything shared across bridges, hung off one Steep context: the
-      # type-check results and the read-only sidecar stores. One bucket, one
-      # key, so a single `SteepEnvironment.reset!` invalidates all of it — no
-      # second `reset!` to define here and none to wire into the CLI.
-      def shared(context)
-        unless @shared_context.equal?(context)
-          @shared_context = context
-          @shared = { type_checks: {}, sidecars: {} }
-        end
+      # Everything the bridges share over the loaded environment, so a single
+      # `SteepEnvironment.reset!` invalidates all of it. nil without one.
+      def shared
+        builder = SteepEnvironment.definition_builder or return @shared = nil
+        @shared = Checking::Shared.new(builder) unless @shared&.over?(builder)
         @shared
+      end
+
+      # For a sidecar written after a session read it, over the same signatures.
+      def reset!
+        @shared = nil
       end
     end
 
-    # What every call of `method_key` returned together, which the checker
-    # answers that method's whole body with (`CallSiteUnions.body_answer`).
-    def declaration_type(key) = specializations_store.declaration_type(key, factory: steep_subtyping.factory)
-
     private
-
-    # Steep's subtyping/constant-resolver context, shared at the class level so
-    # the interface builder's per-type shape cache is reused across instances
-    # (felixefelip/rbs_infer#47). nil when the env couldn't be built.
-    def steep_subtyping
-      SteepEnvironment.steep_context&.fetch(:subtyping)
-    end
-
-    def steep_constant_resolver
-      SteepEnvironment.steep_context&.fetch(:constant_resolver)
-    end
 
     # A character offset into `source` as a byte offset. Identical for an
     # ASCII-only file, which is the common case and worth not scanning for.
@@ -273,66 +205,6 @@ module RbsInfer::Signatures
       return char_offset if source.ascii_only?
 
       source[0, char_offset].to_s.bytesize
-    end
-
-    def ruby_method_return_types_by_kind(source_code, file:)
-      return_type_analyzer.method_return_types_by_kind(source_code, file:)
-    end
-
-    def rust_method_return_types_by_kind(source_code, file:)
-      session, typing = rust_checked(source_code, file)
-      return ReturnTypeAnalyzer.from_rows([]) unless typing
-
-      ReturnTypeAnalyzer.from_rows(session.method_returns(typing))
-    end
-
-    def return_type_analyzer
-      @return_type_analyzer ||= ReturnTypeAnalyzer.new(steep_bridge: self)
-    end
-
-    def type_check_uncached(source_code, path)
-      subtyping = steep_subtyping or return nil
-      rust_shadow_check(source_code, path)
-
-      source = Steep::Source.parse(source_code, path: path, factory: subtyping.factory)
-      Steep::Services::TypeCheckService.type_check(
-        source: source,
-        subtyping: subtyping,
-        constant_resolver: steep_constant_resolver,
-        cursor: nil,
-        contracts: contracts_store,
-        postconditions: postconditions_store,
-        callbacks: callbacks_store,
-        specializations: specializations_store,
-        literal_method_registry: @literal_method_registry,
-        delegation_registry: delegation_registry_store,
-        constructor_bindings: @constructor_bindings,
-        return_forwarding: return_forwarding_store,
-        return_alias: return_alias_store
-      )
-    rescue Parser::SyntaxError, Steep::AnnotationParser::SyntaxError
-      nil
-    end
-
-    # rbs_infer runs Steep's inferrers in isolation per-source, with
-    # no surrounding project context — there's no delegation graph
-    # to feed in. An empty registry satisfies the required kwarg
-    # (felixefelip/steep#38) without enabling chain inlining that
-    # we wouldn't be able to populate here anyway.
-    def delegation_registry_store
-      @delegation_registry_store ||= Steep::Project::DelegationRegistry.new
-    end
-
-    def return_forwarding_store
-      @return_forwarding_store ||= Steep::Project::ReturnForwardingRegistry.new
-    end
-
-    def return_alias_store
-      @return_alias_store ||= Steep::Project::ReturnAliasRegistry.new
-    end
-
-    def contracts_base_dir
-      RbsInfer::Project::BaseDir.current
     end
   end
 end
