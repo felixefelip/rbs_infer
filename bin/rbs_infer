@@ -142,7 +142,7 @@ end
 # `@type self:`/`@type instance:` annotations (felixefelip/rbs_infer#52).
 require "rbs_infer/project/module_self_type_generator"
 RbsInfer::Project::ModuleSelfTypeGenerator.new(app_dir: Dir.pwd).generate
-Steep::Source::ModuleSelfTypes.reset!
+RbsInfer::Signatures::SteepBridge.reset!
 
 generate = lambda do |inputs_to_process, silent: false|
   changed_files = []

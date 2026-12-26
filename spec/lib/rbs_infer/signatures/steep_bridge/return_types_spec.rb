@@ -1,11 +1,11 @@
+# frozen_string_literal: true
+
 require "spec_helper"
 require "rbs_infer"
 
-RSpec.describe RbsInfer::Signatures::SteepBridge::ReturnTypeAnalyzer, :dummy_app do
+RSpec.describe RbsInfer::Signatures::SteepBridge::ReturnTypes, :dummy_app do
   subject(:bridge) do
-    RbsInfer::Signatures::SteepBridge.new(literal_method_registry: Steep::Project::LiteralMethodRegistry.new,
-                                          constructor_bindings: Steep::Project::ConstructorBindingRegistry.new,
-                                          source_files: [])
+    RbsInfer::Signatures::SteepBridge.new(source_files: [])
   end
 
   describe "#method_return_types" do

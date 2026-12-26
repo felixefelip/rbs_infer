@@ -28,7 +28,6 @@ RSpec.describe RbsInfer::Inference::IntraClassCallAnalyzer do
     RUBY
 
     bridge = RbsInfer::Signatures::SteepBridge.new(
-      literal_method_registry: Steep::Project::LiteralMethodRegistry.new, constructor_bindings: Steep::Project::ConstructorBindingRegistry.new,
       source_files: []
     )
     result = Prism.parse(source)
@@ -63,7 +62,6 @@ RSpec.describe RbsInfer::Inference::IntraClassCallAnalyzer do
     RUBY
 
     bridge = RbsInfer::Signatures::SteepBridge.new(
-      literal_method_registry: Steep::Project::LiteralMethodRegistry.new, constructor_bindings: Steep::Project::ConstructorBindingRegistry.new,
       source_files: []
     )
     result = Prism.parse(source)

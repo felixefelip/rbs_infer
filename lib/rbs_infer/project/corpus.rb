@@ -96,25 +96,8 @@ module RbsInfer::Project
         source_index: @source_index,
         parse_cache: @parse_cache,
         mixin_index: mixin_index,
-        steep_bridge: RbsInfer::Signatures::SteepBridge.new(
-          literal_method_registry: literal_method_registry,
-          constructor_bindings: constructor_bindings,
-          source_files: @source_files
-        )
+        steep_bridge: RbsInfer::Signatures::SteepBridge.new(source_files: @source_files)
       )
-    end
-
-    # Project-wide implementation provenance for Steep's literal intrinsics.
-    # A Ruby reopen can replace a core method without changing its RBS owner,
-    # so this index must see the entire source corpus, not only the target file.
-    def literal_method_registry
-      @literal_method_registry ||= Steep::Project::LiteralMethodRegistry.from_paths(@source_files)
-    end
-
-    # Where the project uses each class memo, for what Steep proves about the
-    # hash a memo holds (`Steep::HashMutation.confined?`).
-    def constructor_bindings
-      @constructor_bindings ||= Steep::Project::ConstructorBindingRegistry.from_paths(@source_files)
     end
   end
 end

@@ -7,7 +7,6 @@ require "fileutils"
 # `Project::MixinIndex`, which walks sources with the analyzer's own helpers.
 # `rbs_infer.rb` does not load this file, so there is no cycle.
 require "rbs_infer"
-require "steep"
 
 module RbsInfer
   module Project
@@ -217,11 +216,7 @@ module RbsInfer
           source_index: RbsInfer::Project::SourceIndex.new(source_files),
           parse_cache: RbsInfer::Project::ParseCache.new,
           mixin_index: mixin_index,
-          steep_bridge: RbsInfer::Signatures::SteepBridge.new(
-            literal_method_registry: corpus.literal_method_registry,
-            constructor_bindings: corpus.constructor_bindings,
-            source_files: corpus.source_files
-          )
+          steep_bridge: RbsInfer::Signatures::SteepBridge.new(source_files: corpus.source_files)
         )
       end
 

@@ -3,9 +3,7 @@ require "rbs_infer"
 
 RSpec.describe RbsInfer::Signatures::SteepBridge::IvarWriteAnalyzer, :dummy_app do
   let(:bridge) do
-    RbsInfer::Signatures::SteepBridge.new(literal_method_registry: Steep::Project::LiteralMethodRegistry.new,
-                                          constructor_bindings: Steep::Project::ConstructorBindingRegistry.new,
-                                          source_files: [])
+    RbsInfer::Signatures::SteepBridge.new(source_files: [])
   end
 
   describe "#ivar_write_types" do
@@ -310,8 +308,7 @@ RSpec.describe RbsInfer::Signatures::SteepBridge::IvarWriteAnalyzer, :dummy_app 
           File.join(dir, "#{index}.rb").tap { |path| File.write(path, source) }
         end
         bridge = RbsInfer::Signatures::SteepBridge.new(
-          literal_method_registry: Steep::Project::LiteralMethodRegistry.from_paths(paths),
-          constructor_bindings: Steep::Project::ConstructorBindingRegistry.from_paths(paths), source_files: paths
+          source_files: paths
         )
         bridge.ivar_write_types(code, target_class: "Registry", singleton: singleton, file: paths.first)
       end

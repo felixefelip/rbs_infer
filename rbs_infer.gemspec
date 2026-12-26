@@ -22,6 +22,7 @@ Gem::Specification.new do |spec|
   spec.executables = ["rbs_infer"]
   spec.require_paths = ["lib"]
 
+  spec.add_dependency "parser"
   spec.add_dependency "prism", ">= 1.0"
   spec.add_dependency "rbs"
   spec.add_dependency "steep"

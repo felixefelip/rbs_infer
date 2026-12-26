@@ -828,11 +828,7 @@ module RbsInfer
     end
 
     def steep_bridge
-      @steep_bridge ||= RbsInfer::Signatures::SteepBridge.new(
-        literal_method_registry: @corpus.literal_method_registry,
-        constructor_bindings: @corpus.constructor_bindings,
-        source_files: @corpus.source_files
-      )
+      @steep_bridge ||= RbsInfer::Signatures::SteepBridge.new(source_files: @corpus.source_files)
     end
 
     def mixin_index = @corpus.mixin_index
@@ -983,12 +979,11 @@ require_relative "signatures/steep_bridge/type_formatter"
 require_relative "signatures/steep_bridge/hash_element_writes"
 require_relative "signatures/steep_bridge/initialize_reach"
 require_relative "signatures/steep_bridge/dead_branches"
-require_relative "signatures/steep_bridge/call_selves"
 require_relative "signatures/steep_bridge/ivar_write_analyzer"
 require_relative "signatures/steep_bridge/class_variable_write_analyzer"
 require_relative "signatures/steep_bridge/block_analyzer"
 require_relative "signatures/steep_bridge/forwarding_analyzer"
-require_relative "signatures/steep_bridge/return_type_analyzer"
+require_relative "signatures/steep_bridge/return_types"
 require_relative "project/source_expanders"
 # Core, not an extension, and registered unconditionally: `class_eval` is plain Ruby,
 # so every project gets the reopen read whether or not it uses a framework.

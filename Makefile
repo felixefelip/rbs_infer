@@ -3,7 +3,7 @@ ROOT_DIR = $(shell pwd)
 RBS_INFER = bundle exec rbs_infer
 OUTPUT_DIR = sig/rbs_infer
 
-.PHONY: rbs rbs-controllers rbs-models rbs-services rbs-rails-custom rbs-erb test lint steep dummy_fixpoint
+.PHONY: rbs rbs-controllers rbs-models rbs-services rbs-rails-custom rbs-erb test lint steep steep_ext dummy_fixpoint
 
 ## Gerar RBS para todo o app/ do dummy
 rbs_infer:
@@ -81,6 +81,12 @@ rbs_generators_all:
 
 ## Gerar RBS apenas para arquivo específico passado como argumento
 
+
+## Compila a extensao Rust do Steep para o Ruby atual. O Bundler nao compila
+## extensao de gem usada por `path:`; rode de novo quando o steep mudar.
+STEEP_DIR ?= ../steep
+steep_ext:
+	bundle exec rake -f $(STEEP_DIR)/Rakefile compile
 
 ## Rodar testes
 test:

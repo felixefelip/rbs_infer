@@ -262,7 +262,6 @@ Metrics/AbcSize:
     - "lib/rbs_infer/signatures/steep_bridge/block_analyzer.rb"
     - "lib/rbs_infer/signatures/steep_bridge/forwarding_analyzer.rb"
     - "lib/rbs_infer/signatures/steep_bridge/ivar_write_analyzer.rb"
-    - "lib/rbs_infer/signatures/steep_bridge/return_type_analyzer.rb"
     - "lib/rbs_infer/signatures/steep_bridge/type_formatter.rb"
     - "lib/rbs_infer/signatures/steep_environment.rb"
     - "spec/integration/rails_dummy_spec.rb"
@@ -365,7 +364,6 @@ Metrics/CyclomaticComplexity:
     - "lib/rbs_infer/signatures/steep_bridge/block_analyzer.rb"
     - "lib/rbs_infer/signatures/steep_bridge/ivar_write_analyzer.rb"
     - "lib/rbs_infer/signatures/steep_bridge/lexical_scope.rb"
-    - "lib/rbs_infer/signatures/steep_bridge/return_type_analyzer.rb"
     - "lib/rbs_infer/signatures/steep_bridge/type_formatter.rb"
 
 # Offense count: 162
@@ -428,7 +426,6 @@ Metrics/PerceivedComplexity:
     - "lib/rbs_infer/signatures/steep_bridge/block_analyzer.rb"
     - "lib/rbs_infer/signatures/steep_bridge/ivar_write_analyzer.rb"
     - "lib/rbs_infer/signatures/steep_bridge/lexical_scope.rb"
-    - "lib/rbs_infer/signatures/steep_bridge/return_type_analyzer.rb"
     - "lib/rbs_infer/signatures/steep_bridge/type_formatter.rb"
 
 # Offense count: 2
@@ -596,7 +593,6 @@ Style/ClassAndModuleChildren:
     - "lib/rbs_infer/signatures/steep_bridge/forwarding_analyzer.rb"
     - "lib/rbs_infer/signatures/steep_bridge/ivar_write_analyzer.rb"
     - "lib/rbs_infer/signatures/steep_bridge/lexical_scope.rb"
-    - "lib/rbs_infer/signatures/steep_bridge/return_type_analyzer.rb"
     - "lib/rbs_infer/signatures/steep_bridge/type_formatter.rb"
     - "lib/rbs_infer/signatures/steep_environment.rb"
 
@@ -669,7 +665,6 @@ Style/FrozenStringLiteralComment:
     - "lib/rbs_infer/signatures/steep_bridge/forwarding_analyzer.rb"
     - "lib/rbs_infer/signatures/steep_bridge/ivar_write_analyzer.rb"
     - "lib/rbs_infer/signatures/steep_bridge/lexical_scope.rb"
-    - "lib/rbs_infer/signatures/steep_bridge/return_type_analyzer.rb"
     - "lib/rbs_infer/signatures/steep_bridge/type_formatter.rb"
     - "lib/rbs_infer/signatures/steep_environment.rb"
     - "spec/bin/rbs_infer_spec.rb"
@@ -712,7 +707,6 @@ Style/FrozenStringLiteralComment:
     - "spec/lib/rbs_infer/signatures/steep_bridge/block_analyzer_spec.rb"
     - "spec/lib/rbs_infer/signatures/steep_bridge/ivar_write_analyzer_spec.rb"
     - "spec/lib/rbs_infer/signatures/steep_bridge/lexical_scope_spec.rb"
-    - "spec/lib/rbs_infer/signatures/steep_bridge/return_type_analyzer_spec.rb"
     - "spec/lib/rbs_infer/signatures/steep_bridge/type_formatter_spec.rb"
     - "spec/lib/rbs_infer/signatures/steep_bridge_spec.rb"
     - "spec/lib/rbs_infer/signatures/steep_environment_spec.rb"
