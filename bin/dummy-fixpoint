@@ -8,7 +8,6 @@
 #   bin/dummy-fixpoint [MAX_ROUNDS]     (default 6; OUT=dir for the logs)
 #
 # STEEP_RUST=<steep checkout> checks with that checkout's Rust port instead:
-# rust/scripts/steep_project.rb writes the project manifest, then
 # rust/target/release/steep_check (build it first) writes the same sidecars.
 #
 # `--jobs 2` because the dummy check with more workers can reach 13-14 GB.
@@ -34,14 +33,13 @@ steep_check() {
     bundle exec timeout 1500 steep check --jobs 2
     return
   fi
-  local manifest=$OUT/manifest_$round.txt generated=sig/generated
-  bundle exec ruby -I"$STEEP_RUST/lib" "$STEEP_RUST/rust/scripts/steep_project.rb" . "$manifest" || return
+  local generated=sig/generated
   SPECIALIZATIONS_SIDECAR=$generated/.steep_specializations.yml \
     DEFINED_METHODS_SIDECAR=$generated/.steep_defined_methods.yml \
     STRING_EVALS_SIDECAR=$generated/.steep_string_evals.yml \
     POSTCONDITIONS_SIDECAR=$generated/.steep_postconditions.yml \
     CONTRACTS_SIDECAR=$generated/.steep_contracts.yml \
-    timeout 1500 "$STEEP_RUST/rust/target/release/steep_check" "$manifest" "$OUT/diagnostics_$round.tsv"
+    bundle exec timeout 1500 "$STEEP_RUST/rust/target/release/steep_check" "$OUT/diagnostics_$round.tsv"
 }
 
 previous=""
