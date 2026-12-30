@@ -1,6 +1,6 @@
 require "spec_helper"
 require "rbs_infer"
-require "steep"
+require "steep/postconditions/marker_naming"
 
 # Unit specs for the predicate-marker synthesizer. The input here is
 # `SteepBridge::PostconditionEntries::Entry` values (hand-built, no
