@@ -8,7 +8,7 @@ module Example109
   module Reflection::ClassMethods
     @__reflections: nil
 
-    def _reflect_on_association: ((:comments | :tags) association) -> Example109::Reflection::HasManyReflection?
+    def _reflect_on_association: ((:comments | :tags) association) -> Example109::Reflection::HasManyReflection
     def clear_reflections_cache: () -> nil
   end
 
@@ -19,7 +19,7 @@ module Example109
   module Delegation::DelegateCache
     @relation_delegate_cache: Hash[untyped, untyped]?
 
-    def relation_delegate_class: (singleton(Example109::Associations::CollectionProxy) klass) -> untyped
+    def relation_delegate_class: (singleton(Example109::Associations::CollectionProxy) klass) -> (singleton(Example109::Comment::Example109_Associations_CollectionProxy) | singleton(Example109::Tag::Example109_Associations_CollectionProxy))
     def initialize_relation_delegate_cache: () -> [ singleton(Example109::Relation), singleton(Example109::Associations::CollectionProxy) ]
     def inherited: (untyped child_class) -> untyped
   end
@@ -28,11 +28,11 @@ module Example109
   end
 
   module Delegation::ClassMethods
-    def create: ((singleton(Example109::Comment) | singleton(Example109::Tag)) model, *untyped, **untyped) ?{ (*untyped) -> untyped } -> untyped
+    def create: ((singleton(Example109::Comment) | singleton(Example109::Tag)) model, Example109::Associations::HasManyAssociation association, **untyped) -> (Example109::Comment::Example109_Associations_CollectionProxy | Example109::Tag::Example109_Associations_CollectionProxy)
 
     private
 
-    def relation_class_for: ((singleton(Example109::Comment) | singleton(Example109::Tag)) model) -> untyped
+    def relation_class_for: ((singleton(Example109::Comment) | singleton(Example109::Tag)) model) -> (singleton(Example109::Comment::Example109_Associations_CollectionProxy) | singleton(Example109::Tag::Example109_Associations_CollectionProxy))
   end
 
   module Associations
@@ -63,7 +63,7 @@ end
 module Example109
   module Reflection
     class MacroReflection < AbstractReflection
-      @klass: (singleton(Example109::Comment) | singleton(Example109::Base))?
+      @klass: (singleton(Example109::Comment) | singleton(Example109::Tag))?
 
       attr_reader name: (:comments | :tags)
       attr_reader scope: Proc
@@ -74,7 +74,7 @@ module Example109
       def initialize: ((:comments | :tags) name, Proc scope, {  } options, singleton(Example109::Base) active_record) -> void
       def class_name: () -> ("Comment" | "Tag")
       def klass: () -> (singleton(Example109::Comment) | singleton(Example109::Tag))
-      def _klass: (("Comment" | "Tag") class_name) -> (singleton(Example109::Comment) | singleton(Example109::Base))
+      def _klass: (("Comment" | "Tag") class_name) -> (singleton(Example109::Comment) | singleton(Example109::Tag))
       def compute_class: (String name) -> untyped
 
       private
@@ -103,7 +103,7 @@ module Example109
       attr_reader type: String
       attr_reader foreign_type: "comments_type" | "tags_type"
 
-      def compute_class: (String name) -> untyped
+      def compute_class: (String name) -> (singleton(Example109::Comment) | singleton(Example109::Tag))
       def initialize: ((:comments | :tags) name, Proc scope, {  } options, singleton(Example109::Base) active_record) -> void
       def collection?: () -> false
       def polymorphic?: () -> nil
@@ -171,17 +171,19 @@ module Example109
 
     alias klass model
 
-    attr_reader model: untyped
+    attr_reader model: (singleton(Example109::Comment) | singleton(Example109::Tag))
     attr_reader loaded: false
 
-    def initialize: (untyped model, ?values: Hash[untyped, untyped]) -> void
+    def initialize: ((singleton(Example109::Comment) | singleton(Example109::Tag)) model, ?values: Hash[untyped, untyped]) -> void
   end
 end
 
 module Example109
   module Associations
     class CollectionProxy < Relation
-      def initialize: (untyped klass, untyped association, **untyped) -> void
+      @association: Example109::Associations::HasManyAssociation
+
+      def initialize: ((singleton(Example109::Comment) | singleton(Example109::Tag)) klass, Example109::Associations::HasManyAssociation association, **untyped) -> void
     end
   end
 end
@@ -206,7 +208,9 @@ end
 module Example109
   module Associations
     class CollectionAssociation < Association
-      def reader: () -> Example109::Comment::Example109_Associations_CollectionProxy
+      @proxy: (Example109::Comment::Example109_Associations_CollectionProxy | Example109::Tag::Example109_Associations_CollectionProxy)?
+
+      def reader: () -> (Example109::Comment::Example109_Associations_CollectionProxy | Example109::Tag::Example109_Associations_CollectionProxy)
     end
   end
 end
@@ -279,10 +283,10 @@ module Example109
     extend Associations::ClassMethods
 
     def self.pluralize_table_names: () -> ::TrueClass
-    def self._reflections: () -> ({ comments: Example109::Reflection::HasManyReflection } | { tags: Example109::Reflection::HasManyReflection } | {  })
+    def self._reflections: () -> ({ comments: Example109::Reflection::HasManyReflection } | { tags: Example109::Reflection::HasManyReflection })
     def self._reflections=: (Hash[Symbol, Example109::Reflection::HasManyReflection] value) -> ({ comments: Example109::Reflection::HasManyReflection } | { tags: Example109::Reflection::HasManyReflection })
     def self.inherited: (untyped subclass) -> Concurrent::Map[untyped, untyped]
-    def self.compute_type: (String type_name) -> untyped
+    def self.compute_type: (String type_name) -> (singleton(Example109::Comment) | singleton(Example109::Tag))
 
     def initialize: () -> void
     def association: ((:comments | :tags) name) -> Example109::Associations::HasManyAssociation
@@ -317,6 +321,6 @@ end
 module Example109
   class Feed
     def self.comments: () -> Example109::Comment::Example109_Associations_CollectionProxy
-    def self.tags: () -> Example109::Comment::Example109_Associations_CollectionProxy
+    def self.tags: () -> Example109::Tag::Example109_Associations_CollectionProxy
   end
 end
