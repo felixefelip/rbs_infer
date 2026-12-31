@@ -4,7 +4,7 @@ module RbsInfer::Inference
   # The locals of each method that ARE a reader of `self` wherever they are
   # read after their assignment — `_ = user` makes `_` `user` — by the rule the
   # checker's contracts inferrer roots a deref with
-  # (`Steep::Contracts::AliasResolver.local_aliases`, felixefelip/steep#203):
+  # (Steep's `local_aliases`, felixefelip/steep#203):
   # one assignment, from a reader of `self`, no parameter of that name, no
   # write to the reader in the body.
   #

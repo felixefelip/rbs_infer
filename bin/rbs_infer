@@ -273,7 +273,7 @@ end
 #
 # The directory is the whole point. Steep writes its own inferred
 # postconditions to `sig/generated/.steep_postconditions.yml`
-# (`Steep::Postconditions::Runner::DEFAULT_OUTPUT_PATH`), which is exactly
+# (`Steep::Services::SidecarInference::POSTCONDITIONS_PATH`), which is exactly
 # `File.join(output_dir, ".steep_postconditions.yml")` under the default
 # `--output-dir`. Sharing that path means whoever runs last wins: a project
 # with no `self.class.class_eval` swept the file away on every run (the

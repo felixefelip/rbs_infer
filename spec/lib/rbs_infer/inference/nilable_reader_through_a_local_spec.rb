@@ -38,7 +38,7 @@ RSpec.describe "a call on a nilable reader" do
   end
 
   # The local is the reader by the checker's own rule
-  # (`Steep::Contracts::AliasResolver.local_aliases`, felixefelip/steep#203).
+  # (Steep's `local_aliases`, felixefelip/steep#203).
   it "is typed through a local holding the reader" do
     expect(generate("def label\n  u = user\n  u.name(\"Dr\")\nend\n")).to include("def label: () -> String")
     expect(generate("def label\n  _ = user\n  _.name(\"Dr\")\nend\n")).to include("def label: () -> String")
