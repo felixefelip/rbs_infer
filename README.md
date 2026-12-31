@@ -219,7 +219,7 @@ body's `NoMethod` is the precondition, `requires: not_nil self.user`, Steep
 infers), and the method is typed as any call on a nilable reader is: the nil
 branch raises, a `NoMethodError` is `bot`, and `T | bot` is `T`. `_` is read
 as the `user` it holds, by the checker's own rule for when a local IS a reader
-(`Steep::Contracts::AliasResolver.local_aliases`), and a `rescue` that only
+(Steep's `local_aliases`), and a `rescue` that only
 raises adds no value. The one annotation in the file is
 `# @rbs_infer |...` on each macro: the signature inferred from the app's call
 sites goes ahead of gem_rbs_collection's `(*untyped …)`, whose `untyped` would
@@ -366,7 +366,7 @@ bundle exec rspec spec/lib/rbs_infer/analyzer_spec.rb
 
 `RbsInfer::Signatures::SteepEnvironment` keeps a long-lived Steep environment loaded so the analyzer can resolve method return types against existing RBS (stdlib, gems, Rails, your own previously-generated `sig/`). When `--output` regenerates files, `SteepEnvironment.reset!` is called between dependency levels so each pass sees the previously-emitted RBS. This is what lets call-chains across files converge in `--max-passes` iterations.
 
-The checks themselves run in Steep's Rust checker, the `steep_ext` extension (`require "steep_rust"`, felixefelip/steep#929). `SteepBridge` hands it the environment's signatures, the sidecars and the corpus as a `SteepRust::Session`, and reads the answers back as plain data. Steep's Ruby code is still loaded: the Steepfile is evaluated by it, and the extension reads its tables of core methods from it.
+The checks themselves run in Steep's Rust checker, the `steep_ext` extension (`require "steep_rust"`, felixefelip/steep#929). `SteepBridge` hands it the environment's signatures, the sidecars and the corpus as a `SteepRust::Session`, and reads the answers back as plain data. Of Steep's Ruby code, only what evaluates the Steepfile and lists a project's files is used.
 
 Installing the steep gem builds the extension, which needs Rust and libclang. Bundler builds none for a gem used by `path:`, as `../steep` is here, so build it once per Ruby version and again whenever steep's Rust code changes:
 

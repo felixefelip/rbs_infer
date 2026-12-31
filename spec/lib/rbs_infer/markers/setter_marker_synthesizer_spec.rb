@@ -147,20 +147,13 @@ RSpec.describe RbsInfer::Markers::SetterMarkerSynthesizer do
     expect(markers).to be_empty
   end
 
-  it "agrees with Steep::Postconditions::MarkerNaming.pascal_case verbatim" do
-    # The whole point of MarkerNaming is single-source-of-truth: if
-    # rbs_infer drifts from Steep, the postcondition's `unconditional.self`
-    # references a class that doesn't exist in RBS. This spec pins
-    # the contract.
-    require "steep/postconditions/marker_naming"
-
+  it "names the marker as Steep's postconditions sidecar does" do
     markers = synthesize(
       members: [member(kind: :attr_reader, name: "name")],
       per_method: { "mark_as_complete" => { "name" => "String" } },
       declared: { "name" => "String?" }
     )
 
-    short = "After#{Steep::Postconditions::MarkerNaming.pascal_case("mark_as_complete")}"
-    expect(markers.first.marker_name).to eq(short)
+    expect(markers.first.marker_name).to eq("AfterMarkAsComplete")
   end
 end

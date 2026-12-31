@@ -1,12 +1,11 @@
 require "spec_helper"
 require "rbs_infer"
-require "steep/postconditions/marker_naming"
 
 # Unit specs for the predicate-marker synthesizer. The input here is
 # `SteepBridge::PostconditionEntries::Entry` values (hand-built, no
 # live type-checker) so the rules are tested in isolation from
 # Steep's source-walking machinery — that machinery is covered by
-# Steep's own `PostconditionsInferrerTest`.
+# steep's `rust/cases/`.
 RSpec.describe RbsInfer::Markers::PredicateMarkerSynthesizer do
   Member = RbsInfer::Inference::Member
   Entry = RbsInfer::Signatures::SteepBridge::PostconditionEntries::Entry
@@ -195,16 +194,7 @@ RSpec.describe RbsInfer::Markers::PredicateMarkerSynthesizer do
     expect(markers.map(&:marker_name)).to eq(%w[AfterAlpha AfterZebra])
   end
 
-  it "agrees with Steep::Postconditions::MarkerNaming naming convention" do
-    # The marker class generated here must match exactly what
-    # `Steep::Postconditions::Inferrer` writes into the sidecar's
-    # `when_true.self` slot. Drift would mean the sidecar references
-    # a marker that doesn't exist in RBS, which triggers the
-    # defensive guard on the consumer side and silently no-ops the
-    # refinement.
-    expected = Steep::Postconditions::MarkerNaming.marker_name_for("Venue", :confirmed?)
-    expect(expected).to eq("::Venue::AfterConfirmed")
-
+  it "names the marker as Steep's postconditions sidecar does" do
     markers = described_class.synthesize(
       inferred_entries: [
         entry(

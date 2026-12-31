@@ -547,7 +547,7 @@ RSpec.describe "bin/rbs_infer" do
   #
   # Steep escreve os postconditions que ele mesmo infere em
   # `sig/generated/.steep_postconditions.yml`
-  # (`Steep::Postconditions::Runner::DEFAULT_OUTPUT_PATH`) — o MESMO caminho que
+  # (`Steep::Services::SidecarInference::POSTCONDITIONS_PATH`) — o MESMO caminho que
   # `File.join(output_dir, ".steep_postconditions.yml")` dá no `--output-dir`
   # padrão. Enquanto os dois dividiram o caminho, quem rodasse por último
   # vencia, nos dois sentidos: um projeto sem `self.class.class_eval` apagava o
