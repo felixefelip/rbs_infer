@@ -74,7 +74,7 @@ end
 module Example109
   class Article
     module GeneratedRelationMethods
-      def tags: () -> Example109::Comment::Example109_Associations_CollectionProxy
+      def tags: () -> Example109::Tag::Example109_Associations_CollectionProxy
       def tag_ids: () -> nil
       def tags=: (untyped value) -> nil
       def tag_ids=: (untyped ids) -> nil
