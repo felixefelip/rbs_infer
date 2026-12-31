@@ -67,8 +67,6 @@ call_sites:
   app/models/example109.rb:106:50:
   -
   -
-  app/models/example109.rb:110:19:
-  -
   app/models/example109.rb:110:26:
   -
   app/models/example109.rb:127:10:

@@ -9,7 +9,6 @@ app/models/example108.rb:27:8: [error] Cannot allow method body have type `(::Tr
 app/models/example108.rb:27:8: [error] Cannot allow method body have type `(::TrueClass | ::Hash[untyped, untyped])` because declared as type `{ :comments => ::Example109::Reflection::HasManyReflection }`
 app/models/example108.rb:27:8: [error] Cannot allow method body have type `(::TrueClass | ::Hash[untyped, untyped])` because declared as type `{ :tags => ::Example109::Reflection::HasManyReflection }`
 app/models/example109.rb:163:24: [error] Type `(::String | nil)` does not have method `match?`
-app/models/example109.rb:279:32: [error] Type `(::Hash[untyped, untyped] | nil)` does not have method `[]`
 app/models/example109.rb:283:43: [warning] Empty hash doesn't have type annotation
 app/models/example109.rb:409:33: [warning] Cannot pass a value of type `::Proc` as a block-pass-argument of type `^ [self: self] -> U(_)`
 app/models/example109.rb:477:35: [warning] Cannot pass a value of type `^(*untyped) -> untyped` as a block-pass-argument of type `(^(::Module) [self: ::Module] -> void | nil)`

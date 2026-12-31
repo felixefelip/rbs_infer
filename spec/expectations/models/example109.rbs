@@ -28,11 +28,11 @@ module Example109
   end
 
   module Delegation::ClassMethods
-    def create: ((singleton(Example109::Comment) | singleton(Example109::Base)) model, *untyped, **untyped) ?{ (*untyped) -> untyped } -> untyped
+    def create: ((singleton(Example109::Comment) | singleton(Example109::Tag)) model, *untyped, **untyped) ?{ (*untyped) -> untyped } -> untyped
 
     private
 
-    def relation_class_for: ((singleton(Example109::Comment) | singleton(Example109::Base)) model) -> untyped
+    def relation_class_for: ((singleton(Example109::Comment) | singleton(Example109::Tag)) model) -> untyped
   end
 
   module Associations
@@ -72,9 +72,9 @@ module Example109
       attr_reader plural_name: String
 
       def initialize: ((:comments | :tags) name, Proc scope, {  } options, singleton(Example109::Base) active_record) -> void
-      def class_name: () -> String
-      def klass: () -> (singleton(Example109::Comment) | singleton(Example109::Base))
-      def _klass: (String class_name) -> (singleton(Example109::Comment) | singleton(Example109::Base))
+      def class_name: () -> ("Comment" | "Tag")
+      def klass: () -> (singleton(Example109::Comment) | singleton(Example109::Tag))
+      def _klass: (("Comment" | "Tag") class_name) -> (singleton(Example109::Comment) | singleton(Example109::Base))
       def compute_class: (String name) -> untyped
 
       private
@@ -111,7 +111,7 @@ module Example109
       private
 
       def ensure_option_not_given_as_class!: (:class_name option_name) -> untyped
-      def derive_class_name: () -> String
+      def derive_class_name: () -> ("Comment" | "Tag")
     end
   end
 end
@@ -194,11 +194,11 @@ module Example109
       attr_reader reflection: Example109::Reflection::HasManyReflection
 
       def initialize: ((Example109::Article | Example109::Post) owner, Example109::Reflection::HasManyReflection reflection) -> void
-      def klass: () -> (singleton(Example109::Comment) | singleton(Example109::Base))
+      def klass: () -> (singleton(Example109::Comment) | singleton(Example109::Tag))
 
       private
 
-      def ensure_klass_exists!: () -> (singleton(Example109::Comment) | singleton(Example109::Base))
+      def ensure_klass_exists!: () -> (singleton(Example109::Comment) | singleton(Example109::Tag))
     end
   end
 end
