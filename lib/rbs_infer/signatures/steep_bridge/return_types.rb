@@ -35,6 +35,12 @@ module RbsInfer
             @types.empty?
           end
 
+          # Whether Steep typed the body of `owner#name` as `untyped`, which
+          # `lookup` answers as it does a method the file does not define.
+          def untyped?(owner, name)
+            @owners.fetch(name, []).include?(owner) && !@types.key?([owner, name])
+          end
+
           # The type of `owner#name`'s body. Read by name alone only where one
           # owner in the file defines that name, which is every case the name-keyed
           # table read correctly: a `def` this walk attributes to another module

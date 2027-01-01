@@ -154,6 +154,35 @@ RSpec.describe RbsInfer::Inference::ReturnTypeResolver do
     end
   end
 
+  describe "#apply_declared_return_types" do
+    let(:source) { "class X\n  def first(limit = nil) = pick\nend\n" }
+    let(:parsed_target) do
+      result = Prism.parse(source)
+      RbsInfer::ParsedFile.new(
+        result: result, source: source, comments: result.comments, path: nil, lines: source.lines
+      )
+    end
+
+    def declared(declaration, body)
+      member = RbsInfer::Inference::Member.new(kind: :method, name: "first",
+                                               signature: "first: (?untyped limit) -> untyped", visibility: :public)
+      table = RbsInfer::Signatures::SteepBridge::ReturnTypes.tables([])[:instance].tap { _1.define("X", "first", body) }
+      allow(resolver).to receive_messages(build_known_return_types: { "first" => declaration },
+                                          build_class_method_return_types: {})
+      resolver.send(:apply_declared_return_types, [member], [member], {}, parsed_target,
+                    { instance: table, singleton: table })
+      member.signature
+    end
+
+    it "drops the arms an earlier run declared where the body answers only the untyped one" do
+      expect(declared("(untyped | Array[untyped])", nil)).to eq("first: (?untyped limit) -> untyped")
+    end
+
+    it "keeps a declaration with no untyped arm where the body answers untyped" do
+      expect(declared("Array[untyped]", nil)).to eq("first: (?untyped limit) -> Array[untyped]")
+    end
+  end
+
   describe "#refine_untyped_records" do
     let(:source) { "class X\n  def notify(message)\n    { to: recipient, body: message }\n  end\nend\n" }
     let(:parsed_target) do

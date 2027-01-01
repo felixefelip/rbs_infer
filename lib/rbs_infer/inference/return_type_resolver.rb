@@ -80,6 +80,13 @@ module RbsInfer::Inference
       untyped_differs?(declared, steep_type) || @steep_bridge.accepts?(declared, steep_type) == false
     end
 
+    # Whether the body takes the declared union's `untyped` arm and no other.
+    def answers_only_untyped?(member, declared, steep_returns)
+      return false unless steep_returns && TypeUnion.flatten_union(declared).include?("untyped")
+
+      steep_table_for(member, steep_returns).untyped?(body_owner(member), member.name)
+    end
+
     def untyped_differs?(declared, steep_type)
       TypeUnion.flatten_union(steep_type).include?("untyped") != TypeUnion.flatten_union(declared).include?("untyped")
     end
@@ -179,7 +186,10 @@ module RbsInfer::Inference
         resolved = return_types_for(m, known_return_types, class_return_types)[m.name]
         next unless resolved && resolved != "untyped"
 
-        if defines_own_body?(m, parsed_target) && body_contradicts?(m, resolved, steep_returns)
+        own_body = defines_own_body?(m, parsed_target)
+        next if own_body && answers_only_untyped?(m, resolved, steep_returns)
+
+        if own_body && body_contradicts?(m, resolved, steep_returns)
           deferred_to_body << [m, resolved]
           next
         end
@@ -462,9 +472,15 @@ module RbsInfer::Inference
     # module that owns it — the target, or the module the member sits in
     # inside it (`ReturnTable`).
     def steep_return_for(member, steep_returns)
-      table = member.kind == :class_method ? steep_returns[:singleton] : steep_returns[:instance]
-      owner = [@target_class&.delete_prefix("::"), member.owner].compact.join("::")
-      table.lookup(owner, member.name)
+      steep_table_for(member, steep_returns).lookup(body_owner(member), member.name)
+    end
+
+    def steep_table_for(member, steep_returns)
+      member.kind == :class_method ? steep_returns[:singleton] : steep_returns[:instance]
+    end
+
+    def body_owner(member)
+      [@target_class&.delete_prefix("::"), member.owner].compact.join("::")
     end
 
     # The names a body's type reads as `self`: the target, or a concern's hosts.
