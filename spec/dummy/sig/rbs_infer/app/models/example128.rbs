@@ -1,0 +1,53 @@
+class Example128
+  def self.parcels: () -> singleton(Example128::Parcel)
+  def self.letters: () -> singleton(Example128::Letter)
+  def self.kind_of_parcels: () -> singleton(Example128::Parcel)
+end
+
+class Example128
+  class Parcel
+    def self.shelf_class: () -> singleton(Example128::ParcelShelf)
+  end
+end
+
+class Example128
+  class Letter
+    def self.shelf_class: () -> singleton(Example128::LetterShelf)
+  end
+end
+
+class Example128
+  class Shelf
+    def self.open: (untyped stored, *untyped, **untyped) ?{ (*untyped) -> untyped } -> (Example128::ParcelShelf | Example128::LetterShelf)
+    alias kind stored
+
+    attr_reader stored: untyped
+
+    def initialize: (untyped stored) -> void
+  end
+end
+
+class Example128
+  class OwnedShelf < Shelf
+    def initialize: (untyped stored, untyped keeper, **untyped) -> void
+  end
+end
+
+class Example128
+  class ParcelShelf < OwnedShelf
+  end
+end
+
+class Example128
+  class LetterShelf < OwnedShelf
+  end
+end
+
+class Example128
+  class Keeper
+    @goods: singleton(Example128::Parcel) | singleton(Example128::Letter)
+
+    def initialize: ((singleton(::Example128::Parcel) | singleton(::Example128::Letter)) goods) -> void
+    def shelf: () -> (Example128::ParcelShelf | Example128::LetterShelf)
+  end
+end
