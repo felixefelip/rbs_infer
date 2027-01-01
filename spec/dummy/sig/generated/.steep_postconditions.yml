@@ -885,6 +885,35 @@ postconditions:
   effects:
     may_write:
     - "@owner"
+- class: Example127::Listing
+  method: find_nth
+  effects:
+    may_write:
+    - "@offsets"
+    - "@records"
+- class: Example127::Listing
+  method: first
+  effects:
+    may_write:
+    - "@offsets"
+    - "@records"
+- class: Example127::Listing
+  method: initialize
+  unconditional:
+    ivars:
+      "@offsets": nil
+      "@records": nil
+    self: "::Example127::Listing & ::Example127::Listing::AfterInitialize"
+  effects:
+    may_write:
+    - "@offsets"
+    - "@records"
+    - "@source"
+- class: Example127::Listing
+  method: records
+  effects:
+    may_write:
+    - "@records"
 - class: Example13
   method: run
   unconditional:

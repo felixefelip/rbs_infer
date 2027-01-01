@@ -1,0 +1,41 @@
+class Example127
+  def self.first_invoice: () -> Example127::Invoice
+  def self.first_receipt: () -> Example127::Receipt
+end
+
+class Example127
+  class Row
+    def self.load_rows: (3 count) -> (Array[untyped] | Array[untyped])
+  end
+end
+
+class Example127
+  class Invoice < Row
+  end
+end
+
+class Example127
+  class Receipt < Row
+  end
+end
+
+class Example127
+  class Listing
+    @records: Array[untyped]?
+    @offsets: Hash[0, untyped]?
+
+    attr_reader source: (singleton(::Example127::Invoice) | singleton(::Example127::Receipt))
+
+    def initialize: ((singleton(::Example127::Invoice) | singleton(::Example127::Receipt)) source) -> void
+    def first: () -> (Example127::Invoice | Example127::Receipt)
+    def records: () -> Array[untyped]
+
+    private
+
+    def find_nth: (0 index) -> (Example127::Invoice | Example127::Receipt)
+
+    class AfterInitialize
+      attr_reader source: singleton(Example127::Invoice) | singleton(Example127::Receipt)
+    end
+  end
+end
