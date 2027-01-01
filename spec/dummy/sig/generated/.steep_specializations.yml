@@ -13440,7 +13440,21 @@ methods:
       ivars:
         "@association":
           class: "::Example109::Associations::HasManyAssociation"
-          ivars: {}
+          ivars:
+            "@reflection":
+              class: "::Example109::Reflection::HasManyReflection"
+              ivars:
+                "@active_record": singleton(::Example109::Article)
+                "@association_foreign_key": nil
+                "@association_primary_key": nil
+                "@counter_cache_column": nil
+                "@foreign_key": nil
+                "@inverse_of": nil
+                "@inverse_which_updates_counter_cache": nil
+                "@inverse_which_updates_counter_cache_defined": 'false'
+                "@join_table": nil
+                "@name": ":tags"
+                "@options": "{  }"
         "@loaded": 'false'
         "@model": singleton(::Example109::Tag)
   Example109::AssociationNotFoundError.new:
@@ -19073,7 +19087,21 @@ methods:
       ivars:
         "@association":
           class: "::Example109::Associations::HasManyAssociation"
-          ivars: {}
+          ivars:
+            "@reflection":
+              class: "::Example109::Reflection::HasManyReflection"
+              ivars:
+                "@active_record": singleton(::Example109::Article)
+                "@association_foreign_key": nil
+                "@association_primary_key": nil
+                "@counter_cache_column": nil
+                "@foreign_key": nil
+                "@inverse_of": nil
+                "@inverse_which_updates_counter_cache": nil
+                "@inverse_which_updates_counter_cache_defined": 'false'
+                "@join_table": nil
+                "@name": ":tags"
+                "@options": "{  }"
         "@loaded": 'false'
         "@model": singleton(::Example109::Tag)
     ? '() on ::Example109::Associations::HasManyAssociation with {@reflection: ::Example109::Reflection::HasManyReflection{@active_record:
@@ -19131,7 +19159,21 @@ methods:
       ivars:
         "@association":
           class: "::Example109::Associations::HasManyAssociation"
-          ivars: {}
+          ivars:
+            "@reflection":
+              class: "::Example109::Reflection::HasManyReflection"
+              ivars:
+                "@active_record": singleton(::Example109::Post)
+                "@association_foreign_key": nil
+                "@association_primary_key": nil
+                "@counter_cache_column": nil
+                "@foreign_key": nil
+                "@inverse_of": nil
+                "@inverse_which_updates_counter_cache": nil
+                "@inverse_which_updates_counter_cache_defined": 'false'
+                "@join_table": nil
+                "@name": ":comments"
+                "@options": "{  }"
         "@loaded": 'false'
         "@model": singleton(::Example109::Comment)
     ? '() with {@reflection: ::Example109::Reflection::HasManyReflection{@active_record:
@@ -19187,6 +19229,23 @@ methods:
       nil}}'
     : class: "::Example109::Tag::Example109_Associations_CollectionProxy"
       ivars:
+        "@association":
+          class: "::Example109::Associations::HasManyAssociation"
+          ivars:
+            "@reflection":
+              class: "::Example109::Reflection::HasManyReflection"
+              ivars:
+                "@active_record": singleton(::Example109::Article)
+                "@association_foreign_key": nil
+                "@association_primary_key": nil
+                "@counter_cache_column": nil
+                "@foreign_key": nil
+                "@inverse_of": nil
+                "@inverse_which_updates_counter_cache": nil
+                "@inverse_which_updates_counter_cache_defined": 'false'
+                "@join_table": nil
+                "@name": ":tags"
+                "@options": "{  }"
         "@loaded": 'false'
         "@model": singleton(::Example109::Tag)
     ? '() with {@reflection: ::Example109::Reflection::HasManyReflection{@active_record:
@@ -19242,49 +19301,85 @@ methods:
       nil}}'
     : class: "::Example109::Comment::Example109_Associations_CollectionProxy"
       ivars:
+        "@association":
+          class: "::Example109::Associations::HasManyAssociation"
+          ivars:
+            "@reflection":
+              class: "::Example109::Reflection::HasManyReflection"
+              ivars:
+                "@active_record": singleton(::Example109::Post)
+                "@association_foreign_key": nil
+                "@association_primary_key": nil
+                "@counter_cache_column": nil
+                "@foreign_key": nil
+                "@inverse_of": nil
+                "@inverse_which_updates_counter_cache": nil
+                "@inverse_which_updates_counter_cache_defined": 'false'
+                "@join_table": nil
+                "@name": ":comments"
+                "@options": "{  }"
         "@loaded": 'false'
         "@model": singleton(::Example109::Comment)
   Example109::Associations::CollectionProxy.new:
-    ? "(singleton(::Example109::Comment), ::Example109::Associations::HasManyAssociation,
-      **{  }) with {::Example109::Comment{@generated_relation_methods: nil, @relation_delegate_cache:
-      { singleton(::Example109::Associations::CollectionProxy) => singleton(::Example109::Comment::Example109_Associations_CollectionProxy),
-      singleton(::Example109::Relation) => singleton(::Example109::Comment::Example109_Relation)
-      }}}"
-    : class: "::Example109::Associations::CollectionProxy"
-      ivars:
-        "@loaded": 'false'
-        "@model": singleton(::Example109::Comment)
-    ? "(singleton(::Example109::Comment), ::Example109::Associations::HasManyAssociation{},
-      **{  }) with {::Example109::Comment{@generated_relation_methods: nil, @relation_delegate_cache:
-      { singleton(::Example109::Associations::CollectionProxy) => singleton(::Example109::Comment::Example109_Associations_CollectionProxy),
+    ? "(singleton(::Example109::Comment), ::Example109::Associations::HasManyAssociation{@reflection:
+      ::Example109::Reflection::HasManyReflection{@active_record: singleton(::Example109::Post),
+      @association_foreign_key: nil, @association_primary_key: nil, @counter_cache_column:
+      nil, @foreign_key: nil, @inverse_of: nil, @inverse_which_updates_counter_cache:
+      nil, @inverse_which_updates_counter_cache_defined: false, @join_table: nil,
+      @name: :comments, @options: {  }}}, **{  }) with {::Example109::Comment{@generated_relation_methods:
+      nil, @relation_delegate_cache: { singleton(::Example109::Associations::CollectionProxy)
+      => singleton(::Example109::Comment::Example109_Associations_CollectionProxy),
       singleton(::Example109::Relation) => singleton(::Example109::Comment::Example109_Relation)
       }}}"
     : class: "::Example109::Associations::CollectionProxy"
       ivars:
         "@association":
           class: "::Example109::Associations::HasManyAssociation"
-          ivars: {}
+          ivars:
+            "@reflection":
+              class: "::Example109::Reflection::HasManyReflection"
+              ivars:
+                "@active_record": singleton(::Example109::Post)
+                "@association_foreign_key": nil
+                "@association_primary_key": nil
+                "@counter_cache_column": nil
+                "@foreign_key": nil
+                "@inverse_of": nil
+                "@inverse_which_updates_counter_cache": nil
+                "@inverse_which_updates_counter_cache_defined": 'false'
+                "@join_table": nil
+                "@name": ":comments"
+                "@options": "{  }"
         "@loaded": 'false'
         "@model": singleton(::Example109::Comment)
-    ? "(singleton(::Example109::Tag), ::Example109::Associations::HasManyAssociation,
-      **{  }) with {::Example109::Tag{@generated_relation_methods: nil, @relation_delegate_cache:
-      { singleton(::Example109::Associations::CollectionProxy) => singleton(::Example109::Tag::Example109_Associations_CollectionProxy),
-      singleton(::Example109::Relation) => singleton(::Example109::Tag::Example109_Relation)
-      }}}"
-    : class: "::Example109::Associations::CollectionProxy"
-      ivars:
-        "@loaded": 'false'
-        "@model": singleton(::Example109::Tag)
-    ? "(singleton(::Example109::Tag), ::Example109::Associations::HasManyAssociation{},
-      **{  }) with {::Example109::Tag{@generated_relation_methods: nil, @relation_delegate_cache:
-      { singleton(::Example109::Associations::CollectionProxy) => singleton(::Example109::Tag::Example109_Associations_CollectionProxy),
-      singleton(::Example109::Relation) => singleton(::Example109::Tag::Example109_Relation)
-      }}}"
+    ? "(singleton(::Example109::Tag), ::Example109::Associations::HasManyAssociation{@reflection:
+      ::Example109::Reflection::HasManyReflection{@active_record: singleton(::Example109::Article),
+      @association_foreign_key: nil, @association_primary_key: nil, @counter_cache_column:
+      nil, @foreign_key: nil, @inverse_of: nil, @inverse_which_updates_counter_cache:
+      nil, @inverse_which_updates_counter_cache_defined: false, @join_table: nil,
+      @name: :tags, @options: {  }}}, **{  }) with {::Example109::Tag{@generated_relation_methods:
+      nil, @relation_delegate_cache: { singleton(::Example109::Associations::CollectionProxy)
+      => singleton(::Example109::Tag::Example109_Associations_CollectionProxy), singleton(::Example109::Relation)
+      => singleton(::Example109::Tag::Example109_Relation) }}}"
     : class: "::Example109::Associations::CollectionProxy"
       ivars:
         "@association":
           class: "::Example109::Associations::HasManyAssociation"
-          ivars: {}
+          ivars:
+            "@reflection":
+              class: "::Example109::Reflection::HasManyReflection"
+              ivars:
+                "@active_record": singleton(::Example109::Article)
+                "@association_foreign_key": nil
+                "@association_primary_key": nil
+                "@counter_cache_column": nil
+                "@foreign_key": nil
+                "@inverse_of": nil
+                "@inverse_which_updates_counter_cache": nil
+                "@inverse_which_updates_counter_cache_defined": 'false'
+                "@join_table": nil
+                "@name": ":tags"
+                "@options": "{  }"
         "@loaded": 'false'
         "@model": singleton(::Example109::Tag)
   Example109::Base#association:
@@ -20536,31 +20631,15 @@ methods:
     : singleton(::Example109::Post::GeneratedRelationMethods)
     "() on singleton(::Example109::Post) with {@generated_relation_methods: nil}": singleton(::Example109::Post::GeneratedRelationMethods)
   Example109::Delegation::ClassMethods#create:
-    ? '(singleton(::Example109::Comment), ::Example109::Associations::HasManyAssociation,
-      **{  }) on singleton(::Example109::Associations::CollectionProxy) with {::Example109::Article{@_type_candidates_cache:
-      ::Concurrent::Map[untyped, untyped]{@backend: {  }, @default_proc: nil}, @relation_delegate_cache:
-      { singleton(::Example109::Associations::CollectionProxy) => singleton(::Example109::Article::Example109_Associations_CollectionProxy),
-      singleton(::Example109::Relation) => singleton(::Example109::Article::Example109_Relation)
-      }}, ::Example109::Comment{@generated_relation_methods: nil, @relation_delegate_cache:
-      { singleton(::Example109::Associations::CollectionProxy) => singleton(::Example109::Comment::Example109_Associations_CollectionProxy),
-      singleton(::Example109::Relation) => singleton(::Example109::Comment::Example109_Relation)
-      }}, ::Example109::Post{@_type_candidates_cache: ::Concurrent::Map[untyped, untyped]{@backend:
-      { "Comment" => ::String }, @default_proc: nil}, @relation_delegate_cache: {
-      singleton(::Example109::Associations::CollectionProxy) => singleton(::Example109::Post::Example109_Associations_CollectionProxy),
-      singleton(::Example109::Relation) => singleton(::Example109::Post::Example109_Relation)
-      }}, ::Example109::Tag{@_type_candidates_cache: ::Concurrent::Map[untyped, untyped]{@backend:
-      {  }, @default_proc: nil}, @generated_relation_methods: nil, @relation_delegate_cache:
-      { singleton(::Example109::Associations::CollectionProxy) => singleton(::Example109::Tag::Example109_Associations_CollectionProxy),
-      singleton(::Example109::Relation) => singleton(::Example109::Tag::Example109_Relation)
-      }}}'
-    : class: "::Example109::Comment::Example109_Associations_CollectionProxy"
-      ivars:
-        "@loaded": 'false'
-        "@model": singleton(::Example109::Comment)
-    ? '(singleton(::Example109::Comment), ::Example109::Associations::HasManyAssociation{},
-      **{  }) on singleton(::Example109::Associations::CollectionProxy) with {::Example109::Article{@_type_candidates_cache:
-      ::Concurrent::Map[untyped, untyped]{@backend: {  }, @default_proc: nil}, @relation_delegate_cache:
-      { singleton(::Example109::Associations::CollectionProxy) => singleton(::Example109::Article::Example109_Associations_CollectionProxy),
+    ? '(singleton(::Example109::Comment), ::Example109::Associations::HasManyAssociation{@reflection:
+      ::Example109::Reflection::HasManyReflection{@active_record: singleton(::Example109::Post),
+      @association_foreign_key: nil, @association_primary_key: nil, @counter_cache_column:
+      nil, @foreign_key: nil, @inverse_of: nil, @inverse_which_updates_counter_cache:
+      nil, @inverse_which_updates_counter_cache_defined: false, @join_table: nil,
+      @name: :comments, @options: {  }}}, **{  }) on singleton(::Example109::Associations::CollectionProxy)
+      with {::Example109::Article{@_type_candidates_cache: ::Concurrent::Map[untyped,
+      untyped]{@backend: {  }, @default_proc: nil}, @relation_delegate_cache: { singleton(::Example109::Associations::CollectionProxy)
+      => singleton(::Example109::Article::Example109_Associations_CollectionProxy),
       singleton(::Example109::Relation) => singleton(::Example109::Article::Example109_Relation)
       }}, ::Example109::Comment{@generated_relation_methods: nil, @relation_delegate_cache:
       { singleton(::Example109::Associations::CollectionProxy) => singleton(::Example109::Comment::Example109_Associations_CollectionProxy),
@@ -20578,36 +20657,32 @@ methods:
       ivars:
         "@association":
           class: "::Example109::Associations::HasManyAssociation"
-          ivars: {}
+          ivars:
+            "@reflection":
+              class: "::Example109::Reflection::HasManyReflection"
+              ivars:
+                "@active_record": singleton(::Example109::Post)
+                "@association_foreign_key": nil
+                "@association_primary_key": nil
+                "@counter_cache_column": nil
+                "@foreign_key": nil
+                "@inverse_of": nil
+                "@inverse_which_updates_counter_cache": nil
+                "@inverse_which_updates_counter_cache_defined": 'false'
+                "@join_table": nil
+                "@name": ":comments"
+                "@options": "{  }"
         "@loaded": 'false'
         "@model": singleton(::Example109::Comment)
-    ? '(singleton(::Example109::Tag), ::Example109::Associations::HasManyAssociation,
-      **{  }) on singleton(::Example109::Associations::CollectionProxy) with {::Example109::Article{@_type_candidates_cache:
-      ::Concurrent::Map[untyped, untyped]{@backend: { "Tag" => ::String }, @default_proc:
-      nil}, @relation_delegate_cache: { singleton(::Example109::Associations::CollectionProxy)
-      => singleton(::Example109::Article::Example109_Associations_CollectionProxy),
-      singleton(::Example109::Relation) => singleton(::Example109::Article::Example109_Relation)
-      }}, ::Example109::Comment{@_type_candidates_cache: ::Concurrent::Map[untyped,
-      untyped]{@backend: {  }, @default_proc: nil}, @generated_relation_methods: nil,
-      @relation_delegate_cache: { singleton(::Example109::Associations::CollectionProxy)
-      => singleton(::Example109::Comment::Example109_Associations_CollectionProxy),
-      singleton(::Example109::Relation) => singleton(::Example109::Comment::Example109_Relation)
-      }}, ::Example109::Post{@_type_candidates_cache: ::Concurrent::Map[untyped, untyped]{@backend:
-      {  }, @default_proc: nil}, @relation_delegate_cache: { singleton(::Example109::Associations::CollectionProxy)
-      => singleton(::Example109::Post::Example109_Associations_CollectionProxy), singleton(::Example109::Relation)
-      => singleton(::Example109::Post::Example109_Relation) }}, ::Example109::Tag{@generated_relation_methods:
-      nil, @relation_delegate_cache: { singleton(::Example109::Associations::CollectionProxy)
-      => singleton(::Example109::Tag::Example109_Associations_CollectionProxy), singleton(::Example109::Relation)
-      => singleton(::Example109::Tag::Example109_Relation) }}}'
-    : class: "::Example109::Tag::Example109_Associations_CollectionProxy"
-      ivars:
-        "@loaded": 'false'
-        "@model": singleton(::Example109::Tag)
-    ? '(singleton(::Example109::Tag), ::Example109::Associations::HasManyAssociation{},
-      **{  }) on singleton(::Example109::Associations::CollectionProxy) with {::Example109::Article{@_type_candidates_cache:
-      ::Concurrent::Map[untyped, untyped]{@backend: { "Tag" => ::String }, @default_proc:
-      nil}, @relation_delegate_cache: { singleton(::Example109::Associations::CollectionProxy)
-      => singleton(::Example109::Article::Example109_Associations_CollectionProxy),
+    ? '(singleton(::Example109::Tag), ::Example109::Associations::HasManyAssociation{@reflection:
+      ::Example109::Reflection::HasManyReflection{@active_record: singleton(::Example109::Article),
+      @association_foreign_key: nil, @association_primary_key: nil, @counter_cache_column:
+      nil, @foreign_key: nil, @inverse_of: nil, @inverse_which_updates_counter_cache:
+      nil, @inverse_which_updates_counter_cache_defined: false, @join_table: nil,
+      @name: :tags, @options: {  }}}, **{  }) on singleton(::Example109::Associations::CollectionProxy)
+      with {::Example109::Article{@_type_candidates_cache: ::Concurrent::Map[untyped,
+      untyped]{@backend: { "Tag" => ::String }, @default_proc: nil}, @relation_delegate_cache:
+      { singleton(::Example109::Associations::CollectionProxy) => singleton(::Example109::Article::Example109_Associations_CollectionProxy),
       singleton(::Example109::Relation) => singleton(::Example109::Article::Example109_Relation)
       }}, ::Example109::Comment{@_type_candidates_cache: ::Concurrent::Map[untyped,
       untyped]{@backend: {  }, @default_proc: nil}, @generated_relation_methods: nil,
@@ -20625,7 +20700,21 @@ methods:
       ivars:
         "@association":
           class: "::Example109::Associations::HasManyAssociation"
-          ivars: {}
+          ivars:
+            "@reflection":
+              class: "::Example109::Reflection::HasManyReflection"
+              ivars:
+                "@active_record": singleton(::Example109::Article)
+                "@association_foreign_key": nil
+                "@association_primary_key": nil
+                "@counter_cache_column": nil
+                "@foreign_key": nil
+                "@inverse_of": nil
+                "@inverse_which_updates_counter_cache": nil
+                "@inverse_which_updates_counter_cache_defined": 'false'
+                "@join_table": nil
+                "@name": ":tags"
+                "@options": "{  }"
         "@loaded": 'false'
         "@model": singleton(::Example109::Tag)
   Example109::Delegation::ClassMethods#relation_class_for:
@@ -20879,7 +20968,21 @@ methods:
       ivars:
         "@association":
           class: "::Example109::Associations::HasManyAssociation"
-          ivars: {}
+          ivars:
+            "@reflection":
+              class: "::Example109::Reflection::HasManyReflection"
+              ivars:
+                "@active_record": singleton(::Example109::Post)
+                "@association_foreign_key": nil
+                "@association_primary_key": nil
+                "@counter_cache_column": nil
+                "@foreign_key": nil
+                "@inverse_of": nil
+                "@inverse_which_updates_counter_cache": nil
+                "@inverse_which_updates_counter_cache_defined": 'false'
+                "@join_table": nil
+                "@name": ":comments"
+                "@options": "{  }"
         "@loaded": 'false'
         "@model": singleton(::Example109::Comment)
   Example109::Reflection.add_reflection:
@@ -25343,30 +25446,26 @@ methods:
         "@inverse_which_updates_counter_cache": nil
         "@inverse_which_updates_counter_cache_defined": 'false'
   Example109::Relation#initialize:
-    ? "(singleton(::Example109::Comment)) with {@association: ::Example109::Associations::HasManyAssociation{},
-      @loaded: nil, @model: nil, @values: nil, ::Example109::Comment{@generated_relation_methods:
-      nil, @relation_delegate_cache: { singleton(::Example109::Associations::CollectionProxy)
-      => singleton(::Example109::Comment::Example109_Associations_CollectionProxy),
-      singleton(::Example109::Relation) => singleton(::Example109::Comment::Example109_Relation)
-      }}}"
-    : bool
-    ? "(singleton(::Example109::Comment)) with {@loaded: nil, @model: nil, @values:
-      nil, ::Example109::Comment{@generated_relation_methods: nil, @relation_delegate_cache:
+    ? "(singleton(::Example109::Comment)) with {@association: ::Example109::Associations::HasManyAssociation{@reflection:
+      ::Example109::Reflection::HasManyReflection{@active_record: singleton(::Example109::Post),
+      @association_foreign_key: nil, @association_primary_key: nil, @counter_cache_column:
+      nil, @foreign_key: nil, @inverse_of: nil, @inverse_which_updates_counter_cache:
+      nil, @inverse_which_updates_counter_cache_defined: false, @join_table: nil,
+      @name: :comments, @options: {  }}}, @loaded: nil, @model: nil, @values: nil,
+      ::Example109::Comment{@generated_relation_methods: nil, @relation_delegate_cache:
       { singleton(::Example109::Associations::CollectionProxy) => singleton(::Example109::Comment::Example109_Associations_CollectionProxy),
       singleton(::Example109::Relation) => singleton(::Example109::Comment::Example109_Relation)
       }}}"
     : bool
-    ? "(singleton(::Example109::Tag)) with {@association: ::Example109::Associations::HasManyAssociation{},
-      @loaded: nil, @model: nil, @values: nil, ::Example109::Tag{@generated_relation_methods:
+    ? "(singleton(::Example109::Tag)) with {@association: ::Example109::Associations::HasManyAssociation{@reflection:
+      ::Example109::Reflection::HasManyReflection{@active_record: singleton(::Example109::Article),
+      @association_foreign_key: nil, @association_primary_key: nil, @counter_cache_column:
+      nil, @foreign_key: nil, @inverse_of: nil, @inverse_which_updates_counter_cache:
+      nil, @inverse_which_updates_counter_cache_defined: false, @join_table: nil,
+      @name: :tags, @options: {  }}}, @loaded: nil, @model: nil, @values: nil, ::Example109::Tag{@generated_relation_methods:
       nil, @relation_delegate_cache: { singleton(::Example109::Associations::CollectionProxy)
       => singleton(::Example109::Tag::Example109_Associations_CollectionProxy), singleton(::Example109::Relation)
       => singleton(::Example109::Tag::Example109_Relation) }}}"
-    : bool
-    ? "(singleton(::Example109::Tag)) with {@loaded: nil, @model: nil, @values: nil,
-      ::Example109::Tag{@generated_relation_methods: nil, @relation_delegate_cache:
-      { singleton(::Example109::Associations::CollectionProxy) => singleton(::Example109::Tag::Example109_Associations_CollectionProxy),
-      singleton(::Example109::Relation) => singleton(::Example109::Tag::Example109_Relation)
-      }}}"
     : bool
   Example110::Options.__class_attr_plural_labels:
     "()": "::TrueClass"
@@ -25634,10 +25733,18 @@ methods:
     "() with {@goods: singleton(::Example128::Letter)}":
       class: "::Example128::LetterShelf"
       ivars:
+        "@keeper":
+          class: "::Example128::Keeper"
+          ivars:
+            "@goods": singleton(::Example128::Letter)
         "@stored": singleton(::Example128::Letter)
     "() with {@goods: singleton(::Example128::Parcel)}":
       class: "::Example128::ParcelShelf"
       ivars:
+        "@keeper":
+          class: "::Example128::Keeper"
+          ivars:
+            "@goods": singleton(::Example128::Parcel)
         "@stored": singleton(::Example128::Parcel)
   Example128::Keeper.new:
     "(singleton(::Example128::Letter))":
@@ -25649,26 +25756,141 @@ methods:
       ivars:
         "@goods": singleton(::Example128::Parcel)
   Example128::OwnedShelf.new:
-    "(singleton(::Example128::Letter), ::Example128::Keeper, **{  })":
+    "(singleton(::Example128::Letter), ::Example128::Keeper{@goods: singleton(::Example128::Letter)}, **{  })":
       class: "::Example128::OwnedShelf"
       ivars:
+        "@keeper":
+          class: "::Example128::Keeper"
+          ivars:
+            "@goods": singleton(::Example128::Letter)
         "@stored": singleton(::Example128::Letter)
-    "(singleton(::Example128::Parcel), ::Example128::Keeper, **{  })":
+    "(singleton(::Example128::Parcel), ::Example128::Keeper{@goods: singleton(::Example128::Parcel)}, **{  })":
       class: "::Example128::OwnedShelf"
       ivars:
+        "@keeper":
+          class: "::Example128::Keeper"
+          ivars:
+            "@goods": singleton(::Example128::Parcel)
         "@stored": singleton(::Example128::Parcel)
   Example128::Shelf#initialize:
-    "(singleton(::Example128::Letter)) with {@stored: nil}": singleton(::Example128::Letter)
-    "(singleton(::Example128::Parcel)) with {@stored: nil}": singleton(::Example128::Parcel)
+    "(singleton(::Example128::Letter)) with {@keeper: ::Example128::Keeper{@goods: singleton(::Example128::Letter)}, @stored: nil}": singleton(::Example128::Letter)
+    "(singleton(::Example128::Parcel)) with {@keeper: ::Example128::Keeper{@goods: singleton(::Example128::Parcel)}, @stored: nil}": singleton(::Example128::Parcel)
   Example128::Shelf.open:
-    "(singleton(::Example128::Letter), ::Example128::Keeper, **{  })":
+    "(singleton(::Example128::Letter), ::Example128::Keeper{@goods: singleton(::Example128::Letter)}, **{  })":
       class: "::Example128::LetterShelf"
       ivars:
+        "@keeper":
+          class: "::Example128::Keeper"
+          ivars:
+            "@goods": singleton(::Example128::Letter)
         "@stored": singleton(::Example128::Letter)
-    "(singleton(::Example128::Parcel), ::Example128::Keeper, **{  })":
+    "(singleton(::Example128::Parcel), ::Example128::Keeper{@goods: singleton(::Example128::Parcel)}, **{  })":
       class: "::Example128::ParcelShelf"
       ivars:
+        "@keeper":
+          class: "::Example128::Keeper"
+          ivars:
+            "@goods": singleton(::Example128::Parcel)
         "@stored": singleton(::Example128::Parcel)
+  Example129::Display#front:
+    "() with {@librarian: ::Example129::Librarian{@genre: singleton(::Example129::Comic)}}": "::Example129::Comic"
+    "() with {@librarian: ::Example129::Librarian{@genre: singleton(::Example129::Novel)}}": "::Example129::Novel"
+  Example129::Display#volumes:
+    "() with {@librarian: ::Example129::Librarian{@genre: singleton(::Example129::Comic)}}": "::Array[::Example129::Comic]"
+    "() with {@librarian: ::Example129::Librarian{@genre: singleton(::Example129::Novel)}}": "::Array[::Example129::Novel]"
+  Example129::Display.new:
+    "(::Example129::Librarian{@genre: singleton(::Example129::Comic)})":
+      class: "::Example129::Display"
+      ivars:
+        "@librarian":
+          class: "::Example129::Librarian"
+          ivars:
+            "@genre": singleton(::Example129::Comic)
+    "(::Example129::Librarian{@genre: singleton(::Example129::Novel)})":
+      class: "::Example129::Display"
+      ivars:
+        "@librarian":
+          class: "::Example129::Librarian"
+          ivars:
+            "@genre": singleton(::Example129::Novel)
+  Example129::Librarian#display:
+    ? "() with {@display: ::Example129::Display{@librarian: ::Example129::Librarian{@genre:
+      singleton(::Example129::Novel)}}, @genre: singleton(::Example129::Novel), @mood:
+      :rushed}"
+    : class: "::Example129::Display"
+      ivars:
+        "@librarian":
+          class: "::Example129::Librarian"
+          ivars:
+            "@genre": singleton(::Example129::Novel)
+    "() with {@display: nil, @genre: singleton(::Example129::Novel), @mood: :calm}":
+      class: "::Example129::Display"
+      ivars:
+        "@librarian":
+          class: "::Example129::Librarian"
+          ivars:
+            "@genre": singleton(::Example129::Novel)
+    "() with {@genre: singleton(::Example129::Comic)}":
+      class: "::Example129::Display"
+      ivars:
+        "@librarian":
+          class: "::Example129::Librarian"
+          ivars:
+            "@genre": singleton(::Example129::Comic)
+    "() with {@genre: singleton(::Example129::Novel), @mood: :rushed}":
+      class: "::Example129::Display"
+      ivars:
+        "@librarian":
+          class: "::Example129::Librarian"
+          ivars:
+            "@genre": singleton(::Example129::Novel)
+    "() with {@genre: singleton(::Example129::Novel)}":
+      class: "::Example129::Display"
+      ivars:
+        "@librarian":
+          class: "::Example129::Librarian"
+          ivars:
+            "@genre": singleton(::Example129::Novel)
+  Example129::Librarian#fetch_volumes:
+    "() with {@genre: singleton(::Example129::Comic)}": "::Array[::Example129::Comic]"
+    "() with {@genre: singleton(::Example129::Novel)}": "::Array[::Example129::Novel]"
+  Example129::Librarian#hurry:
+    ? "() with {@display: ::Example129::Display{@librarian: ::Example129::Librarian{@genre:
+      singleton(::Example129::Novel)}}, @genre: singleton(::Example129::Novel), @mood:
+      :calm}"
+    : class: "::Example129::Display"
+      ivars:
+        "@librarian":
+          class: "::Example129::Librarian"
+          ivars:
+            "@genre": singleton(::Example129::Novel)
+    "() with {@genre: singleton(::Example129::Novel), @mood: :calm}":
+      class: "::Example129::Display"
+      ivars:
+        "@librarian":
+          class: "::Example129::Librarian"
+          ivars:
+            "@genre": singleton(::Example129::Novel)
+    "() with {@genre: singleton(::Example129::Novel)}":
+      class: "::Example129::Display"
+      ivars:
+        "@librarian":
+          class: "::Example129::Librarian"
+          ivars:
+            "@genre": singleton(::Example129::Novel)
+  Example129::Librarian.new:
+    "(singleton(::Example129::Comic))":
+      class: "::Example129::Librarian"
+      ivars:
+        "@display": nil
+        "@genre": singleton(::Example129::Comic)
+        "@mood": ":calm"
+    "(singleton(::Example129::Novel))":
+      class: "::Example129::Librarian"
+      ivars:
+        "@display": nil
+        "@genre": singleton(::Example129::Novel)
+        "@mood": ":calm"
   Example13::Guarded#with_format:
     "() &-> true": 'true'
     ? '() &-> true with {::ActiveSupport::Inflector::Inflections{@__instance__: ::Concurrent::Map[untyped,
@@ -31439,6 +31661,46 @@ receivers:
   - singleton(::Example128::Keeper)
   app/models/example128.rb:50:48:
   - "::Example128::Keeper"
+  app/models/example129.rb:11:23:
+  - singleton(::Example129::Comic)
+  app/models/example129.rb:19:16:
+  - "::Example129::Display"
+  app/models/example129.rb:19:24:
+  - "(::Array[::Example129::Novel] | ::Array[::Example129::Comic])"
+  app/models/example129.rb:21:29:
+  - "::Example129::Librarian"
+  app/models/example129.rb:23:26:
+  - "::Example129::Librarian"
+  app/models/example129.rb:35:39:
+  - singleton(::Example129::Display)
+  app/models/example129.rb:37:31:
+  - "(singleton(::Example129::Novel) | singleton(::Example129::Comic))"
+  app/models/example129.rb:41:6:
+  - "::Example129::Librarian"
+  app/models/example129.rb:45:29:
+  - singleton(::Example129::Librarian)
+  app/models/example129.rb:45:40:
+  - "::Example129::Librarian"
+  app/models/example129.rb:45:48:
+  - "::Example129::Display"
+  app/models/example129.rb:47:29:
+  - singleton(::Example129::Librarian)
+  app/models/example129.rb:47:40:
+  - "::Example129::Librarian"
+  app/models/example129.rb:47:48:
+  - "::Example129::Display"
+  app/models/example129.rb:50:26:
+  - singleton(::Example129::Librarian)
+  app/models/example129.rb:51:24:
+  - "::Example129::Librarian"
+  app/models/example129.rb:52:14:
+  - "::Example129::Librarian"
+  app/models/example129.rb:53:12:
+  - "::Example129::Display"
+  app/models/example129.rb:57:11:
+  - singleton(::Example129)
+  app/models/example129.rb:7:23:
+  - singleton(::Example129::Novel)
   app/models/example13.rb:100:6:
   - "::Example13::Guarded"
   app/models/example13.rb:104:15:
@@ -117303,7 +117565,21 @@ exits:
           ivars:
             "@association":
               class: "::Example109::Associations::HasManyAssociation"
-              ivars: {}
+              ivars:
+                "@reflection":
+                  class: "::Example109::Reflection::HasManyReflection"
+                  ivars:
+                    "@active_record": singleton(::Example109::Article)
+                    "@association_foreign_key": nil
+                    "@association_primary_key": nil
+                    "@counter_cache_column": nil
+                    "@foreign_key": nil
+                    "@inverse_of": nil
+                    "@inverse_which_updates_counter_cache": nil
+                    "@inverse_which_updates_counter_cache_defined": 'false'
+                    "@join_table": nil
+                    "@name": ":tags"
+                    "@options": "{  }"
             "@loaded": 'false'
             "@model": singleton(::Example109::Tag)
       classes:
@@ -117599,7 +117875,21 @@ exits:
           ivars:
             "@association":
               class: "::Example109::Associations::HasManyAssociation"
-              ivars: {}
+              ivars:
+                "@reflection":
+                  class: "::Example109::Reflection::HasManyReflection"
+                  ivars:
+                    "@active_record": singleton(::Example109::Post)
+                    "@association_foreign_key": nil
+                    "@association_primary_key": nil
+                    "@counter_cache_column": nil
+                    "@foreign_key": nil
+                    "@inverse_of": nil
+                    "@inverse_which_updates_counter_cache": nil
+                    "@inverse_which_updates_counter_cache_defined": 'false'
+                    "@join_table": nil
+                    "@name": ":comments"
+                    "@options": "{  }"
             "@loaded": 'false'
             "@model": singleton(::Example109::Comment)
       classes:
@@ -118179,6 +118469,23 @@ exits:
         "@proxy":
           class: "::Example109::Tag::Example109_Associations_CollectionProxy"
           ivars:
+            "@association":
+              class: "::Example109::Associations::HasManyAssociation"
+              ivars:
+                "@reflection":
+                  class: "::Example109::Reflection::HasManyReflection"
+                  ivars:
+                    "@active_record": singleton(::Example109::Article)
+                    "@association_foreign_key": nil
+                    "@association_primary_key": nil
+                    "@counter_cache_column": nil
+                    "@foreign_key": nil
+                    "@inverse_of": nil
+                    "@inverse_which_updates_counter_cache": nil
+                    "@inverse_which_updates_counter_cache_defined": 'false'
+                    "@join_table": nil
+                    "@name": ":tags"
+                    "@options": "{  }"
             "@loaded": 'false'
             "@model": singleton(::Example109::Tag)
       classes:
@@ -118472,6 +118779,23 @@ exits:
         "@proxy":
           class: "::Example109::Comment::Example109_Associations_CollectionProxy"
           ivars:
+            "@association":
+              class: "::Example109::Associations::HasManyAssociation"
+              ivars:
+                "@reflection":
+                  class: "::Example109::Reflection::HasManyReflection"
+                  ivars:
+                    "@active_record": singleton(::Example109::Post)
+                    "@association_foreign_key": nil
+                    "@association_primary_key": nil
+                    "@counter_cache_column": nil
+                    "@foreign_key": nil
+                    "@inverse_of": nil
+                    "@inverse_which_updates_counter_cache": nil
+                    "@inverse_which_updates_counter_cache_defined": 'false'
+                    "@join_table": nil
+                    "@name": ":comments"
+                    "@options": "{  }"
             "@loaded": 'false'
             "@model": singleton(::Example109::Comment)
       classes:
@@ -118711,24 +119035,14 @@ exits:
         "::Thread":
           "@__rbs_infer__main": nil
   Example109::Associations::CollectionProxy.new:
-    ? "(singleton(::Example109::Comment), ::Example109::Associations::HasManyAssociation,
-      **{  }) with {::Example109::Comment{@generated_relation_methods: nil, @relation_delegate_cache:
-      { singleton(::Example109::Associations::CollectionProxy) => singleton(::Example109::Comment::Example109_Associations_CollectionProxy),
-      singleton(::Example109::Relation) => singleton(::Example109::Comment::Example109_Relation)
-      }}}"
-    : ivars:
-        "@model": singleton(::Example109::Comment)
-        "@loaded": 'false'
-      classes:
-        "::Example109::Comment":
-          "@generated_relation_methods": nil
-          "@relation_delegate_cache":
-            record:
-              singleton(::Example109::Relation): singleton(::Example109::Comment::Example109_Relation)
-              singleton(::Example109::Associations::CollectionProxy): singleton(::Example109::Comment::Example109_Associations_CollectionProxy)
-    ? "(singleton(::Example109::Comment), ::Example109::Associations::HasManyAssociation{},
-      **{  }) with {::Example109::Comment{@generated_relation_methods: nil, @relation_delegate_cache:
-      { singleton(::Example109::Associations::CollectionProxy) => singleton(::Example109::Comment::Example109_Associations_CollectionProxy),
+    ? "(singleton(::Example109::Comment), ::Example109::Associations::HasManyAssociation{@reflection:
+      ::Example109::Reflection::HasManyReflection{@active_record: singleton(::Example109::Post),
+      @association_foreign_key: nil, @association_primary_key: nil, @counter_cache_column:
+      nil, @foreign_key: nil, @inverse_of: nil, @inverse_which_updates_counter_cache:
+      nil, @inverse_which_updates_counter_cache_defined: false, @join_table: nil,
+      @name: :comments, @options: {  }}}, **{  }) with {::Example109::Comment{@generated_relation_methods:
+      nil, @relation_delegate_cache: { singleton(::Example109::Associations::CollectionProxy)
+      => singleton(::Example109::Comment::Example109_Associations_CollectionProxy),
       singleton(::Example109::Relation) => singleton(::Example109::Comment::Example109_Relation)
       }}}"
     : ivars:
@@ -118736,7 +119050,21 @@ exits:
         "@loaded": 'false'
         "@association":
           class: "::Example109::Associations::HasManyAssociation"
-          ivars: {}
+          ivars:
+            "@reflection":
+              class: "::Example109::Reflection::HasManyReflection"
+              ivars:
+                "@active_record": singleton(::Example109::Post)
+                "@association_foreign_key": nil
+                "@association_primary_key": nil
+                "@counter_cache_column": nil
+                "@foreign_key": nil
+                "@inverse_of": nil
+                "@inverse_which_updates_counter_cache": nil
+                "@inverse_which_updates_counter_cache_defined": 'false'
+                "@join_table": nil
+                "@name": ":comments"
+                "@options": "{  }"
       classes:
         "::Example109::Comment":
           "@generated_relation_methods": nil
@@ -118744,32 +119072,35 @@ exits:
             record:
               singleton(::Example109::Relation): singleton(::Example109::Comment::Example109_Relation)
               singleton(::Example109::Associations::CollectionProxy): singleton(::Example109::Comment::Example109_Associations_CollectionProxy)
-    ? "(singleton(::Example109::Tag), ::Example109::Associations::HasManyAssociation,
-      **{  }) with {::Example109::Tag{@generated_relation_methods: nil, @relation_delegate_cache:
-      { singleton(::Example109::Associations::CollectionProxy) => singleton(::Example109::Tag::Example109_Associations_CollectionProxy),
-      singleton(::Example109::Relation) => singleton(::Example109::Tag::Example109_Relation)
-      }}}"
-    : ivars:
-        "@model": singleton(::Example109::Tag)
-        "@loaded": 'false'
-      classes:
-        "::Example109::Tag":
-          "@generated_relation_methods": nil
-          "@relation_delegate_cache":
-            record:
-              singleton(::Example109::Relation): singleton(::Example109::Tag::Example109_Relation)
-              singleton(::Example109::Associations::CollectionProxy): singleton(::Example109::Tag::Example109_Associations_CollectionProxy)
-    ? "(singleton(::Example109::Tag), ::Example109::Associations::HasManyAssociation{},
-      **{  }) with {::Example109::Tag{@generated_relation_methods: nil, @relation_delegate_cache:
-      { singleton(::Example109::Associations::CollectionProxy) => singleton(::Example109::Tag::Example109_Associations_CollectionProxy),
-      singleton(::Example109::Relation) => singleton(::Example109::Tag::Example109_Relation)
-      }}}"
+    ? "(singleton(::Example109::Tag), ::Example109::Associations::HasManyAssociation{@reflection:
+      ::Example109::Reflection::HasManyReflection{@active_record: singleton(::Example109::Article),
+      @association_foreign_key: nil, @association_primary_key: nil, @counter_cache_column:
+      nil, @foreign_key: nil, @inverse_of: nil, @inverse_which_updates_counter_cache:
+      nil, @inverse_which_updates_counter_cache_defined: false, @join_table: nil,
+      @name: :tags, @options: {  }}}, **{  }) with {::Example109::Tag{@generated_relation_methods:
+      nil, @relation_delegate_cache: { singleton(::Example109::Associations::CollectionProxy)
+      => singleton(::Example109::Tag::Example109_Associations_CollectionProxy), singleton(::Example109::Relation)
+      => singleton(::Example109::Tag::Example109_Relation) }}}"
     : ivars:
         "@model": singleton(::Example109::Tag)
         "@loaded": 'false'
         "@association":
           class: "::Example109::Associations::HasManyAssociation"
-          ivars: {}
+          ivars:
+            "@reflection":
+              class: "::Example109::Reflection::HasManyReflection"
+              ivars:
+                "@active_record": singleton(::Example109::Article)
+                "@association_foreign_key": nil
+                "@association_primary_key": nil
+                "@counter_cache_column": nil
+                "@foreign_key": nil
+                "@inverse_of": nil
+                "@inverse_which_updates_counter_cache": nil
+                "@inverse_which_updates_counter_cache_defined": 'false'
+                "@join_table": nil
+                "@name": ":tags"
+                "@options": "{  }"
       classes:
         "::Example109::Tag":
           "@generated_relation_methods": nil
@@ -121991,118 +122322,6 @@ exits:
               singleton(::Example109::Relation): singleton(::Example109::Article::Example109_Relation)
               singleton(::Example109::Associations::CollectionProxy): singleton(::Example109::Article::Example109_Associations_CollectionProxy)
     ? "((singleton(::Example109::Comment) | singleton(::Example109::Tag)), ::Example109::Associations::HasManyAssociation,
-      **{  }) on singleton(::Example109::Associations::CollectionProxy) with {::Example109::Article{@_type_candidates_cache:
-      ::Concurrent::Map[untyped, untyped]{@backend: {  }, @default_proc: nil}, @relation_delegate_cache:
-      { singleton(::Example109::Associations::CollectionProxy) => singleton(::Example109::Article::Example109_Associations_CollectionProxy),
-      singleton(::Example109::Relation) => singleton(::Example109::Article::Example109_Relation)
-      }}, ::Example109::Comment{@_type_candidates_cache: ::Concurrent::Map[untyped,
-      untyped]{@backend: {  }, @default_proc: nil}, @generated_relation_methods: nil,
-      @relation_delegate_cache: { singleton(::Example109::Associations::CollectionProxy)
-      => singleton(::Example109::Comment::Example109_Associations_CollectionProxy),
-      singleton(::Example109::Relation) => singleton(::Example109::Comment::Example109_Relation)
-      }}, ::Example109::Post{@relation_delegate_cache: { singleton(::Example109::Associations::CollectionProxy)
-      => singleton(::Example109::Post::Example109_Associations_CollectionProxy), singleton(::Example109::Relation)
-      => singleton(::Example109::Post::Example109_Relation) }}, ::Example109::Tag{@_type_candidates_cache:
-      ::Concurrent::Map[untyped, untyped]{@backend: {  }, @default_proc: nil}, @generated_relation_methods:
-      nil, @relation_delegate_cache: { singleton(::Example109::Associations::CollectionProxy)
-      => singleton(::Example109::Tag::Example109_Associations_CollectionProxy), singleton(::Example109::Relation)
-      => singleton(::Example109::Tag::Example109_Relation) }}}"
-    : ivars: {}
-      classes:
-        "::Example109::Comment":
-          "@_type_candidates_cache":
-            class: "::Concurrent::Map[untyped, untyped]"
-            ivars:
-              "@backend": "{  }"
-              "@default_proc": nil
-          "@generated_relation_methods": nil
-          "@relation_delegate_cache":
-            record:
-              singleton(::Example109::Relation): singleton(::Example109::Comment::Example109_Relation)
-              singleton(::Example109::Associations::CollectionProxy): singleton(::Example109::Comment::Example109_Associations_CollectionProxy)
-        "::Example109::Post":
-          "@relation_delegate_cache":
-            record:
-              singleton(::Example109::Relation): singleton(::Example109::Post::Example109_Relation)
-              singleton(::Example109::Associations::CollectionProxy): singleton(::Example109::Post::Example109_Associations_CollectionProxy)
-        "::Example109::Tag":
-          "@_type_candidates_cache":
-            class: "::Concurrent::Map[untyped, untyped]"
-            ivars:
-              "@backend": "{  }"
-              "@default_proc": nil
-          "@generated_relation_methods": nil
-          "@relation_delegate_cache":
-            record:
-              singleton(::Example109::Relation): singleton(::Example109::Tag::Example109_Relation)
-              singleton(::Example109::Associations::CollectionProxy): singleton(::Example109::Tag::Example109_Associations_CollectionProxy)
-        "::Example109::Article":
-          "@_type_candidates_cache":
-            class: "::Concurrent::Map[untyped, untyped]"
-            ivars:
-              "@backend": "{  }"
-              "@default_proc": nil
-          "@relation_delegate_cache":
-            record:
-              singleton(::Example109::Relation): singleton(::Example109::Article::Example109_Relation)
-              singleton(::Example109::Associations::CollectionProxy): singleton(::Example109::Article::Example109_Associations_CollectionProxy)
-    ? "((singleton(::Example109::Comment) | singleton(::Example109::Tag)), ::Example109::Associations::HasManyAssociation,
-      **{  }) on singleton(::Example109::Associations::CollectionProxy) with {::Example109::Article{@relation_delegate_cache:
-      { singleton(::Example109::Associations::CollectionProxy) => singleton(::Example109::Article::Example109_Associations_CollectionProxy),
-      singleton(::Example109::Relation) => singleton(::Example109::Article::Example109_Relation)
-      }}, ::Example109::Comment{@_type_candidates_cache: ::Concurrent::Map[untyped,
-      untyped]{@backend: {  }, @default_proc: nil}, @generated_relation_methods: nil,
-      @relation_delegate_cache: { singleton(::Example109::Associations::CollectionProxy)
-      => singleton(::Example109::Comment::Example109_Associations_CollectionProxy),
-      singleton(::Example109::Relation) => singleton(::Example109::Comment::Example109_Relation)
-      }}, ::Example109::Post{@_type_candidates_cache: ::Concurrent::Map[untyped, untyped]{@backend:
-      {  }, @default_proc: nil}, @relation_delegate_cache: { singleton(::Example109::Associations::CollectionProxy)
-      => singleton(::Example109::Post::Example109_Associations_CollectionProxy), singleton(::Example109::Relation)
-      => singleton(::Example109::Post::Example109_Relation) }}, ::Example109::Tag{@_type_candidates_cache:
-      ::Concurrent::Map[untyped, untyped]{@backend: {  }, @default_proc: nil}, @generated_relation_methods:
-      nil, @relation_delegate_cache: { singleton(::Example109::Associations::CollectionProxy)
-      => singleton(::Example109::Tag::Example109_Associations_CollectionProxy), singleton(::Example109::Relation)
-      => singleton(::Example109::Tag::Example109_Relation) }}}"
-    : ivars: {}
-      classes:
-        "::Example109::Comment":
-          "@_type_candidates_cache":
-            class: "::Concurrent::Map[untyped, untyped]"
-            ivars:
-              "@backend": "{  }"
-              "@default_proc": nil
-          "@generated_relation_methods": nil
-          "@relation_delegate_cache":
-            record:
-              singleton(::Example109::Relation): singleton(::Example109::Comment::Example109_Relation)
-              singleton(::Example109::Associations::CollectionProxy): singleton(::Example109::Comment::Example109_Associations_CollectionProxy)
-        "::Example109::Post":
-          "@_type_candidates_cache":
-            class: "::Concurrent::Map[untyped, untyped]"
-            ivars:
-              "@backend": "{  }"
-              "@default_proc": nil
-          "@relation_delegate_cache":
-            record:
-              singleton(::Example109::Relation): singleton(::Example109::Post::Example109_Relation)
-              singleton(::Example109::Associations::CollectionProxy): singleton(::Example109::Post::Example109_Associations_CollectionProxy)
-        "::Example109::Tag":
-          "@_type_candidates_cache":
-            class: "::Concurrent::Map[untyped, untyped]"
-            ivars:
-              "@backend": "{  }"
-              "@default_proc": nil
-          "@generated_relation_methods": nil
-          "@relation_delegate_cache":
-            record:
-              singleton(::Example109::Relation): singleton(::Example109::Tag::Example109_Relation)
-              singleton(::Example109::Associations::CollectionProxy): singleton(::Example109::Tag::Example109_Associations_CollectionProxy)
-        "::Example109::Article":
-          "@relation_delegate_cache":
-            record:
-              singleton(::Example109::Relation): singleton(::Example109::Article::Example109_Relation)
-              singleton(::Example109::Associations::CollectionProxy): singleton(::Example109::Article::Example109_Associations_CollectionProxy)
-    ? "((singleton(::Example109::Comment) | singleton(::Example109::Tag)), ::Example109::Associations::HasManyAssociation,
       **{  }) on singleton(::Example109::Associations::CollectionProxy) with {::Example109::Comment{@generated_relation_methods:
       nil}, ::Example109::Tag{@generated_relation_methods: nil}}"
     : ivars: {}
@@ -122174,7 +122393,303 @@ exits:
               singleton(::Example109::Relation): singleton(::Example109::Article::Example109_Relation)
               singleton(::Example109::Associations::CollectionProxy): singleton(::Example109::Article::Example109_Associations_CollectionProxy)
     ? "((singleton(::Example109::Comment) | singleton(::Example109::Tag)), ::Example109::Associations::HasManyAssociation,
-      **{  }) with {::Example109::Article{@_type_candidates_cache: ::Concurrent::Map[untyped,
+      **{  }) with {::Example109::Comment{@generated_relation_methods: nil}, ::Example109::Tag{@generated_relation_methods:
+      nil}}"
+    : ivars: {}
+      classes:
+        "::Example109::Comment":
+          "@generated_relation_methods": nil
+        "::Example109::Tag":
+          "@generated_relation_methods": nil
+    ? "((singleton(::Example109::Comment) | singleton(::Example109::Tag)), ::Example109::Associations::HasManyAssociation{@reflection:
+      ::Example109::Reflection::HasManyReflection{@active_record: singleton(::Example109::Article),
+      @association_foreign_key: nil, @association_primary_key: nil, @counter_cache_column:
+      nil, @foreign_key: nil, @inverse_of: nil, @inverse_which_updates_counter_cache:
+      nil, @inverse_which_updates_counter_cache_defined: false, @join_table: nil,
+      @name: :tags}}, **{  }) on singleton(::Example109::Associations::CollectionProxy)
+      with {::Example109::Article{@_type_candidates_cache: ::Concurrent::Map[untyped,
+      untyped]{@backend: {  }, @default_proc: nil}, @relation_delegate_cache: { singleton(::Example109::Associations::CollectionProxy)
+      => singleton(::Example109::Article::Example109_Associations_CollectionProxy),
+      singleton(::Example109::Relation) => singleton(::Example109::Article::Example109_Relation)
+      }}, ::Example109::Comment{@_type_candidates_cache: ::Concurrent::Map[untyped,
+      untyped]{@backend: {  }, @default_proc: nil}, @generated_relation_methods: nil,
+      @relation_delegate_cache: { singleton(::Example109::Associations::CollectionProxy)
+      => singleton(::Example109::Comment::Example109_Associations_CollectionProxy),
+      singleton(::Example109::Relation) => singleton(::Example109::Comment::Example109_Relation)
+      }}, ::Example109::Post{@_type_candidates_cache: ::Concurrent::Map[untyped, untyped]{@backend:
+      {  }, @default_proc: nil}, @relation_delegate_cache: { singleton(::Example109::Associations::CollectionProxy)
+      => singleton(::Example109::Post::Example109_Associations_CollectionProxy), singleton(::Example109::Relation)
+      => singleton(::Example109::Post::Example109_Relation) }}, ::Example109::Tag{@_type_candidates_cache:
+      ::Concurrent::Map[untyped, untyped]{@backend: {  }, @default_proc: nil}, @generated_relation_methods:
+      nil, @relation_delegate_cache: { singleton(::Example109::Associations::CollectionProxy)
+      => singleton(::Example109::Tag::Example109_Associations_CollectionProxy), singleton(::Example109::Relation)
+      => singleton(::Example109::Tag::Example109_Relation) }}}"
+    : ivars: {}
+      classes:
+        "::Example109::Comment":
+          "@_type_candidates_cache":
+            class: "::Concurrent::Map[untyped, untyped]"
+            ivars:
+              "@backend": "{  }"
+              "@default_proc": nil
+          "@generated_relation_methods": nil
+          "@relation_delegate_cache":
+            record:
+              singleton(::Example109::Relation): singleton(::Example109::Comment::Example109_Relation)
+              singleton(::Example109::Associations::CollectionProxy): singleton(::Example109::Comment::Example109_Associations_CollectionProxy)
+        "::Example109::Post":
+          "@_type_candidates_cache":
+            class: "::Concurrent::Map[untyped, untyped]"
+            ivars:
+              "@backend": "{  }"
+              "@default_proc": nil
+          "@relation_delegate_cache":
+            record:
+              singleton(::Example109::Relation): singleton(::Example109::Post::Example109_Relation)
+              singleton(::Example109::Associations::CollectionProxy): singleton(::Example109::Post::Example109_Associations_CollectionProxy)
+        "::Example109::Tag":
+          "@_type_candidates_cache":
+            class: "::Concurrent::Map[untyped, untyped]"
+            ivars:
+              "@backend": "{  }"
+              "@default_proc": nil
+          "@generated_relation_methods": nil
+          "@relation_delegate_cache":
+            record:
+              singleton(::Example109::Relation): singleton(::Example109::Tag::Example109_Relation)
+              singleton(::Example109::Associations::CollectionProxy): singleton(::Example109::Tag::Example109_Associations_CollectionProxy)
+        "::Example109::Article":
+          "@_type_candidates_cache":
+            class: "::Concurrent::Map[untyped, untyped]"
+            ivars:
+              "@backend": "{  }"
+              "@default_proc": nil
+          "@relation_delegate_cache":
+            record:
+              singleton(::Example109::Relation): singleton(::Example109::Article::Example109_Relation)
+              singleton(::Example109::Associations::CollectionProxy): singleton(::Example109::Article::Example109_Associations_CollectionProxy)
+    ? "((singleton(::Example109::Comment) | singleton(::Example109::Tag)), ::Example109::Associations::HasManyAssociation{@reflection:
+      ::Example109::Reflection::HasManyReflection{@active_record: singleton(::Example109::Article),
+      @association_foreign_key: nil, @association_primary_key: nil, @counter_cache_column:
+      nil, @foreign_key: nil, @inverse_of: nil, @inverse_which_updates_counter_cache:
+      nil, @inverse_which_updates_counter_cache_defined: false, @join_table: nil,
+      @name: :tags}}, **{  }) on singleton(::Example109::Associations::CollectionProxy)
+      with {::Example109::Article{@relation_delegate_cache: { singleton(::Example109::Associations::CollectionProxy)
+      => singleton(::Example109::Article::Example109_Associations_CollectionProxy),
+      singleton(::Example109::Relation) => singleton(::Example109::Article::Example109_Relation)
+      }}, ::Example109::Comment{@_type_candidates_cache: ::Concurrent::Map[untyped,
+      untyped]{@backend: {  }, @default_proc: nil}, @generated_relation_methods: nil,
+      @relation_delegate_cache: { singleton(::Example109::Associations::CollectionProxy)
+      => singleton(::Example109::Comment::Example109_Associations_CollectionProxy),
+      singleton(::Example109::Relation) => singleton(::Example109::Comment::Example109_Relation)
+      }}, ::Example109::Post{@_type_candidates_cache: ::Concurrent::Map[untyped, untyped]{@backend:
+      {  }, @default_proc: nil}, @relation_delegate_cache: { singleton(::Example109::Associations::CollectionProxy)
+      => singleton(::Example109::Post::Example109_Associations_CollectionProxy), singleton(::Example109::Relation)
+      => singleton(::Example109::Post::Example109_Relation) }}, ::Example109::Tag{@_type_candidates_cache:
+      ::Concurrent::Map[untyped, untyped]{@backend: {  }, @default_proc: nil}, @generated_relation_methods:
+      nil, @relation_delegate_cache: { singleton(::Example109::Associations::CollectionProxy)
+      => singleton(::Example109::Tag::Example109_Associations_CollectionProxy), singleton(::Example109::Relation)
+      => singleton(::Example109::Tag::Example109_Relation) }}}"
+    : ivars: {}
+      classes:
+        "::Example109::Comment":
+          "@_type_candidates_cache":
+            class: "::Concurrent::Map[untyped, untyped]"
+            ivars:
+              "@backend": "{  }"
+              "@default_proc": nil
+          "@generated_relation_methods": nil
+          "@relation_delegate_cache":
+            record:
+              singleton(::Example109::Relation): singleton(::Example109::Comment::Example109_Relation)
+              singleton(::Example109::Associations::CollectionProxy): singleton(::Example109::Comment::Example109_Associations_CollectionProxy)
+        "::Example109::Post":
+          "@_type_candidates_cache":
+            class: "::Concurrent::Map[untyped, untyped]"
+            ivars:
+              "@backend": "{  }"
+              "@default_proc": nil
+          "@relation_delegate_cache":
+            record:
+              singleton(::Example109::Relation): singleton(::Example109::Post::Example109_Relation)
+              singleton(::Example109::Associations::CollectionProxy): singleton(::Example109::Post::Example109_Associations_CollectionProxy)
+        "::Example109::Tag":
+          "@_type_candidates_cache":
+            class: "::Concurrent::Map[untyped, untyped]"
+            ivars:
+              "@backend": "{  }"
+              "@default_proc": nil
+          "@generated_relation_methods": nil
+          "@relation_delegate_cache":
+            record:
+              singleton(::Example109::Relation): singleton(::Example109::Tag::Example109_Relation)
+              singleton(::Example109::Associations::CollectionProxy): singleton(::Example109::Tag::Example109_Associations_CollectionProxy)
+        "::Example109::Article":
+          "@relation_delegate_cache":
+            record:
+              singleton(::Example109::Relation): singleton(::Example109::Article::Example109_Relation)
+              singleton(::Example109::Associations::CollectionProxy): singleton(::Example109::Article::Example109_Associations_CollectionProxy)
+    ? "((singleton(::Example109::Comment) | singleton(::Example109::Tag)), ::Example109::Associations::HasManyAssociation{@reflection:
+      ::Example109::Reflection::HasManyReflection{@active_record: singleton(::Example109::Article),
+      @association_foreign_key: nil, @association_primary_key: nil, @counter_cache_column:
+      nil, @foreign_key: nil, @inverse_of: nil, @inverse_which_updates_counter_cache:
+      nil, @inverse_which_updates_counter_cache_defined: false, @join_table: nil,
+      @name: :tags}}, **{  }) on singleton(::Example109::Associations::CollectionProxy)
+      with {::Example109::Comment{@generated_relation_methods: nil}, ::Example109::Tag{@generated_relation_methods:
+      nil}}"
+    : ivars: {}
+      classes:
+        "::Example109::Comment":
+          "@generated_relation_methods": nil
+        "::Example109::Tag":
+          "@generated_relation_methods": nil
+    ? "((singleton(::Example109::Comment) | singleton(::Example109::Tag)), ::Example109::Associations::HasManyAssociation{@reflection:
+      ::Example109::Reflection::HasManyReflection{@active_record: singleton(::Example109::Article),
+      @association_foreign_key: nil, @association_primary_key: nil, @counter_cache_column:
+      nil, @foreign_key: nil, @inverse_of: nil, @inverse_which_updates_counter_cache:
+      nil, @inverse_which_updates_counter_cache_defined: false, @join_table: nil,
+      @name: :tags}}, **{  }) with {::Example109::Article{@relation_delegate_cache:
+      { singleton(::Example109::Associations::CollectionProxy) => singleton(::Example109::Article::Example109_Associations_CollectionProxy),
+      singleton(::Example109::Relation) => singleton(::Example109::Article::Example109_Relation)
+      }}, ::Example109::Comment{@_type_candidates_cache: ::Concurrent::Map[untyped,
+      untyped]{@backend: {  }, @default_proc: nil}, @generated_relation_methods: nil,
+      @relation_delegate_cache: { singleton(::Example109::Associations::CollectionProxy)
+      => singleton(::Example109::Comment::Example109_Associations_CollectionProxy),
+      singleton(::Example109::Relation) => singleton(::Example109::Comment::Example109_Relation)
+      }}, ::Example109::Post{@_type_candidates_cache: ::Concurrent::Map[untyped, untyped]{@backend:
+      {  }, @default_proc: nil}, @relation_delegate_cache: { singleton(::Example109::Associations::CollectionProxy)
+      => singleton(::Example109::Post::Example109_Associations_CollectionProxy), singleton(::Example109::Relation)
+      => singleton(::Example109::Post::Example109_Relation) }}, ::Example109::Tag{@_type_candidates_cache:
+      ::Concurrent::Map[untyped, untyped]{@backend: {  }, @default_proc: nil}, @generated_relation_methods:
+      nil, @relation_delegate_cache: { singleton(::Example109::Associations::CollectionProxy)
+      => singleton(::Example109::Tag::Example109_Associations_CollectionProxy), singleton(::Example109::Relation)
+      => singleton(::Example109::Tag::Example109_Relation) }}}"
+    : ivars: {}
+      classes:
+        "::Example109::Comment":
+          "@_type_candidates_cache":
+            class: "::Concurrent::Map[untyped, untyped]"
+            ivars:
+              "@backend": "{  }"
+              "@default_proc": nil
+          "@generated_relation_methods": nil
+          "@relation_delegate_cache":
+            record:
+              singleton(::Example109::Relation): singleton(::Example109::Comment::Example109_Relation)
+              singleton(::Example109::Associations::CollectionProxy): singleton(::Example109::Comment::Example109_Associations_CollectionProxy)
+        "::Example109::Post":
+          "@_type_candidates_cache":
+            class: "::Concurrent::Map[untyped, untyped]"
+            ivars:
+              "@backend": "{  }"
+              "@default_proc": nil
+          "@relation_delegate_cache":
+            record:
+              singleton(::Example109::Relation): singleton(::Example109::Post::Example109_Relation)
+              singleton(::Example109::Associations::CollectionProxy): singleton(::Example109::Post::Example109_Associations_CollectionProxy)
+        "::Example109::Tag":
+          "@_type_candidates_cache":
+            class: "::Concurrent::Map[untyped, untyped]"
+            ivars:
+              "@backend": "{  }"
+              "@default_proc": nil
+          "@generated_relation_methods": nil
+          "@relation_delegate_cache":
+            record:
+              singleton(::Example109::Relation): singleton(::Example109::Tag::Example109_Relation)
+              singleton(::Example109::Associations::CollectionProxy): singleton(::Example109::Tag::Example109_Associations_CollectionProxy)
+        "::Example109::Article":
+          "@relation_delegate_cache":
+            record:
+              singleton(::Example109::Relation): singleton(::Example109::Article::Example109_Relation)
+              singleton(::Example109::Associations::CollectionProxy): singleton(::Example109::Article::Example109_Associations_CollectionProxy)
+    ? "((singleton(::Example109::Comment) | singleton(::Example109::Tag)), ::Example109::Associations::HasManyAssociation{@reflection:
+      ::Example109::Reflection::HasManyReflection{@active_record: singleton(::Example109::Article),
+      @association_foreign_key: nil, @association_primary_key: nil, @counter_cache_column:
+      nil, @foreign_key: nil, @inverse_of: nil, @inverse_which_updates_counter_cache:
+      nil, @inverse_which_updates_counter_cache_defined: false, @join_table: nil,
+      @name: :tags}}, **{  }) with {::Example109::Comment{@generated_relation_methods:
+      nil}, ::Example109::Tag{@generated_relation_methods: nil}}"
+    : ivars: {}
+      classes:
+        "::Example109::Comment":
+          "@generated_relation_methods": nil
+        "::Example109::Tag":
+          "@generated_relation_methods": nil
+    ? "((singleton(::Example109::Comment) | singleton(::Example109::Tag)), ::Example109::Associations::HasManyAssociation{@reflection:
+      ::Example109::Reflection::HasManyReflection{@active_record: singleton(::Example109::Post),
+      @association_foreign_key: nil, @association_primary_key: nil, @counter_cache_column:
+      nil, @foreign_key: nil, @inverse_of: nil, @inverse_which_updates_counter_cache:
+      nil, @inverse_which_updates_counter_cache_defined: false, @join_table: nil,
+      @name: :comments}}, **{  }) on singleton(::Example109::Associations::CollectionProxy)
+      with {::Example109::Article{@_type_candidates_cache: ::Concurrent::Map[untyped,
+      untyped]{@backend: {  }, @default_proc: nil}, @relation_delegate_cache: { singleton(::Example109::Associations::CollectionProxy)
+      => singleton(::Example109::Article::Example109_Associations_CollectionProxy),
+      singleton(::Example109::Relation) => singleton(::Example109::Article::Example109_Relation)
+      }}, ::Example109::Comment{@_type_candidates_cache: ::Concurrent::Map[untyped,
+      untyped]{@backend: {  }, @default_proc: nil}, @generated_relation_methods: nil,
+      @relation_delegate_cache: { singleton(::Example109::Associations::CollectionProxy)
+      => singleton(::Example109::Comment::Example109_Associations_CollectionProxy),
+      singleton(::Example109::Relation) => singleton(::Example109::Comment::Example109_Relation)
+      }}, ::Example109::Post{@_type_candidates_cache: ::Concurrent::Map[untyped, untyped]{@backend:
+      {  }, @default_proc: nil}, @relation_delegate_cache: { singleton(::Example109::Associations::CollectionProxy)
+      => singleton(::Example109::Post::Example109_Associations_CollectionProxy), singleton(::Example109::Relation)
+      => singleton(::Example109::Post::Example109_Relation) }}, ::Example109::Tag{@_type_candidates_cache:
+      ::Concurrent::Map[untyped, untyped]{@backend: {  }, @default_proc: nil}, @generated_relation_methods:
+      nil, @relation_delegate_cache: { singleton(::Example109::Associations::CollectionProxy)
+      => singleton(::Example109::Tag::Example109_Associations_CollectionProxy), singleton(::Example109::Relation)
+      => singleton(::Example109::Tag::Example109_Relation) }}}"
+    : ivars: {}
+      classes:
+        "::Example109::Comment":
+          "@_type_candidates_cache":
+            class: "::Concurrent::Map[untyped, untyped]"
+            ivars:
+              "@backend": "{  }"
+              "@default_proc": nil
+          "@generated_relation_methods": nil
+          "@relation_delegate_cache":
+            record:
+              singleton(::Example109::Relation): singleton(::Example109::Comment::Example109_Relation)
+              singleton(::Example109::Associations::CollectionProxy): singleton(::Example109::Comment::Example109_Associations_CollectionProxy)
+        "::Example109::Post":
+          "@_type_candidates_cache":
+            class: "::Concurrent::Map[untyped, untyped]"
+            ivars:
+              "@backend": "{  }"
+              "@default_proc": nil
+          "@relation_delegate_cache":
+            record:
+              singleton(::Example109::Relation): singleton(::Example109::Post::Example109_Relation)
+              singleton(::Example109::Associations::CollectionProxy): singleton(::Example109::Post::Example109_Associations_CollectionProxy)
+        "::Example109::Tag":
+          "@_type_candidates_cache":
+            class: "::Concurrent::Map[untyped, untyped]"
+            ivars:
+              "@backend": "{  }"
+              "@default_proc": nil
+          "@generated_relation_methods": nil
+          "@relation_delegate_cache":
+            record:
+              singleton(::Example109::Relation): singleton(::Example109::Tag::Example109_Relation)
+              singleton(::Example109::Associations::CollectionProxy): singleton(::Example109::Tag::Example109_Associations_CollectionProxy)
+        "::Example109::Article":
+          "@_type_candidates_cache":
+            class: "::Concurrent::Map[untyped, untyped]"
+            ivars:
+              "@backend": "{  }"
+              "@default_proc": nil
+          "@relation_delegate_cache":
+            record:
+              singleton(::Example109::Relation): singleton(::Example109::Article::Example109_Relation)
+              singleton(::Example109::Associations::CollectionProxy): singleton(::Example109::Article::Example109_Associations_CollectionProxy)
+    ? "((singleton(::Example109::Comment) | singleton(::Example109::Tag)), ::Example109::Associations::HasManyAssociation{@reflection:
+      ::Example109::Reflection::HasManyReflection{@active_record: singleton(::Example109::Post),
+      @association_foreign_key: nil, @association_primary_key: nil, @counter_cache_column:
+      nil, @foreign_key: nil, @inverse_of: nil, @inverse_which_updates_counter_cache:
+      nil, @inverse_which_updates_counter_cache_defined: false, @join_table: nil,
+      @name: :comments}}, **{  }) on singleton(::Example109::Associations::CollectionProxy)
+      with {::Example109::Article{@_type_candidates_cache: ::Concurrent::Map[untyped,
       untyped]{@backend: {  }, @default_proc: nil}, @relation_delegate_cache: { singleton(::Example109::Associations::CollectionProxy)
       => singleton(::Example109::Article::Example109_Associations_CollectionProxy),
       singleton(::Example109::Relation) => singleton(::Example109::Article::Example109_Relation)
@@ -122229,64 +122744,13 @@ exits:
             record:
               singleton(::Example109::Relation): singleton(::Example109::Article::Example109_Relation)
               singleton(::Example109::Associations::CollectionProxy): singleton(::Example109::Article::Example109_Associations_CollectionProxy)
-    ? "((singleton(::Example109::Comment) | singleton(::Example109::Tag)), ::Example109::Associations::HasManyAssociation,
-      **{  }) with {::Example109::Article{@relation_delegate_cache: { singleton(::Example109::Associations::CollectionProxy)
-      => singleton(::Example109::Article::Example109_Associations_CollectionProxy),
-      singleton(::Example109::Relation) => singleton(::Example109::Article::Example109_Relation)
-      }}, ::Example109::Comment{@_type_candidates_cache: ::Concurrent::Map[untyped,
-      untyped]{@backend: {  }, @default_proc: nil}, @generated_relation_methods: nil,
-      @relation_delegate_cache: { singleton(::Example109::Associations::CollectionProxy)
-      => singleton(::Example109::Comment::Example109_Associations_CollectionProxy),
-      singleton(::Example109::Relation) => singleton(::Example109::Comment::Example109_Relation)
-      }}, ::Example109::Post{@_type_candidates_cache: ::Concurrent::Map[untyped, untyped]{@backend:
-      {  }, @default_proc: nil}, @relation_delegate_cache: { singleton(::Example109::Associations::CollectionProxy)
-      => singleton(::Example109::Post::Example109_Associations_CollectionProxy), singleton(::Example109::Relation)
-      => singleton(::Example109::Post::Example109_Relation) }}, ::Example109::Tag{@_type_candidates_cache:
-      ::Concurrent::Map[untyped, untyped]{@backend: {  }, @default_proc: nil}, @generated_relation_methods:
-      nil, @relation_delegate_cache: { singleton(::Example109::Associations::CollectionProxy)
-      => singleton(::Example109::Tag::Example109_Associations_CollectionProxy), singleton(::Example109::Relation)
-      => singleton(::Example109::Tag::Example109_Relation) }}}"
-    : ivars: {}
-      classes:
-        "::Example109::Comment":
-          "@_type_candidates_cache":
-            class: "::Concurrent::Map[untyped, untyped]"
-            ivars:
-              "@backend": "{  }"
-              "@default_proc": nil
-          "@generated_relation_methods": nil
-          "@relation_delegate_cache":
-            record:
-              singleton(::Example109::Relation): singleton(::Example109::Comment::Example109_Relation)
-              singleton(::Example109::Associations::CollectionProxy): singleton(::Example109::Comment::Example109_Associations_CollectionProxy)
-        "::Example109::Post":
-          "@_type_candidates_cache":
-            class: "::Concurrent::Map[untyped, untyped]"
-            ivars:
-              "@backend": "{  }"
-              "@default_proc": nil
-          "@relation_delegate_cache":
-            record:
-              singleton(::Example109::Relation): singleton(::Example109::Post::Example109_Relation)
-              singleton(::Example109::Associations::CollectionProxy): singleton(::Example109::Post::Example109_Associations_CollectionProxy)
-        "::Example109::Tag":
-          "@_type_candidates_cache":
-            class: "::Concurrent::Map[untyped, untyped]"
-            ivars:
-              "@backend": "{  }"
-              "@default_proc": nil
-          "@generated_relation_methods": nil
-          "@relation_delegate_cache":
-            record:
-              singleton(::Example109::Relation): singleton(::Example109::Tag::Example109_Relation)
-              singleton(::Example109::Associations::CollectionProxy): singleton(::Example109::Tag::Example109_Associations_CollectionProxy)
-        "::Example109::Article":
-          "@relation_delegate_cache":
-            record:
-              singleton(::Example109::Relation): singleton(::Example109::Article::Example109_Relation)
-              singleton(::Example109::Associations::CollectionProxy): singleton(::Example109::Article::Example109_Associations_CollectionProxy)
-    ? "((singleton(::Example109::Comment) | singleton(::Example109::Tag)), ::Example109::Associations::HasManyAssociation,
-      **{  }) with {::Example109::Comment{@generated_relation_methods: nil}, ::Example109::Tag{@generated_relation_methods:
+    ? "((singleton(::Example109::Comment) | singleton(::Example109::Tag)), ::Example109::Associations::HasManyAssociation{@reflection:
+      ::Example109::Reflection::HasManyReflection{@active_record: singleton(::Example109::Post),
+      @association_foreign_key: nil, @association_primary_key: nil, @counter_cache_column:
+      nil, @foreign_key: nil, @inverse_of: nil, @inverse_which_updates_counter_cache:
+      nil, @inverse_which_updates_counter_cache_defined: false, @join_table: nil,
+      @name: :comments}}, **{  }) on singleton(::Example109::Associations::CollectionProxy)
+      with {::Example109::Comment{@generated_relation_methods: nil}, ::Example109::Tag{@generated_relation_methods:
       nil}}"
     : ivars: {}
       classes:
@@ -122294,70 +122758,12 @@ exits:
           "@generated_relation_methods": nil
         "::Example109::Tag":
           "@generated_relation_methods": nil
-    ? "((singleton(::Example109::Comment) | singleton(::Example109::Tag)), ::Example109::Associations::HasManyAssociation{},
-      **{  }) on singleton(::Example109::Associations::CollectionProxy) with {::Example109::Article{@_type_candidates_cache:
-      ::Concurrent::Map[untyped, untyped]{@backend: {  }, @default_proc: nil}, @relation_delegate_cache:
-      { singleton(::Example109::Associations::CollectionProxy) => singleton(::Example109::Article::Example109_Associations_CollectionProxy),
-      singleton(::Example109::Relation) => singleton(::Example109::Article::Example109_Relation)
-      }}, ::Example109::Comment{@_type_candidates_cache: ::Concurrent::Map[untyped,
-      untyped]{@backend: {  }, @default_proc: nil}, @generated_relation_methods: nil,
-      @relation_delegate_cache: { singleton(::Example109::Associations::CollectionProxy)
-      => singleton(::Example109::Comment::Example109_Associations_CollectionProxy),
-      singleton(::Example109::Relation) => singleton(::Example109::Comment::Example109_Relation)
-      }}, ::Example109::Post{@_type_candidates_cache: ::Concurrent::Map[untyped, untyped]{@backend:
-      {  }, @default_proc: nil}, @relation_delegate_cache: { singleton(::Example109::Associations::CollectionProxy)
-      => singleton(::Example109::Post::Example109_Associations_CollectionProxy), singleton(::Example109::Relation)
-      => singleton(::Example109::Post::Example109_Relation) }}, ::Example109::Tag{@_type_candidates_cache:
-      ::Concurrent::Map[untyped, untyped]{@backend: {  }, @default_proc: nil}, @generated_relation_methods:
-      nil, @relation_delegate_cache: { singleton(::Example109::Associations::CollectionProxy)
-      => singleton(::Example109::Tag::Example109_Associations_CollectionProxy), singleton(::Example109::Relation)
-      => singleton(::Example109::Tag::Example109_Relation) }}}"
-    : ivars: {}
-      classes:
-        "::Example109::Comment":
-          "@_type_candidates_cache":
-            class: "::Concurrent::Map[untyped, untyped]"
-            ivars:
-              "@backend": "{  }"
-              "@default_proc": nil
-          "@generated_relation_methods": nil
-          "@relation_delegate_cache":
-            record:
-              singleton(::Example109::Relation): singleton(::Example109::Comment::Example109_Relation)
-              singleton(::Example109::Associations::CollectionProxy): singleton(::Example109::Comment::Example109_Associations_CollectionProxy)
-        "::Example109::Post":
-          "@_type_candidates_cache":
-            class: "::Concurrent::Map[untyped, untyped]"
-            ivars:
-              "@backend": "{  }"
-              "@default_proc": nil
-          "@relation_delegate_cache":
-            record:
-              singleton(::Example109::Relation): singleton(::Example109::Post::Example109_Relation)
-              singleton(::Example109::Associations::CollectionProxy): singleton(::Example109::Post::Example109_Associations_CollectionProxy)
-        "::Example109::Tag":
-          "@_type_candidates_cache":
-            class: "::Concurrent::Map[untyped, untyped]"
-            ivars:
-              "@backend": "{  }"
-              "@default_proc": nil
-          "@generated_relation_methods": nil
-          "@relation_delegate_cache":
-            record:
-              singleton(::Example109::Relation): singleton(::Example109::Tag::Example109_Relation)
-              singleton(::Example109::Associations::CollectionProxy): singleton(::Example109::Tag::Example109_Associations_CollectionProxy)
-        "::Example109::Article":
-          "@_type_candidates_cache":
-            class: "::Concurrent::Map[untyped, untyped]"
-            ivars:
-              "@backend": "{  }"
-              "@default_proc": nil
-          "@relation_delegate_cache":
-            record:
-              singleton(::Example109::Relation): singleton(::Example109::Article::Example109_Relation)
-              singleton(::Example109::Associations::CollectionProxy): singleton(::Example109::Article::Example109_Associations_CollectionProxy)
-    ? "((singleton(::Example109::Comment) | singleton(::Example109::Tag)), ::Example109::Associations::HasManyAssociation{},
-      **{  }) on singleton(::Example109::Associations::CollectionProxy) with {::Example109::Article{@_type_candidates_cache:
+    ? "((singleton(::Example109::Comment) | singleton(::Example109::Tag)), ::Example109::Associations::HasManyAssociation{@reflection:
+      ::Example109::Reflection::HasManyReflection{@active_record: singleton(::Example109::Post),
+      @association_foreign_key: nil, @association_primary_key: nil, @counter_cache_column:
+      nil, @foreign_key: nil, @inverse_of: nil, @inverse_which_updates_counter_cache:
+      nil, @inverse_which_updates_counter_cache_defined: false, @join_table: nil,
+      @name: :comments}}, **{  }) with {::Example109::Article{@_type_candidates_cache:
       ::Concurrent::Map[untyped, untyped]{@backend: {  }, @default_proc: nil}, @relation_delegate_cache:
       { singleton(::Example109::Associations::CollectionProxy) => singleton(::Example109::Article::Example109_Associations_CollectionProxy),
       singleton(::Example109::Relation) => singleton(::Example109::Article::Example109_Relation)
@@ -122412,8 +122818,22 @@ exits:
             record:
               singleton(::Example109::Relation): singleton(::Example109::Article::Example109_Relation)
               singleton(::Example109::Associations::CollectionProxy): singleton(::Example109::Article::Example109_Associations_CollectionProxy)
+    ? "((singleton(::Example109::Comment) | singleton(::Example109::Tag)), ::Example109::Associations::HasManyAssociation{@reflection:
+      ::Example109::Reflection::HasManyReflection{@active_record: singleton(::Example109::Post),
+      @association_foreign_key: nil, @association_primary_key: nil, @counter_cache_column:
+      nil, @foreign_key: nil, @inverse_of: nil, @inverse_which_updates_counter_cache:
+      nil, @inverse_which_updates_counter_cache_defined: false, @join_table: nil,
+      @name: :comments}}, **{  }) with {::Example109::Comment{@generated_relation_methods:
+      nil}, ::Example109::Tag{@generated_relation_methods: nil}}"
+    : ivars: {}
+      classes:
+        "::Example109::Comment":
+          "@generated_relation_methods": nil
+        "::Example109::Tag":
+          "@generated_relation_methods": nil
     ? "((singleton(::Example109::Comment) | singleton(::Example109::Tag)), ::Example109::Associations::HasManyAssociation{},
-      **{  }) on singleton(::Example109::Associations::CollectionProxy) with {::Example109::Article{@relation_delegate_cache:
+      **{  }) on singleton(::Example109::Associations::CollectionProxy) with {::Example109::Article{@_type_candidates_cache:
+      ::Concurrent::Map[untyped, untyped]{@backend: {  }, @default_proc: nil}, @relation_delegate_cache:
       { singleton(::Example109::Associations::CollectionProxy) => singleton(::Example109::Article::Example109_Associations_CollectionProxy),
       singleton(::Example109::Relation) => singleton(::Example109::Article::Example109_Relation)
       }}, ::Example109::Comment{@_type_candidates_cache: ::Concurrent::Map[untyped,
@@ -122464,6 +122884,11 @@ exits:
               singleton(::Example109::Relation): singleton(::Example109::Tag::Example109_Relation)
               singleton(::Example109::Associations::CollectionProxy): singleton(::Example109::Tag::Example109_Associations_CollectionProxy)
         "::Example109::Article":
+          "@_type_candidates_cache":
+            class: "::Concurrent::Map[untyped, untyped]"
+            ivars:
+              "@backend": "{  }"
+              "@default_proc": nil
           "@relation_delegate_cache":
             record:
               singleton(::Example109::Relation): singleton(::Example109::Article::Example109_Relation)
@@ -122540,118 +122965,6 @@ exits:
               singleton(::Example109::Relation): singleton(::Example109::Article::Example109_Relation)
               singleton(::Example109::Associations::CollectionProxy): singleton(::Example109::Article::Example109_Associations_CollectionProxy)
     ? "((singleton(::Example109::Comment) | singleton(::Example109::Tag)), ::Example109::Associations::HasManyAssociation{},
-      **{  }) with {::Example109::Article{@_type_candidates_cache: ::Concurrent::Map[untyped,
-      untyped]{@backend: {  }, @default_proc: nil}, @relation_delegate_cache: { singleton(::Example109::Associations::CollectionProxy)
-      => singleton(::Example109::Article::Example109_Associations_CollectionProxy),
-      singleton(::Example109::Relation) => singleton(::Example109::Article::Example109_Relation)
-      }}, ::Example109::Comment{@_type_candidates_cache: ::Concurrent::Map[untyped,
-      untyped]{@backend: {  }, @default_proc: nil}, @generated_relation_methods: nil,
-      @relation_delegate_cache: { singleton(::Example109::Associations::CollectionProxy)
-      => singleton(::Example109::Comment::Example109_Associations_CollectionProxy),
-      singleton(::Example109::Relation) => singleton(::Example109::Comment::Example109_Relation)
-      }}, ::Example109::Post{@relation_delegate_cache: { singleton(::Example109::Associations::CollectionProxy)
-      => singleton(::Example109::Post::Example109_Associations_CollectionProxy), singleton(::Example109::Relation)
-      => singleton(::Example109::Post::Example109_Relation) }}, ::Example109::Tag{@_type_candidates_cache:
-      ::Concurrent::Map[untyped, untyped]{@backend: {  }, @default_proc: nil}, @generated_relation_methods:
-      nil, @relation_delegate_cache: { singleton(::Example109::Associations::CollectionProxy)
-      => singleton(::Example109::Tag::Example109_Associations_CollectionProxy), singleton(::Example109::Relation)
-      => singleton(::Example109::Tag::Example109_Relation) }}}"
-    : ivars: {}
-      classes:
-        "::Example109::Comment":
-          "@_type_candidates_cache":
-            class: "::Concurrent::Map[untyped, untyped]"
-            ivars:
-              "@backend": "{  }"
-              "@default_proc": nil
-          "@generated_relation_methods": nil
-          "@relation_delegate_cache":
-            record:
-              singleton(::Example109::Relation): singleton(::Example109::Comment::Example109_Relation)
-              singleton(::Example109::Associations::CollectionProxy): singleton(::Example109::Comment::Example109_Associations_CollectionProxy)
-        "::Example109::Post":
-          "@relation_delegate_cache":
-            record:
-              singleton(::Example109::Relation): singleton(::Example109::Post::Example109_Relation)
-              singleton(::Example109::Associations::CollectionProxy): singleton(::Example109::Post::Example109_Associations_CollectionProxy)
-        "::Example109::Tag":
-          "@_type_candidates_cache":
-            class: "::Concurrent::Map[untyped, untyped]"
-            ivars:
-              "@backend": "{  }"
-              "@default_proc": nil
-          "@generated_relation_methods": nil
-          "@relation_delegate_cache":
-            record:
-              singleton(::Example109::Relation): singleton(::Example109::Tag::Example109_Relation)
-              singleton(::Example109::Associations::CollectionProxy): singleton(::Example109::Tag::Example109_Associations_CollectionProxy)
-        "::Example109::Article":
-          "@_type_candidates_cache":
-            class: "::Concurrent::Map[untyped, untyped]"
-            ivars:
-              "@backend": "{  }"
-              "@default_proc": nil
-          "@relation_delegate_cache":
-            record:
-              singleton(::Example109::Relation): singleton(::Example109::Article::Example109_Relation)
-              singleton(::Example109::Associations::CollectionProxy): singleton(::Example109::Article::Example109_Associations_CollectionProxy)
-    ? "((singleton(::Example109::Comment) | singleton(::Example109::Tag)), ::Example109::Associations::HasManyAssociation{},
-      **{  }) with {::Example109::Article{@relation_delegate_cache: { singleton(::Example109::Associations::CollectionProxy)
-      => singleton(::Example109::Article::Example109_Associations_CollectionProxy),
-      singleton(::Example109::Relation) => singleton(::Example109::Article::Example109_Relation)
-      }}, ::Example109::Comment{@_type_candidates_cache: ::Concurrent::Map[untyped,
-      untyped]{@backend: {  }, @default_proc: nil}, @generated_relation_methods: nil,
-      @relation_delegate_cache: { singleton(::Example109::Associations::CollectionProxy)
-      => singleton(::Example109::Comment::Example109_Associations_CollectionProxy),
-      singleton(::Example109::Relation) => singleton(::Example109::Comment::Example109_Relation)
-      }}, ::Example109::Post{@_type_candidates_cache: ::Concurrent::Map[untyped, untyped]{@backend:
-      {  }, @default_proc: nil}, @relation_delegate_cache: { singleton(::Example109::Associations::CollectionProxy)
-      => singleton(::Example109::Post::Example109_Associations_CollectionProxy), singleton(::Example109::Relation)
-      => singleton(::Example109::Post::Example109_Relation) }}, ::Example109::Tag{@_type_candidates_cache:
-      ::Concurrent::Map[untyped, untyped]{@backend: {  }, @default_proc: nil}, @generated_relation_methods:
-      nil, @relation_delegate_cache: { singleton(::Example109::Associations::CollectionProxy)
-      => singleton(::Example109::Tag::Example109_Associations_CollectionProxy), singleton(::Example109::Relation)
-      => singleton(::Example109::Tag::Example109_Relation) }}}"
-    : ivars: {}
-      classes:
-        "::Example109::Comment":
-          "@_type_candidates_cache":
-            class: "::Concurrent::Map[untyped, untyped]"
-            ivars:
-              "@backend": "{  }"
-              "@default_proc": nil
-          "@generated_relation_methods": nil
-          "@relation_delegate_cache":
-            record:
-              singleton(::Example109::Relation): singleton(::Example109::Comment::Example109_Relation)
-              singleton(::Example109::Associations::CollectionProxy): singleton(::Example109::Comment::Example109_Associations_CollectionProxy)
-        "::Example109::Post":
-          "@_type_candidates_cache":
-            class: "::Concurrent::Map[untyped, untyped]"
-            ivars:
-              "@backend": "{  }"
-              "@default_proc": nil
-          "@relation_delegate_cache":
-            record:
-              singleton(::Example109::Relation): singleton(::Example109::Post::Example109_Relation)
-              singleton(::Example109::Associations::CollectionProxy): singleton(::Example109::Post::Example109_Associations_CollectionProxy)
-        "::Example109::Tag":
-          "@_type_candidates_cache":
-            class: "::Concurrent::Map[untyped, untyped]"
-            ivars:
-              "@backend": "{  }"
-              "@default_proc": nil
-          "@generated_relation_methods": nil
-          "@relation_delegate_cache":
-            record:
-              singleton(::Example109::Relation): singleton(::Example109::Tag::Example109_Relation)
-              singleton(::Example109::Associations::CollectionProxy): singleton(::Example109::Tag::Example109_Associations_CollectionProxy)
-        "::Example109::Article":
-          "@relation_delegate_cache":
-            record:
-              singleton(::Example109::Relation): singleton(::Example109::Article::Example109_Relation)
-              singleton(::Example109::Associations::CollectionProxy): singleton(::Example109::Article::Example109_Associations_CollectionProxy)
-    ? "((singleton(::Example109::Comment) | singleton(::Example109::Tag)), ::Example109::Associations::HasManyAssociation{},
       **{  }) with {::Example109::Comment{@generated_relation_methods: nil}, ::Example109::Tag{@generated_relation_methods:
       nil}}"
     : ivars: {}
@@ -122660,128 +122973,15 @@ exits:
           "@generated_relation_methods": nil
         "::Example109::Tag":
           "@generated_relation_methods": nil
-    ? '(singleton(::Example109::Base), ::Example109::Associations::HasManyAssociation)
-      with {::Example109::Article{@_type_candidates_cache: ::Concurrent::Map[untyped,
-      untyped]{@backend: {  }, @default_proc: nil}, @relation_delegate_cache: { singleton(::Example109::Associations::CollectionProxy)
+    ? '(singleton(::Example109::Base), ::Example109::Associations::HasManyAssociation{@reflection:
+      ::Example109::Reflection::HasManyReflection{@active_record: singleton(::Example109::Article),
+      @association_foreign_key: nil, @association_primary_key: nil, @counter_cache_column:
+      nil, @foreign_key: nil, @inverse_of: nil, @inverse_which_updates_counter_cache:
+      nil, @inverse_which_updates_counter_cache_defined: false, @join_table: nil,
+      @name: :tags, @options: {  }}}) with {::Example109::Article{@_type_candidates_cache:
+      ::Concurrent::Map[untyped, untyped]{@backend: { "Tag" => ::String }, @default_proc:
+      nil}, @relation_delegate_cache: { singleton(::Example109::Associations::CollectionProxy)
       => singleton(::Example109::Article::Example109_Associations_CollectionProxy),
-      singleton(::Example109::Relation) => singleton(::Example109::Article::Example109_Relation)
-      }}, ::Example109::Comment{@_type_candidates_cache: ::Concurrent::Map[untyped,
-      untyped]{@backend: {  }, @default_proc: nil}, @generated_relation_methods: nil,
-      @relation_delegate_cache: { singleton(::Example109::Associations::CollectionProxy)
-      => singleton(::Example109::Comment::Example109_Associations_CollectionProxy),
-      singleton(::Example109::Relation) => singleton(::Example109::Comment::Example109_Relation)
-      }}, ::Example109::Post{@_type_candidates_cache: ::Concurrent::Map[untyped, untyped]{@backend:
-      { "Comment" => untyped }, @default_proc: nil}, @relation_delegate_cache: { singleton(::Example109::Associations::CollectionProxy)
-      => singleton(::Example109::Post::Example109_Associations_CollectionProxy), singleton(::Example109::Relation)
-      => singleton(::Example109::Post::Example109_Relation) }}, ::Example109::Tag{@_type_candidates_cache:
-      ::Concurrent::Map[untyped, untyped]{@backend: {  }, @default_proc: nil}, @generated_relation_methods:
-      nil, @relation_delegate_cache: { singleton(::Example109::Associations::CollectionProxy)
-      => singleton(::Example109::Tag::Example109_Associations_CollectionProxy), singleton(::Example109::Relation)
-      => singleton(::Example109::Tag::Example109_Relation) }}}'
-    : ivars: {}
-      classes:
-        "::Example109::Comment":
-          "@_type_candidates_cache":
-            class: "::Concurrent::Map[untyped, untyped]"
-            ivars:
-              "@backend": "{  }"
-              "@default_proc": nil
-          "@generated_relation_methods": nil
-          "@relation_delegate_cache":
-            record:
-              singleton(::Example109::Relation): singleton(::Example109::Comment::Example109_Relation)
-              singleton(::Example109::Associations::CollectionProxy): singleton(::Example109::Comment::Example109_Associations_CollectionProxy)
-        "::Example109::Post":
-          "@_type_candidates_cache":
-            class: "::Concurrent::Map[untyped, untyped]"
-            ivars:
-              "@backend": '{ "Comment" => untyped }'
-              "@default_proc": nil
-          "@relation_delegate_cache":
-            record:
-              singleton(::Example109::Relation): singleton(::Example109::Post::Example109_Relation)
-              singleton(::Example109::Associations::CollectionProxy): singleton(::Example109::Post::Example109_Associations_CollectionProxy)
-        "::Example109::Tag":
-          "@_type_candidates_cache":
-            class: "::Concurrent::Map[untyped, untyped]"
-            ivars:
-              "@backend": "{  }"
-              "@default_proc": nil
-          "@generated_relation_methods": nil
-          "@relation_delegate_cache":
-            record:
-              singleton(::Example109::Relation): singleton(::Example109::Tag::Example109_Relation)
-              singleton(::Example109::Associations::CollectionProxy): singleton(::Example109::Tag::Example109_Associations_CollectionProxy)
-        "::Example109::Article":
-          "@_type_candidates_cache":
-            class: "::Concurrent::Map[untyped, untyped]"
-            ivars:
-              "@backend": "{  }"
-              "@default_proc": nil
-          "@relation_delegate_cache":
-            record:
-              singleton(::Example109::Relation): singleton(::Example109::Article::Example109_Relation)
-              singleton(::Example109::Associations::CollectionProxy): singleton(::Example109::Article::Example109_Associations_CollectionProxy)
-    ? '(singleton(::Example109::Base), ::Example109::Associations::HasManyAssociation)
-      with {::Example109::Article{@_type_candidates_cache: ::Concurrent::Map[untyped,
-      untyped]{@backend: {  }, @default_proc: nil}, @relation_delegate_cache: { singleton(::Example109::Associations::CollectionProxy)
-      => singleton(::Example109::Article::Example109_Associations_CollectionProxy),
-      singleton(::Example109::Relation) => singleton(::Example109::Article::Example109_Relation)
-      }}, ::Example109::Comment{@generated_relation_methods: nil, @relation_delegate_cache:
-      { singleton(::Example109::Associations::CollectionProxy) => singleton(::Example109::Comment::Example109_Associations_CollectionProxy),
-      singleton(::Example109::Relation) => singleton(::Example109::Comment::Example109_Relation)
-      }}, ::Example109::Post{@_type_candidates_cache: ::Concurrent::Map[untyped, untyped]{@backend:
-      { "Comment" => ::String }, @default_proc: nil}, @relation_delegate_cache: {
-      singleton(::Example109::Associations::CollectionProxy) => singleton(::Example109::Post::Example109_Associations_CollectionProxy),
-      singleton(::Example109::Relation) => singleton(::Example109::Post::Example109_Relation)
-      }}, ::Example109::Tag{@_type_candidates_cache: ::Concurrent::Map[untyped, untyped]{@backend:
-      {  }, @default_proc: nil}, @generated_relation_methods: nil, @relation_delegate_cache:
-      { singleton(::Example109::Associations::CollectionProxy) => singleton(::Example109::Tag::Example109_Associations_CollectionProxy),
-      singleton(::Example109::Relation) => singleton(::Example109::Tag::Example109_Relation)
-      }}}'
-    : ivars: {}
-      classes:
-        "::Example109::Comment":
-          "@generated_relation_methods": nil
-          "@relation_delegate_cache":
-            record:
-              singleton(::Example109::Relation): singleton(::Example109::Comment::Example109_Relation)
-              singleton(::Example109::Associations::CollectionProxy): singleton(::Example109::Comment::Example109_Associations_CollectionProxy)
-        "::Example109::Post":
-          "@_type_candidates_cache":
-            class: "::Concurrent::Map[untyped, untyped]"
-            ivars:
-              "@backend": '{ "Comment" => ::String }'
-              "@default_proc": nil
-          "@relation_delegate_cache":
-            record:
-              singleton(::Example109::Relation): singleton(::Example109::Post::Example109_Relation)
-              singleton(::Example109::Associations::CollectionProxy): singleton(::Example109::Post::Example109_Associations_CollectionProxy)
-        "::Example109::Tag":
-          "@_type_candidates_cache":
-            class: "::Concurrent::Map[untyped, untyped]"
-            ivars:
-              "@backend": "{  }"
-              "@default_proc": nil
-          "@generated_relation_methods": nil
-          "@relation_delegate_cache":
-            record:
-              singleton(::Example109::Relation): singleton(::Example109::Tag::Example109_Relation)
-              singleton(::Example109::Associations::CollectionProxy): singleton(::Example109::Tag::Example109_Associations_CollectionProxy)
-        "::Example109::Article":
-          "@_type_candidates_cache":
-            class: "::Concurrent::Map[untyped, untyped]"
-            ivars:
-              "@backend": "{  }"
-              "@default_proc": nil
-          "@relation_delegate_cache":
-            record:
-              singleton(::Example109::Relation): singleton(::Example109::Article::Example109_Relation)
-              singleton(::Example109::Associations::CollectionProxy): singleton(::Example109::Article::Example109_Associations_CollectionProxy)
-    ? '(singleton(::Example109::Base), ::Example109::Associations::HasManyAssociation)
-      with {::Example109::Article{@_type_candidates_cache: ::Concurrent::Map[untyped,
-      untyped]{@backend: { "Tag" => ::String }, @default_proc: nil}, @relation_delegate_cache:
-      { singleton(::Example109::Associations::CollectionProxy) => singleton(::Example109::Article::Example109_Associations_CollectionProxy),
       singleton(::Example109::Relation) => singleton(::Example109::Article::Example109_Relation)
       }}, ::Example109::Comment{@_type_candidates_cache: ::Concurrent::Map[untyped,
       untyped]{@backend: {  }, @default_proc: nil}, @generated_relation_methods: nil,
@@ -122834,10 +123034,15 @@ exits:
             record:
               singleton(::Example109::Relation): singleton(::Example109::Article::Example109_Relation)
               singleton(::Example109::Associations::CollectionProxy): singleton(::Example109::Article::Example109_Associations_CollectionProxy)
-    ? '(singleton(::Example109::Base), ::Example109::Associations::HasManyAssociation)
-      with {::Example109::Article{@_type_candidates_cache: ::Concurrent::Map[untyped,
-      untyped]{@backend: { "Tag" => untyped }, @default_proc: nil}, @relation_delegate_cache:
-      { singleton(::Example109::Associations::CollectionProxy) => singleton(::Example109::Article::Example109_Associations_CollectionProxy),
+    ? '(singleton(::Example109::Base), ::Example109::Associations::HasManyAssociation{@reflection:
+      ::Example109::Reflection::HasManyReflection{@active_record: singleton(::Example109::Article),
+      @association_foreign_key: nil, @association_primary_key: nil, @counter_cache_column:
+      nil, @foreign_key: nil, @inverse_of: nil, @inverse_which_updates_counter_cache:
+      nil, @inverse_which_updates_counter_cache_defined: false, @join_table: nil,
+      @name: :tags, @options: {  }}}) with {::Example109::Article{@_type_candidates_cache:
+      ::Concurrent::Map[untyped, untyped]{@backend: { "Tag" => untyped }, @default_proc:
+      nil}, @relation_delegate_cache: { singleton(::Example109::Associations::CollectionProxy)
+      => singleton(::Example109::Article::Example109_Associations_CollectionProxy),
       singleton(::Example109::Relation) => singleton(::Example109::Article::Example109_Relation)
       }}, ::Example109::Comment{@_type_candidates_cache: ::Concurrent::Map[untyped,
       untyped]{@backend: {  }, @default_proc: nil}, @generated_relation_methods: nil,
@@ -122896,10 +123101,14 @@ exits:
             record:
               singleton(::Example109::Relation): singleton(::Example109::Article::Example109_Relation)
               singleton(::Example109::Associations::CollectionProxy): singleton(::Example109::Article::Example109_Associations_CollectionProxy)
-    ? '(singleton(::Example109::Base), ::Example109::Associations::HasManyAssociation{})
-      with {::Example109::Article{@_type_candidates_cache: ::Concurrent::Map[untyped,
-      untyped]{@backend: {  }, @default_proc: nil}, @relation_delegate_cache: { singleton(::Example109::Associations::CollectionProxy)
-      => singleton(::Example109::Article::Example109_Associations_CollectionProxy),
+    ? '(singleton(::Example109::Base), ::Example109::Associations::HasManyAssociation{@reflection:
+      ::Example109::Reflection::HasManyReflection{@active_record: singleton(::Example109::Post),
+      @association_foreign_key: nil, @association_primary_key: nil, @counter_cache_column:
+      nil, @foreign_key: nil, @inverse_of: nil, @inverse_which_updates_counter_cache:
+      nil, @inverse_which_updates_counter_cache_defined: false, @join_table: nil,
+      @name: :comments, @options: {  }}}) with {::Example109::Article{@_type_candidates_cache:
+      ::Concurrent::Map[untyped, untyped]{@backend: {  }, @default_proc: nil}, @relation_delegate_cache:
+      { singleton(::Example109::Associations::CollectionProxy) => singleton(::Example109::Article::Example109_Associations_CollectionProxy),
       singleton(::Example109::Relation) => singleton(::Example109::Article::Example109_Relation)
       }}, ::Example109::Comment{@_type_candidates_cache: ::Concurrent::Map[untyped,
       untyped]{@backend: {  }, @default_proc: nil}, @generated_relation_methods: nil,
@@ -122958,182 +123167,12 @@ exits:
             record:
               singleton(::Example109::Relation): singleton(::Example109::Article::Example109_Relation)
               singleton(::Example109::Associations::CollectionProxy): singleton(::Example109::Article::Example109_Associations_CollectionProxy)
-    ? '(singleton(::Example109::Base), ::Example109::Associations::HasManyAssociation{})
-      with {::Example109::Article{@_type_candidates_cache: ::Concurrent::Map[untyped,
-      untyped]{@backend: {  }, @default_proc: nil}, @relation_delegate_cache: { singleton(::Example109::Associations::CollectionProxy)
-      => singleton(::Example109::Article::Example109_Associations_CollectionProxy),
-      singleton(::Example109::Relation) => singleton(::Example109::Article::Example109_Relation)
-      }}, ::Example109::Comment{@generated_relation_methods: nil, @relation_delegate_cache:
-      { singleton(::Example109::Associations::CollectionProxy) => singleton(::Example109::Comment::Example109_Associations_CollectionProxy),
-      singleton(::Example109::Relation) => singleton(::Example109::Comment::Example109_Relation)
-      }}, ::Example109::Post{@_type_candidates_cache: ::Concurrent::Map[untyped, untyped]{@backend:
-      { "Comment" => ::String }, @default_proc: nil}, @relation_delegate_cache: {
-      singleton(::Example109::Associations::CollectionProxy) => singleton(::Example109::Post::Example109_Associations_CollectionProxy),
-      singleton(::Example109::Relation) => singleton(::Example109::Post::Example109_Relation)
-      }}, ::Example109::Tag{@_type_candidates_cache: ::Concurrent::Map[untyped, untyped]{@backend:
-      {  }, @default_proc: nil}, @generated_relation_methods: nil, @relation_delegate_cache:
-      { singleton(::Example109::Associations::CollectionProxy) => singleton(::Example109::Tag::Example109_Associations_CollectionProxy),
-      singleton(::Example109::Relation) => singleton(::Example109::Tag::Example109_Relation)
-      }}}'
-    : ivars: {}
-      classes:
-        "::Example109::Comment":
-          "@generated_relation_methods": nil
-          "@relation_delegate_cache":
-            record:
-              singleton(::Example109::Relation): singleton(::Example109::Comment::Example109_Relation)
-              singleton(::Example109::Associations::CollectionProxy): singleton(::Example109::Comment::Example109_Associations_CollectionProxy)
-        "::Example109::Post":
-          "@_type_candidates_cache":
-            class: "::Concurrent::Map[untyped, untyped]"
-            ivars:
-              "@backend": '{ "Comment" => ::String }'
-              "@default_proc": nil
-          "@relation_delegate_cache":
-            record:
-              singleton(::Example109::Relation): singleton(::Example109::Post::Example109_Relation)
-              singleton(::Example109::Associations::CollectionProxy): singleton(::Example109::Post::Example109_Associations_CollectionProxy)
-        "::Example109::Tag":
-          "@_type_candidates_cache":
-            class: "::Concurrent::Map[untyped, untyped]"
-            ivars:
-              "@backend": "{  }"
-              "@default_proc": nil
-          "@generated_relation_methods": nil
-          "@relation_delegate_cache":
-            record:
-              singleton(::Example109::Relation): singleton(::Example109::Tag::Example109_Relation)
-              singleton(::Example109::Associations::CollectionProxy): singleton(::Example109::Tag::Example109_Associations_CollectionProxy)
-        "::Example109::Article":
-          "@_type_candidates_cache":
-            class: "::Concurrent::Map[untyped, untyped]"
-            ivars:
-              "@backend": "{  }"
-              "@default_proc": nil
-          "@relation_delegate_cache":
-            record:
-              singleton(::Example109::Relation): singleton(::Example109::Article::Example109_Relation)
-              singleton(::Example109::Associations::CollectionProxy): singleton(::Example109::Article::Example109_Associations_CollectionProxy)
-    ? '(singleton(::Example109::Base), ::Example109::Associations::HasManyAssociation{})
-      with {::Example109::Article{@_type_candidates_cache: ::Concurrent::Map[untyped,
-      untyped]{@backend: { "Tag" => ::String }, @default_proc: nil}, @relation_delegate_cache:
-      { singleton(::Example109::Associations::CollectionProxy) => singleton(::Example109::Article::Example109_Associations_CollectionProxy),
-      singleton(::Example109::Relation) => singleton(::Example109::Article::Example109_Relation)
-      }}, ::Example109::Comment{@_type_candidates_cache: ::Concurrent::Map[untyped,
-      untyped]{@backend: {  }, @default_proc: nil}, @generated_relation_methods: nil,
-      @relation_delegate_cache: { singleton(::Example109::Associations::CollectionProxy)
-      => singleton(::Example109::Comment::Example109_Associations_CollectionProxy),
-      singleton(::Example109::Relation) => singleton(::Example109::Comment::Example109_Relation)
-      }}, ::Example109::Post{@_type_candidates_cache: ::Concurrent::Map[untyped, untyped]{@backend:
-      {  }, @default_proc: nil}, @relation_delegate_cache: { singleton(::Example109::Associations::CollectionProxy)
-      => singleton(::Example109::Post::Example109_Associations_CollectionProxy), singleton(::Example109::Relation)
-      => singleton(::Example109::Post::Example109_Relation) }}, ::Example109::Tag{@generated_relation_methods:
-      nil, @relation_delegate_cache: { singleton(::Example109::Associations::CollectionProxy)
-      => singleton(::Example109::Tag::Example109_Associations_CollectionProxy), singleton(::Example109::Relation)
-      => singleton(::Example109::Tag::Example109_Relation) }}}'
-    : ivars: {}
-      classes:
-        "::Example109::Comment":
-          "@_type_candidates_cache":
-            class: "::Concurrent::Map[untyped, untyped]"
-            ivars:
-              "@backend": "{  }"
-              "@default_proc": nil
-          "@generated_relation_methods": nil
-          "@relation_delegate_cache":
-            record:
-              singleton(::Example109::Relation): singleton(::Example109::Comment::Example109_Relation)
-              singleton(::Example109::Associations::CollectionProxy): singleton(::Example109::Comment::Example109_Associations_CollectionProxy)
-        "::Example109::Post":
-          "@_type_candidates_cache":
-            class: "::Concurrent::Map[untyped, untyped]"
-            ivars:
-              "@backend": "{  }"
-              "@default_proc": nil
-          "@relation_delegate_cache":
-            record:
-              singleton(::Example109::Relation): singleton(::Example109::Post::Example109_Relation)
-              singleton(::Example109::Associations::CollectionProxy): singleton(::Example109::Post::Example109_Associations_CollectionProxy)
-        "::Example109::Tag":
-          "@generated_relation_methods": nil
-          "@relation_delegate_cache":
-            record:
-              singleton(::Example109::Relation): singleton(::Example109::Tag::Example109_Relation)
-              singleton(::Example109::Associations::CollectionProxy): singleton(::Example109::Tag::Example109_Associations_CollectionProxy)
-        "::Example109::Article":
-          "@_type_candidates_cache":
-            class: "::Concurrent::Map[untyped, untyped]"
-            ivars:
-              "@backend": '{ "Tag" => ::String }'
-              "@default_proc": nil
-          "@relation_delegate_cache":
-            record:
-              singleton(::Example109::Relation): singleton(::Example109::Article::Example109_Relation)
-              singleton(::Example109::Associations::CollectionProxy): singleton(::Example109::Article::Example109_Associations_CollectionProxy)
-    ? '(singleton(::Example109::Base), ::Example109::Associations::HasManyAssociation{})
-      with {::Example109::Article{@_type_candidates_cache: ::Concurrent::Map[untyped,
-      untyped]{@backend: { "Tag" => untyped }, @default_proc: nil}, @relation_delegate_cache:
-      { singleton(::Example109::Associations::CollectionProxy) => singleton(::Example109::Article::Example109_Associations_CollectionProxy),
-      singleton(::Example109::Relation) => singleton(::Example109::Article::Example109_Relation)
-      }}, ::Example109::Comment{@_type_candidates_cache: ::Concurrent::Map[untyped,
-      untyped]{@backend: {  }, @default_proc: nil}, @generated_relation_methods: nil,
-      @relation_delegate_cache: { singleton(::Example109::Associations::CollectionProxy)
-      => singleton(::Example109::Comment::Example109_Associations_CollectionProxy),
-      singleton(::Example109::Relation) => singleton(::Example109::Comment::Example109_Relation)
-      }}, ::Example109::Post{@_type_candidates_cache: ::Concurrent::Map[untyped, untyped]{@backend:
-      {  }, @default_proc: nil}, @relation_delegate_cache: { singleton(::Example109::Associations::CollectionProxy)
-      => singleton(::Example109::Post::Example109_Associations_CollectionProxy), singleton(::Example109::Relation)
-      => singleton(::Example109::Post::Example109_Relation) }}, ::Example109::Tag{@_type_candidates_cache:
-      ::Concurrent::Map[untyped, untyped]{@backend: {  }, @default_proc: nil}, @generated_relation_methods:
-      nil, @relation_delegate_cache: { singleton(::Example109::Associations::CollectionProxy)
-      => singleton(::Example109::Tag::Example109_Associations_CollectionProxy), singleton(::Example109::Relation)
-      => singleton(::Example109::Tag::Example109_Relation) }}}'
-    : ivars: {}
-      classes:
-        "::Example109::Comment":
-          "@_type_candidates_cache":
-            class: "::Concurrent::Map[untyped, untyped]"
-            ivars:
-              "@backend": "{  }"
-              "@default_proc": nil
-          "@generated_relation_methods": nil
-          "@relation_delegate_cache":
-            record:
-              singleton(::Example109::Relation): singleton(::Example109::Comment::Example109_Relation)
-              singleton(::Example109::Associations::CollectionProxy): singleton(::Example109::Comment::Example109_Associations_CollectionProxy)
-        "::Example109::Post":
-          "@_type_candidates_cache":
-            class: "::Concurrent::Map[untyped, untyped]"
-            ivars:
-              "@backend": "{  }"
-              "@default_proc": nil
-          "@relation_delegate_cache":
-            record:
-              singleton(::Example109::Relation): singleton(::Example109::Post::Example109_Relation)
-              singleton(::Example109::Associations::CollectionProxy): singleton(::Example109::Post::Example109_Associations_CollectionProxy)
-        "::Example109::Tag":
-          "@_type_candidates_cache":
-            class: "::Concurrent::Map[untyped, untyped]"
-            ivars:
-              "@backend": "{  }"
-              "@default_proc": nil
-          "@generated_relation_methods": nil
-          "@relation_delegate_cache":
-            record:
-              singleton(::Example109::Relation): singleton(::Example109::Tag::Example109_Relation)
-              singleton(::Example109::Associations::CollectionProxy): singleton(::Example109::Tag::Example109_Associations_CollectionProxy)
-        "::Example109::Article":
-          "@_type_candidates_cache":
-            class: "::Concurrent::Map[untyped, untyped]"
-            ivars:
-              "@backend": '{ "Tag" => untyped }'
-              "@default_proc": nil
-          "@relation_delegate_cache":
-            record:
-              singleton(::Example109::Relation): singleton(::Example109::Article::Example109_Relation)
-              singleton(::Example109::Associations::CollectionProxy): singleton(::Example109::Article::Example109_Associations_CollectionProxy)
-    ? '(singleton(::Example109::Comment), ::Example109::Associations::HasManyAssociation,
-      **{  }) on singleton(::Example109::Associations::CollectionProxy) with {::Example109::Article{@_type_candidates_cache:
+    ? '(singleton(::Example109::Base), ::Example109::Associations::HasManyAssociation{@reflection:
+      ::Example109::Reflection::HasManyReflection{@active_record: singleton(::Example109::Post),
+      @association_foreign_key: nil, @association_primary_key: nil, @counter_cache_column:
+      nil, @foreign_key: nil, @inverse_of: nil, @inverse_which_updates_counter_cache:
+      nil, @inverse_which_updates_counter_cache_defined: false, @join_table: nil,
+      @name: :comments, @options: {  }}}) with {::Example109::Article{@_type_candidates_cache:
       ::Concurrent::Map[untyped, untyped]{@backend: {  }, @default_proc: nil}, @relation_delegate_cache:
       { singleton(::Example109::Associations::CollectionProxy) => singleton(::Example109::Article::Example109_Associations_CollectionProxy),
       singleton(::Example109::Relation) => singleton(::Example109::Article::Example109_Relation)
@@ -123188,8 +123227,13 @@ exits:
             record:
               singleton(::Example109::Relation): singleton(::Example109::Article::Example109_Relation)
               singleton(::Example109::Associations::CollectionProxy): singleton(::Example109::Article::Example109_Associations_CollectionProxy)
-    ? '(singleton(::Example109::Comment), ::Example109::Associations::HasManyAssociation,
-      **{  }) with {::Example109::Article{@_type_candidates_cache: ::Concurrent::Map[untyped,
+    ? '(singleton(::Example109::Comment), ::Example109::Associations::HasManyAssociation{@reflection:
+      ::Example109::Reflection::HasManyReflection{@active_record: singleton(::Example109::Post),
+      @association_foreign_key: nil, @association_primary_key: nil, @counter_cache_column:
+      nil, @foreign_key: nil, @inverse_of: nil, @inverse_which_updates_counter_cache:
+      nil, @inverse_which_updates_counter_cache_defined: false, @join_table: nil,
+      @name: :comments, @options: {  }}}, **{  }) on singleton(::Example109::Associations::CollectionProxy)
+      with {::Example109::Article{@_type_candidates_cache: ::Concurrent::Map[untyped,
       untyped]{@backend: {  }, @default_proc: nil}, @relation_delegate_cache: { singleton(::Example109::Associations::CollectionProxy)
       => singleton(::Example109::Article::Example109_Associations_CollectionProxy),
       singleton(::Example109::Relation) => singleton(::Example109::Article::Example109_Relation)
@@ -123207,7 +123251,12 @@ exits:
       }}}'
     : ivars: {}
       classes:
-        "::Example109::Comment": {}
+        "::Example109::Comment":
+          "@generated_relation_methods": nil
+          "@relation_delegate_cache":
+            record:
+              singleton(::Example109::Relation): singleton(::Example109::Comment::Example109_Relation)
+              singleton(::Example109::Associations::CollectionProxy): singleton(::Example109::Comment::Example109_Associations_CollectionProxy)
         "::Example109::Post":
           "@_type_candidates_cache":
             class: "::Concurrent::Map[untyped, untyped]"
@@ -123239,8 +123288,12 @@ exits:
             record:
               singleton(::Example109::Relation): singleton(::Example109::Article::Example109_Relation)
               singleton(::Example109::Associations::CollectionProxy): singleton(::Example109::Article::Example109_Associations_CollectionProxy)
-    ? '(singleton(::Example109::Comment), ::Example109::Associations::HasManyAssociation{},
-      **{  }) on singleton(::Example109::Associations::CollectionProxy) with {::Example109::Article{@_type_candidates_cache:
+    ? '(singleton(::Example109::Comment), ::Example109::Associations::HasManyAssociation{@reflection:
+      ::Example109::Reflection::HasManyReflection{@active_record: singleton(::Example109::Post),
+      @association_foreign_key: nil, @association_primary_key: nil, @counter_cache_column:
+      nil, @foreign_key: nil, @inverse_of: nil, @inverse_which_updates_counter_cache:
+      nil, @inverse_which_updates_counter_cache_defined: false, @join_table: nil,
+      @name: :comments, @options: {  }}}, **{  }) with {::Example109::Article{@_type_candidates_cache:
       ::Concurrent::Map[untyped, untyped]{@backend: {  }, @default_proc: nil}, @relation_delegate_cache:
       { singleton(::Example109::Associations::CollectionProxy) => singleton(::Example109::Article::Example109_Associations_CollectionProxy),
       singleton(::Example109::Relation) => singleton(::Example109::Article::Example109_Relation)
@@ -123258,62 +123311,6 @@ exits:
       }}}'
     : ivars: {}
       classes:
-        "::Example109::Comment":
-          "@generated_relation_methods": nil
-          "@relation_delegate_cache":
-            record:
-              singleton(::Example109::Relation): singleton(::Example109::Comment::Example109_Relation)
-              singleton(::Example109::Associations::CollectionProxy): singleton(::Example109::Comment::Example109_Associations_CollectionProxy)
-        "::Example109::Post":
-          "@_type_candidates_cache":
-            class: "::Concurrent::Map[untyped, untyped]"
-            ivars:
-              "@backend": '{ "Comment" => ::String }'
-              "@default_proc": nil
-          "@relation_delegate_cache":
-            record:
-              singleton(::Example109::Relation): singleton(::Example109::Post::Example109_Relation)
-              singleton(::Example109::Associations::CollectionProxy): singleton(::Example109::Post::Example109_Associations_CollectionProxy)
-        "::Example109::Tag":
-          "@_type_candidates_cache":
-            class: "::Concurrent::Map[untyped, untyped]"
-            ivars:
-              "@backend": "{  }"
-              "@default_proc": nil
-          "@generated_relation_methods": nil
-          "@relation_delegate_cache":
-            record:
-              singleton(::Example109::Relation): singleton(::Example109::Tag::Example109_Relation)
-              singleton(::Example109::Associations::CollectionProxy): singleton(::Example109::Tag::Example109_Associations_CollectionProxy)
-        "::Example109::Article":
-          "@_type_candidates_cache":
-            class: "::Concurrent::Map[untyped, untyped]"
-            ivars:
-              "@backend": "{  }"
-              "@default_proc": nil
-          "@relation_delegate_cache":
-            record:
-              singleton(::Example109::Relation): singleton(::Example109::Article::Example109_Relation)
-              singleton(::Example109::Associations::CollectionProxy): singleton(::Example109::Article::Example109_Associations_CollectionProxy)
-    ? '(singleton(::Example109::Comment), ::Example109::Associations::HasManyAssociation{},
-      **{  }) with {::Example109::Article{@_type_candidates_cache: ::Concurrent::Map[untyped,
-      untyped]{@backend: {  }, @default_proc: nil}, @relation_delegate_cache: { singleton(::Example109::Associations::CollectionProxy)
-      => singleton(::Example109::Article::Example109_Associations_CollectionProxy),
-      singleton(::Example109::Relation) => singleton(::Example109::Article::Example109_Relation)
-      }}, ::Example109::Comment{@generated_relation_methods: nil, @relation_delegate_cache:
-      { singleton(::Example109::Associations::CollectionProxy) => singleton(::Example109::Comment::Example109_Associations_CollectionProxy),
-      singleton(::Example109::Relation) => singleton(::Example109::Comment::Example109_Relation)
-      }}, ::Example109::Post{@_type_candidates_cache: ::Concurrent::Map[untyped, untyped]{@backend:
-      { "Comment" => ::String }, @default_proc: nil}, @relation_delegate_cache: {
-      singleton(::Example109::Associations::CollectionProxy) => singleton(::Example109::Post::Example109_Associations_CollectionProxy),
-      singleton(::Example109::Relation) => singleton(::Example109::Post::Example109_Relation)
-      }}, ::Example109::Tag{@_type_candidates_cache: ::Concurrent::Map[untyped, untyped]{@backend:
-      {  }, @default_proc: nil}, @generated_relation_methods: nil, @relation_delegate_cache:
-      { singleton(::Example109::Associations::CollectionProxy) => singleton(::Example109::Tag::Example109_Associations_CollectionProxy),
-      singleton(::Example109::Relation) => singleton(::Example109::Tag::Example109_Relation)
-      }}}'
-    : ivars: {}
-      classes:
         "::Example109::Comment": {}
         "::Example109::Post":
           "@_type_candidates_cache":
@@ -123346,11 +123343,15 @@ exits:
             record:
               singleton(::Example109::Relation): singleton(::Example109::Article::Example109_Relation)
               singleton(::Example109::Associations::CollectionProxy): singleton(::Example109::Article::Example109_Associations_CollectionProxy)
-    ? '(singleton(::Example109::Tag), ::Example109::Associations::HasManyAssociation,
-      **{  }) on singleton(::Example109::Associations::CollectionProxy) with {::Example109::Article{@_type_candidates_cache:
-      ::Concurrent::Map[untyped, untyped]{@backend: { "Tag" => ::String }, @default_proc:
-      nil}, @relation_delegate_cache: { singleton(::Example109::Associations::CollectionProxy)
-      => singleton(::Example109::Article::Example109_Associations_CollectionProxy),
+    ? '(singleton(::Example109::Tag), ::Example109::Associations::HasManyAssociation{@reflection:
+      ::Example109::Reflection::HasManyReflection{@active_record: singleton(::Example109::Article),
+      @association_foreign_key: nil, @association_primary_key: nil, @counter_cache_column:
+      nil, @foreign_key: nil, @inverse_of: nil, @inverse_which_updates_counter_cache:
+      nil, @inverse_which_updates_counter_cache_defined: false, @join_table: nil,
+      @name: :tags, @options: {  }}}, **{  }) on singleton(::Example109::Associations::CollectionProxy)
+      with {::Example109::Article{@_type_candidates_cache: ::Concurrent::Map[untyped,
+      untyped]{@backend: { "Tag" => ::String }, @default_proc: nil}, @relation_delegate_cache:
+      { singleton(::Example109::Associations::CollectionProxy) => singleton(::Example109::Article::Example109_Associations_CollectionProxy),
       singleton(::Example109::Relation) => singleton(::Example109::Article::Example109_Relation)
       }}, ::Example109::Comment{@_type_candidates_cache: ::Concurrent::Map[untyped,
       untyped]{@backend: {  }, @default_proc: nil}, @generated_relation_methods: nil,
@@ -123403,118 +123404,15 @@ exits:
             record:
               singleton(::Example109::Relation): singleton(::Example109::Article::Example109_Relation)
               singleton(::Example109::Associations::CollectionProxy): singleton(::Example109::Article::Example109_Associations_CollectionProxy)
-    ? '(singleton(::Example109::Tag), ::Example109::Associations::HasManyAssociation,
-      **{  }) with {::Example109::Article{@_type_candidates_cache: ::Concurrent::Map[untyped,
-      untyped]{@backend: { "Tag" => ::String }, @default_proc: nil}, @relation_delegate_cache:
-      { singleton(::Example109::Associations::CollectionProxy) => singleton(::Example109::Article::Example109_Associations_CollectionProxy),
-      singleton(::Example109::Relation) => singleton(::Example109::Article::Example109_Relation)
-      }}, ::Example109::Comment{@_type_candidates_cache: ::Concurrent::Map[untyped,
-      untyped]{@backend: {  }, @default_proc: nil}, @generated_relation_methods: nil,
-      @relation_delegate_cache: { singleton(::Example109::Associations::CollectionProxy)
-      => singleton(::Example109::Comment::Example109_Associations_CollectionProxy),
-      singleton(::Example109::Relation) => singleton(::Example109::Comment::Example109_Relation)
-      }}, ::Example109::Post{@_type_candidates_cache: ::Concurrent::Map[untyped, untyped]{@backend:
-      {  }, @default_proc: nil}, @relation_delegate_cache: { singleton(::Example109::Associations::CollectionProxy)
-      => singleton(::Example109::Post::Example109_Associations_CollectionProxy), singleton(::Example109::Relation)
-      => singleton(::Example109::Post::Example109_Relation) }}, ::Example109::Tag{@generated_relation_methods:
-      nil, @relation_delegate_cache: { singleton(::Example109::Associations::CollectionProxy)
-      => singleton(::Example109::Tag::Example109_Associations_CollectionProxy), singleton(::Example109::Relation)
-      => singleton(::Example109::Tag::Example109_Relation) }}}'
-    : ivars: {}
-      classes:
-        "::Example109::Comment":
-          "@_type_candidates_cache":
-            class: "::Concurrent::Map[untyped, untyped]"
-            ivars:
-              "@backend": "{  }"
-              "@default_proc": nil
-          "@generated_relation_methods": nil
-          "@relation_delegate_cache":
-            record:
-              singleton(::Example109::Relation): singleton(::Example109::Comment::Example109_Relation)
-              singleton(::Example109::Associations::CollectionProxy): singleton(::Example109::Comment::Example109_Associations_CollectionProxy)
-        "::Example109::Post":
-          "@_type_candidates_cache":
-            class: "::Concurrent::Map[untyped, untyped]"
-            ivars:
-              "@backend": "{  }"
-              "@default_proc": nil
-          "@relation_delegate_cache":
-            record:
-              singleton(::Example109::Relation): singleton(::Example109::Post::Example109_Relation)
-              singleton(::Example109::Associations::CollectionProxy): singleton(::Example109::Post::Example109_Associations_CollectionProxy)
-        "::Example109::Tag": {}
-        "::Example109::Article":
-          "@_type_candidates_cache":
-            class: "::Concurrent::Map[untyped, untyped]"
-            ivars:
-              "@backend": '{ "Tag" => ::String }'
-              "@default_proc": nil
-          "@relation_delegate_cache":
-            record:
-              singleton(::Example109::Relation): singleton(::Example109::Article::Example109_Relation)
-              singleton(::Example109::Associations::CollectionProxy): singleton(::Example109::Article::Example109_Associations_CollectionProxy)
-    ? '(singleton(::Example109::Tag), ::Example109::Associations::HasManyAssociation{},
-      **{  }) on singleton(::Example109::Associations::CollectionProxy) with {::Example109::Article{@_type_candidates_cache:
+    ? '(singleton(::Example109::Tag), ::Example109::Associations::HasManyAssociation{@reflection:
+      ::Example109::Reflection::HasManyReflection{@active_record: singleton(::Example109::Article),
+      @association_foreign_key: nil, @association_primary_key: nil, @counter_cache_column:
+      nil, @foreign_key: nil, @inverse_of: nil, @inverse_which_updates_counter_cache:
+      nil, @inverse_which_updates_counter_cache_defined: false, @join_table: nil,
+      @name: :tags, @options: {  }}}, **{  }) with {::Example109::Article{@_type_candidates_cache:
       ::Concurrent::Map[untyped, untyped]{@backend: { "Tag" => ::String }, @default_proc:
       nil}, @relation_delegate_cache: { singleton(::Example109::Associations::CollectionProxy)
       => singleton(::Example109::Article::Example109_Associations_CollectionProxy),
-      singleton(::Example109::Relation) => singleton(::Example109::Article::Example109_Relation)
-      }}, ::Example109::Comment{@_type_candidates_cache: ::Concurrent::Map[untyped,
-      untyped]{@backend: {  }, @default_proc: nil}, @generated_relation_methods: nil,
-      @relation_delegate_cache: { singleton(::Example109::Associations::CollectionProxy)
-      => singleton(::Example109::Comment::Example109_Associations_CollectionProxy),
-      singleton(::Example109::Relation) => singleton(::Example109::Comment::Example109_Relation)
-      }}, ::Example109::Post{@_type_candidates_cache: ::Concurrent::Map[untyped, untyped]{@backend:
-      {  }, @default_proc: nil}, @relation_delegate_cache: { singleton(::Example109::Associations::CollectionProxy)
-      => singleton(::Example109::Post::Example109_Associations_CollectionProxy), singleton(::Example109::Relation)
-      => singleton(::Example109::Post::Example109_Relation) }}, ::Example109::Tag{@generated_relation_methods:
-      nil, @relation_delegate_cache: { singleton(::Example109::Associations::CollectionProxy)
-      => singleton(::Example109::Tag::Example109_Associations_CollectionProxy), singleton(::Example109::Relation)
-      => singleton(::Example109::Tag::Example109_Relation) }}}'
-    : ivars: {}
-      classes:
-        "::Example109::Comment":
-          "@_type_candidates_cache":
-            class: "::Concurrent::Map[untyped, untyped]"
-            ivars:
-              "@backend": "{  }"
-              "@default_proc": nil
-          "@generated_relation_methods": nil
-          "@relation_delegate_cache":
-            record:
-              singleton(::Example109::Relation): singleton(::Example109::Comment::Example109_Relation)
-              singleton(::Example109::Associations::CollectionProxy): singleton(::Example109::Comment::Example109_Associations_CollectionProxy)
-        "::Example109::Post":
-          "@_type_candidates_cache":
-            class: "::Concurrent::Map[untyped, untyped]"
-            ivars:
-              "@backend": "{  }"
-              "@default_proc": nil
-          "@relation_delegate_cache":
-            record:
-              singleton(::Example109::Relation): singleton(::Example109::Post::Example109_Relation)
-              singleton(::Example109::Associations::CollectionProxy): singleton(::Example109::Post::Example109_Associations_CollectionProxy)
-        "::Example109::Tag":
-          "@generated_relation_methods": nil
-          "@relation_delegate_cache":
-            record:
-              singleton(::Example109::Relation): singleton(::Example109::Tag::Example109_Relation)
-              singleton(::Example109::Associations::CollectionProxy): singleton(::Example109::Tag::Example109_Associations_CollectionProxy)
-        "::Example109::Article":
-          "@_type_candidates_cache":
-            class: "::Concurrent::Map[untyped, untyped]"
-            ivars:
-              "@backend": '{ "Tag" => ::String }'
-              "@default_proc": nil
-          "@relation_delegate_cache":
-            record:
-              singleton(::Example109::Relation): singleton(::Example109::Article::Example109_Relation)
-              singleton(::Example109::Associations::CollectionProxy): singleton(::Example109::Article::Example109_Associations_CollectionProxy)
-    ? '(singleton(::Example109::Tag), ::Example109::Associations::HasManyAssociation{},
-      **{  }) with {::Example109::Article{@_type_candidates_cache: ::Concurrent::Map[untyped,
-      untyped]{@backend: { "Tag" => ::String }, @default_proc: nil}, @relation_delegate_cache:
-      { singleton(::Example109::Associations::CollectionProxy) => singleton(::Example109::Article::Example109_Associations_CollectionProxy),
       singleton(::Example109::Relation) => singleton(::Example109::Article::Example109_Relation)
       }}, ::Example109::Comment{@_type_candidates_cache: ::Concurrent::Map[untyped,
       untyped]{@backend: {  }, @default_proc: nil}, @generated_relation_methods: nil,
@@ -145935,35 +145833,35 @@ exits:
           "@generated_relation_methods": nil
         "::Example109::Tag":
           "@generated_relation_methods": nil
-    ? "(singleton(::Example109::Comment)) with {@association: ::Example109::Associations::HasManyAssociation{},
-      ::Example109::Comment{@generated_relation_methods: nil, @relation_delegate_cache:
-      { singleton(::Example109::Associations::CollectionProxy) => singleton(::Example109::Comment::Example109_Associations_CollectionProxy),
-      singleton(::Example109::Relation) => singleton(::Example109::Comment::Example109_Relation)
-      }}}"
-    : ivars:
-        "@model": singleton(::Example109::Comment)
-        "@association":
-          class: "::Example109::Associations::HasManyAssociation"
-          ivars: {}
-      classes:
-        "::Example109::Comment":
-          "@generated_relation_methods": nil
-          "@relation_delegate_cache":
-            record:
-              singleton(::Example109::Relation): singleton(::Example109::Comment::Example109_Relation)
-              singleton(::Example109::Associations::CollectionProxy): singleton(::Example109::Comment::Example109_Associations_CollectionProxy)
-    ? "(singleton(::Example109::Comment)) with {@association: ::Example109::Associations::HasManyAssociation{},
-      @loaded: nil, @model: nil, @values: nil, ::Example109::Comment{@generated_relation_methods:
+    ? "(singleton(::Example109::Comment)) with {@association: ::Example109::Associations::HasManyAssociation{@reflection:
+      ::Example109::Reflection::HasManyReflection{@active_record: singleton(::Example109::Post),
+      @association_foreign_key: nil, @association_primary_key: nil, @counter_cache_column:
+      nil, @foreign_key: nil, @inverse_of: nil, @inverse_which_updates_counter_cache:
+      nil, @inverse_which_updates_counter_cache_defined: false, @join_table: nil,
+      @name: :comments, @options: {  }}}, ::Example109::Comment{@generated_relation_methods:
       nil, @relation_delegate_cache: { singleton(::Example109::Associations::CollectionProxy)
       => singleton(::Example109::Comment::Example109_Associations_CollectionProxy),
       singleton(::Example109::Relation) => singleton(::Example109::Comment::Example109_Relation)
       }}}"
     : ivars:
         "@model": singleton(::Example109::Comment)
-        "@loaded": 'false'
         "@association":
           class: "::Example109::Associations::HasManyAssociation"
-          ivars: {}
+          ivars:
+            "@reflection":
+              class: "::Example109::Reflection::HasManyReflection"
+              ivars:
+                "@active_record": singleton(::Example109::Post)
+                "@association_foreign_key": nil
+                "@association_primary_key": nil
+                "@counter_cache_column": nil
+                "@foreign_key": nil
+                "@inverse_of": nil
+                "@inverse_which_updates_counter_cache": nil
+                "@inverse_which_updates_counter_cache_defined": 'false'
+                "@join_table": nil
+                "@name": ":comments"
+                "@options": "{  }"
       classes:
         "::Example109::Comment":
           "@generated_relation_methods": nil
@@ -145971,14 +145869,36 @@ exits:
             record:
               singleton(::Example109::Relation): singleton(::Example109::Comment::Example109_Relation)
               singleton(::Example109::Associations::CollectionProxy): singleton(::Example109::Comment::Example109_Associations_CollectionProxy)
-    ? "(singleton(::Example109::Comment)) with {@loaded: nil, @model: nil, @values:
-      nil, ::Example109::Comment{@generated_relation_methods: nil, @relation_delegate_cache:
+    ? "(singleton(::Example109::Comment)) with {@association: ::Example109::Associations::HasManyAssociation{@reflection:
+      ::Example109::Reflection::HasManyReflection{@active_record: singleton(::Example109::Post),
+      @association_foreign_key: nil, @association_primary_key: nil, @counter_cache_column:
+      nil, @foreign_key: nil, @inverse_of: nil, @inverse_which_updates_counter_cache:
+      nil, @inverse_which_updates_counter_cache_defined: false, @join_table: nil,
+      @name: :comments, @options: {  }}}, @loaded: nil, @model: nil, @values: nil,
+      ::Example109::Comment{@generated_relation_methods: nil, @relation_delegate_cache:
       { singleton(::Example109::Associations::CollectionProxy) => singleton(::Example109::Comment::Example109_Associations_CollectionProxy),
       singleton(::Example109::Relation) => singleton(::Example109::Comment::Example109_Relation)
       }}}"
     : ivars:
         "@model": singleton(::Example109::Comment)
         "@loaded": 'false'
+        "@association":
+          class: "::Example109::Associations::HasManyAssociation"
+          ivars:
+            "@reflection":
+              class: "::Example109::Reflection::HasManyReflection"
+              ivars:
+                "@active_record": singleton(::Example109::Post)
+                "@association_foreign_key": nil
+                "@association_primary_key": nil
+                "@counter_cache_column": nil
+                "@foreign_key": nil
+                "@inverse_of": nil
+                "@inverse_which_updates_counter_cache": nil
+                "@inverse_which_updates_counter_cache_defined": 'false'
+                "@join_table": nil
+                "@name": ":comments"
+                "@options": "{  }"
       classes:
         "::Example109::Comment":
           "@generated_relation_methods": nil
@@ -145986,16 +145906,34 @@ exits:
             record:
               singleton(::Example109::Relation): singleton(::Example109::Comment::Example109_Relation)
               singleton(::Example109::Associations::CollectionProxy): singleton(::Example109::Comment::Example109_Associations_CollectionProxy)
-    ? "(singleton(::Example109::Tag)) with {@association: ::Example109::Associations::HasManyAssociation{},
-      ::Example109::Tag{@generated_relation_methods: nil, @relation_delegate_cache:
-      { singleton(::Example109::Associations::CollectionProxy) => singleton(::Example109::Tag::Example109_Associations_CollectionProxy),
-      singleton(::Example109::Relation) => singleton(::Example109::Tag::Example109_Relation)
-      }}}"
+    ? "(singleton(::Example109::Tag)) with {@association: ::Example109::Associations::HasManyAssociation{@reflection:
+      ::Example109::Reflection::HasManyReflection{@active_record: singleton(::Example109::Article),
+      @association_foreign_key: nil, @association_primary_key: nil, @counter_cache_column:
+      nil, @foreign_key: nil, @inverse_of: nil, @inverse_which_updates_counter_cache:
+      nil, @inverse_which_updates_counter_cache_defined: false, @join_table: nil,
+      @name: :tags, @options: {  }}}, ::Example109::Tag{@generated_relation_methods:
+      nil, @relation_delegate_cache: { singleton(::Example109::Associations::CollectionProxy)
+      => singleton(::Example109::Tag::Example109_Associations_CollectionProxy), singleton(::Example109::Relation)
+      => singleton(::Example109::Tag::Example109_Relation) }}}"
     : ivars:
         "@model": singleton(::Example109::Tag)
         "@association":
           class: "::Example109::Associations::HasManyAssociation"
-          ivars: {}
+          ivars:
+            "@reflection":
+              class: "::Example109::Reflection::HasManyReflection"
+              ivars:
+                "@active_record": singleton(::Example109::Article)
+                "@association_foreign_key": nil
+                "@association_primary_key": nil
+                "@counter_cache_column": nil
+                "@foreign_key": nil
+                "@inverse_of": nil
+                "@inverse_which_updates_counter_cache": nil
+                "@inverse_which_updates_counter_cache_defined": 'false'
+                "@join_table": nil
+                "@name": ":tags"
+                "@options": "{  }"
       classes:
         "::Example109::Tag":
           "@generated_relation_methods": nil
@@ -146003,8 +145941,12 @@ exits:
             record:
               singleton(::Example109::Relation): singleton(::Example109::Tag::Example109_Relation)
               singleton(::Example109::Associations::CollectionProxy): singleton(::Example109::Tag::Example109_Associations_CollectionProxy)
-    ? "(singleton(::Example109::Tag)) with {@association: ::Example109::Associations::HasManyAssociation{},
-      @loaded: nil, @model: nil, @values: nil, ::Example109::Tag{@generated_relation_methods:
+    ? "(singleton(::Example109::Tag)) with {@association: ::Example109::Associations::HasManyAssociation{@reflection:
+      ::Example109::Reflection::HasManyReflection{@active_record: singleton(::Example109::Article),
+      @association_foreign_key: nil, @association_primary_key: nil, @counter_cache_column:
+      nil, @foreign_key: nil, @inverse_of: nil, @inverse_which_updates_counter_cache:
+      nil, @inverse_which_updates_counter_cache_defined: false, @join_table: nil,
+      @name: :tags, @options: {  }}}, @loaded: nil, @model: nil, @values: nil, ::Example109::Tag{@generated_relation_methods:
       nil, @relation_delegate_cache: { singleton(::Example109::Associations::CollectionProxy)
       => singleton(::Example109::Tag::Example109_Associations_CollectionProxy), singleton(::Example109::Relation)
       => singleton(::Example109::Tag::Example109_Relation) }}}"
@@ -146013,22 +145955,21 @@ exits:
         "@loaded": 'false'
         "@association":
           class: "::Example109::Associations::HasManyAssociation"
-          ivars: {}
-      classes:
-        "::Example109::Tag":
-          "@generated_relation_methods": nil
-          "@relation_delegate_cache":
-            record:
-              singleton(::Example109::Relation): singleton(::Example109::Tag::Example109_Relation)
-              singleton(::Example109::Associations::CollectionProxy): singleton(::Example109::Tag::Example109_Associations_CollectionProxy)
-    ? "(singleton(::Example109::Tag)) with {@loaded: nil, @model: nil, @values: nil,
-      ::Example109::Tag{@generated_relation_methods: nil, @relation_delegate_cache:
-      { singleton(::Example109::Associations::CollectionProxy) => singleton(::Example109::Tag::Example109_Associations_CollectionProxy),
-      singleton(::Example109::Relation) => singleton(::Example109::Tag::Example109_Relation)
-      }}}"
-    : ivars:
-        "@model": singleton(::Example109::Tag)
-        "@loaded": 'false'
+          ivars:
+            "@reflection":
+              class: "::Example109::Reflection::HasManyReflection"
+              ivars:
+                "@active_record": singleton(::Example109::Article)
+                "@association_foreign_key": nil
+                "@association_primary_key": nil
+                "@counter_cache_column": nil
+                "@foreign_key": nil
+                "@inverse_of": nil
+                "@inverse_which_updates_counter_cache": nil
+                "@inverse_which_updates_counter_cache_defined": 'false'
+                "@join_table": nil
+                "@name": ":tags"
+                "@options": "{  }"
       classes:
         "::Example109::Tag":
           "@generated_relation_methods": nil
@@ -146707,18 +146648,184 @@ exits:
       ivars:
         "@goods": singleton(::Example128::Parcel)
   Example128::Shelf#initialize:
-    "(singleton(::Example128::Letter)) on singleton(::Example128::LetterShelf) with {@stored: nil}":
+    ? "(singleton(::Example128::Letter)) on singleton(::Example128::LetterShelf) with
+      {@keeper: ::Example128::Keeper{@goods: singleton(::Example128::Letter)}, @stored:
+      nil}"
+    : ivars:
+        "@stored": singleton(::Example128::Letter)
+        "@keeper":
+          class: "::Example128::Keeper"
+          ivars:
+            "@goods": singleton(::Example128::Letter)
+    "(singleton(::Example128::Letter)) with {@keeper: ::Example128::Keeper{@goods: singleton(::Example128::Letter)}, @stored: nil}":
       ivars:
         "@stored": singleton(::Example128::Letter)
-    "(singleton(::Example128::Letter)) with {@stored: nil}":
+        "@keeper":
+          class: "::Example128::Keeper"
+          ivars:
+            "@goods": singleton(::Example128::Letter)
+    "(singleton(::Example128::Letter)) with {@keeper: ::Example128::Keeper{@goods: singleton(::Example128::Letter)}}":
       ivars:
-        "@stored": singleton(::Example128::Letter)
-    "(singleton(::Example128::Parcel)) on singleton(::Example128::ParcelShelf) with {@stored: nil}":
+        "@keeper":
+          class: "::Example128::Keeper"
+          ivars:
+            "@goods": singleton(::Example128::Letter)
+    ? "(singleton(::Example128::Parcel)) on singleton(::Example128::ParcelShelf) with
+      {@keeper: ::Example128::Keeper{@goods: singleton(::Example128::Parcel)}, @stored:
+      nil}"
+    : ivars:
+        "@stored": singleton(::Example128::Parcel)
+        "@keeper":
+          class: "::Example128::Keeper"
+          ivars:
+            "@goods": singleton(::Example128::Parcel)
+    "(singleton(::Example128::Parcel)) with {@keeper: ::Example128::Keeper{@goods: singleton(::Example128::Parcel)}, @stored: nil}":
       ivars:
         "@stored": singleton(::Example128::Parcel)
-    "(singleton(::Example128::Parcel)) with {@stored: nil}":
+        "@keeper":
+          class: "::Example128::Keeper"
+          ivars:
+            "@goods": singleton(::Example128::Parcel)
+    "(singleton(::Example128::Parcel)) with {@keeper: ::Example128::Keeper{@goods: singleton(::Example128::Parcel)}}":
       ivars:
-        "@stored": singleton(::Example128::Parcel)
+        "@keeper":
+          class: "::Example128::Keeper"
+          ivars:
+            "@goods": singleton(::Example128::Parcel)
+  Example129::Display#front:
+    "() with {@librarian: ::Example129::Librarian{@genre: singleton(::Example129::Comic)}}":
+      ivars:
+        "@librarian":
+          class: "::Example129::Librarian"
+          ivars:
+            "@genre": singleton(::Example129::Comic)
+    "() with {@librarian: ::Example129::Librarian{@genre: singleton(::Example129::Novel)}}":
+      ivars:
+        "@librarian":
+          class: "::Example129::Librarian"
+          ivars:
+            "@genre": singleton(::Example129::Novel)
+  Example129::Display#mood:
+    "() with {@librarian: ::Example129::Librarian{@genre: singleton(::Example129::Novel)}}":
+      ivars:
+        "@librarian":
+          class: "::Example129::Librarian"
+          ivars:
+            "@genre": singleton(::Example129::Novel)
+  Example129::Display#volumes:
+    "() with {@librarian: ::Example129::Librarian{@genre: singleton(::Example129::Comic)}}":
+      ivars:
+        "@librarian":
+          class: "::Example129::Librarian"
+          ivars:
+            "@genre": singleton(::Example129::Comic)
+    "() with {@librarian: ::Example129::Librarian{@genre: singleton(::Example129::Novel)}}":
+      ivars:
+        "@librarian":
+          class: "::Example129::Librarian"
+          ivars:
+            "@genre": singleton(::Example129::Novel)
+  Example129::Librarian#display:
+    ? "() with {@display: ::Example129::Display{@librarian: ::Example129::Librarian{@genre:
+      singleton(::Example129::Novel)}}, @genre: singleton(::Example129::Novel), @mood:
+      :rushed}"
+    : ivars:
+        "@display":
+          class: "::Example129::Display"
+          ivars:
+            "@librarian":
+              class: "::Example129::Librarian"
+              ivars:
+                "@genre": singleton(::Example129::Novel)
+        "@genre": singleton(::Example129::Novel)
+        "@mood": ":rushed"
+    "() with {@display: nil, @genre: singleton(::Example129::Novel), @mood: :calm}":
+      ivars:
+        "@display":
+          class: "::Example129::Display"
+          ivars:
+            "@librarian":
+              class: "::Example129::Librarian"
+              ivars:
+                "@genre": singleton(::Example129::Novel)
+        "@genre": singleton(::Example129::Novel)
+        "@mood": ":calm"
+    "() with {@genre: singleton(::Example129::Comic)}":
+      ivars:
+        "@display":
+          class: "::Example129::Display"
+          ivars:
+            "@librarian":
+              class: "::Example129::Librarian"
+              ivars:
+                "@genre": singleton(::Example129::Comic)
+        "@mood": ":rushed"
+        "@genre": singleton(::Example129::Comic)
+    "() with {@genre: singleton(::Example129::Novel), @mood: :rushed}":
+      ivars:
+        "@display":
+          class: "::Example129::Display"
+          ivars:
+            "@librarian":
+              class: "::Example129::Librarian"
+              ivars:
+                "@genre": singleton(::Example129::Novel)
+        "@mood": ":rushed"
+        "@genre": singleton(::Example129::Novel)
+    "() with {@genre: singleton(::Example129::Novel)}":
+      ivars:
+        "@display":
+          class: "::Example129::Display"
+          ivars:
+            "@librarian":
+              class: "::Example129::Librarian"
+              ivars:
+                "@genre": singleton(::Example129::Novel)
+        "@mood": ":rushed"
+        "@genre": singleton(::Example129::Novel)
+  Example129::Librarian#fetch_volumes:
+    "() with {@genre: singleton(::Example129::Comic)}":
+      ivars:
+        "@genre": singleton(::Example129::Comic)
+    "() with {@genre: singleton(::Example129::Novel)}":
+      ivars:
+        "@genre": singleton(::Example129::Novel)
+  Example129::Librarian#hurry:
+    ? "() with {@display: ::Example129::Display{@librarian: ::Example129::Librarian{@genre:
+      singleton(::Example129::Novel)}}, @genre: singleton(::Example129::Novel), @mood:
+      :calm}"
+    : ivars:
+        "@display":
+          class: "::Example129::Display"
+          ivars:
+            "@librarian":
+              class: "::Example129::Librarian"
+              ivars:
+                "@genre": singleton(::Example129::Novel)
+        "@genre": singleton(::Example129::Novel)
+        "@mood": ":rushed"
+    "() with {@genre: singleton(::Example129::Novel), @mood: :calm}":
+      ivars:
+        "@display":
+          class: "::Example129::Display"
+          ivars:
+            "@librarian":
+              class: "::Example129::Librarian"
+              ivars:
+                "@genre": singleton(::Example129::Novel)
+        "@genre": singleton(::Example129::Novel)
+        "@mood": ":rushed"
+    "() with {@genre: singleton(::Example129::Novel)}":
+      ivars:
+        "@display":
+          class: "::Example129::Display"
+          ivars:
+            "@librarian":
+              class: "::Example129::Librarian"
+              ivars:
+                "@genre": singleton(::Example129::Novel)
+        "@mood": ":rushed"
+        "@genre": singleton(::Example129::Novel)
   Example13::Guarded#act_block_halt:
     "() with {::Thread{@__rbs_infer__main: nil}}":
       ivars: {}
@@ -181271,6 +181378,180 @@ entering:
     "::Thread":
       "@__rbs_infer__main": nil
   "/home/felipefelix/workspaces/wt713/rbs_infer/spec/dummy/app/models/example128.rb":
+    "::ActiveSupport::Inflector::Inflections":
+      "@__instance__":
+        class: "::Concurrent::Map[untyped, untyped]"
+        ivars:
+          "@backend":
+            record:
+              ":en":
+                class: "::ActiveSupport::Inflector::Inflections"
+                ivars:
+                  "@acronyms": "{  }"
+                  "@humans": "[]"
+                  "@plurals": '[[::Regexp, "\\1ombies"], [::Regexp, "\\1ombies"],
+                    [::Regexp, "\\1oves"], [::Regexp, "\\1oves"], [::Regexp, "\\1exes"],
+                    [::Regexp, "\\1exes"], [::Regexp, "\\1hildren"], [::Regexp, "\\1hildren"],
+                    [::Regexp, "\\1en"], [::Regexp, "\\1en"], [::Regexp, "\\1eople"],
+                    [::Regexp, "\\1eople"], [::Regexp, "\\1zes"], [::Regexp, "\\1"],
+                    [::Regexp, "\\1en"], [::Regexp, "\\1ice"], [::Regexp, "\\1ice"],
+                    [::Regexp, "\\1ices"], [::Regexp, "\\1es"], [::Regexp, "\\1ies"],
+                    [::Regexp, "\\1s"], [::Regexp, "\\1\\2ves"], [::Regexp, "ses"],
+                    [::Regexp, "\\1a"], [::Regexp, "\\1a"], [::Regexp, "\\1oes"],
+                    [::Regexp, "\\1ses"], [::Regexp, "\\1es"], [::Regexp, "\\1i"],
+                    [::Regexp, "\\1i"], [::Regexp, "\\1es"], [::Regexp, "s"], [::Regexp,
+                    "s"]]'
+                  "@singulars": '[[::Regexp, "\\1ombie"], [::Regexp, "\\1ombie"],
+                    [::Regexp, "\\1ove"], [::Regexp, "\\1ove"], [::Regexp, "\\1ex"],
+                    [::Regexp, "\\1ex"], [::Regexp, "\\1hild"], [::Regexp, "\\1hild"],
+                    [::Regexp, "\\1an"], [::Regexp, "\\1an"], [::Regexp, "\\1erson"],
+                    [::Regexp, "\\1erson"], [::Regexp, "\\1"], [::Regexp, "\\1"],
+                    [::Regexp, "\\1ix"], [::Regexp, "\\1ex"], [::Regexp, "\\1"], [::Regexp,
+                    "\\1"], [::Regexp, "\\1us"], [::Regexp, "\\1xis"], [::Regexp,
+                    "\\1is"], [::Regexp, "\\1"], [::Regexp, "\\1"], [::Regexp, "\\1"],
+                    [::Regexp, "\\1ouse"], [::Regexp, "\\1"], [::Regexp, "\\1ovie"],
+                    [::Regexp, "\\1eries"], [::Regexp, "\\1y"], [::Regexp, "\\1f"],
+                    [::Regexp, "\\1"], [::Regexp, "\\1"], [::Regexp, "\\1fe"], [::Regexp,
+                    "\\1sis"], [::Regexp, "\\1sis"], [::Regexp, "\\1um"], [::Regexp,
+                    "\\1ews"], [::Regexp, "\\1"], [::Regexp, ""]]'
+                  "@uncountables":
+                    class: "::ActiveSupport::Inflector::Inflections::Uncountables[untyped]"
+                    ivars:
+                      "@regex_array": "[::Regexp, ::Regexp, ::Regexp, ::Regexp, ::Regexp,
+                        ::Regexp, ::Regexp, ::Regexp, ::Regexp, ::Regexp]"
+          "@default_proc": nil
+    "::Example100::Article":
+      "@association_reflections":
+        record:
+          ":tags":
+            class: "::Example100::Reflection"
+            ivars:
+              "@options": "{ ?:autosave => untyped, :through => :taggings }"
+          ":comments":
+            class: "::Example100::Reflection"
+            ivars:
+              "@options": "{ ?:autosave => untyped }"
+    "::Example100::Base":
+      "@association_reflections": nil
+    "::Example102::Inflector":
+      "@locale_rule_sets":
+        record:
+          ":en":
+            class: "::Example102::Rules"
+            ivars:
+              "@singulars": '[[::Regexp, "y"], [::Regexp, ""]]'
+    "::Example102::Locales":
+      "@fallback_chains": nil
+    "::Example104":
+      "@rules_by_locale":
+        class: "::Concurrent::Map[untyped, untyped]"
+        ivars:
+          "@backend":
+            record:
+              ":en":
+                class: "::Example104::Rules"
+                ivars:
+                  "@singulars": '[[::Regexp, "y"], [::Regexp, ""]]'
+          "@default_proc": nil
+    "::Example108::Settings":
+      "@generated_readers": nil
+    "::Example109::Article":
+      "@_type_candidates_cache":
+        class: "::Concurrent::Map[untyped, untyped]"
+        ivars:
+          "@backend": "{  }"
+          "@default_proc": nil
+      "@relation_delegate_cache":
+        record:
+          singleton(::Example109::Relation): singleton(::Example109::Article::Example109_Relation)
+          singleton(::Example109::Associations::CollectionProxy): singleton(::Example109::Article::Example109_Associations_CollectionProxy)
+    "::Example109::Comment":
+      "@_type_candidates_cache":
+        class: "::Concurrent::Map[untyped, untyped]"
+        ivars:
+          "@backend": "{  }"
+          "@default_proc": nil
+      "@generated_relation_methods": nil
+      "@relation_delegate_cache":
+        record:
+          singleton(::Example109::Relation): singleton(::Example109::Comment::Example109_Relation)
+          singleton(::Example109::Associations::CollectionProxy): singleton(::Example109::Comment::Example109_Associations_CollectionProxy)
+    "::Example109::Post":
+      "@_type_candidates_cache":
+        class: "::Concurrent::Map[untyped, untyped]"
+        ivars:
+          "@backend": "{  }"
+          "@default_proc": nil
+      "@relation_delegate_cache":
+        record:
+          singleton(::Example109::Relation): singleton(::Example109::Post::Example109_Relation)
+          singleton(::Example109::Associations::CollectionProxy): singleton(::Example109::Post::Example109_Associations_CollectionProxy)
+    "::Example109::Tag":
+      "@_type_candidates_cache":
+        class: "::Concurrent::Map[untyped, untyped]"
+        ivars:
+          "@backend": "{  }"
+          "@default_proc": nil
+      "@generated_relation_methods": nil
+      "@relation_delegate_cache":
+        record:
+          singleton(::Example109::Relation): singleton(::Example109::Tag::Example109_Relation)
+          singleton(::Example109::Associations::CollectionProxy): singleton(::Example109::Tag::Example109_Associations_CollectionProxy)
+    "::Example116Child":
+      "@example116_labels":
+        class: "::Example116"
+        ivars:
+          "@backend":
+            class: "::Hash[untyped, untyped]"
+            ivars:
+              "@__rbs_infer__default_proc":
+                proc: "^(instance, ::Hash::_Key) -> V"
+                block: "{ |_hash, key| key.to_s }"
+            contents: "{  }"
+    "::Example117::Catalog":
+      "@lookups": "{  }"
+    "::Example118::Catalog":
+      "@lookups": "{  }"
+    "::Example121::Catalog":
+      "@lookups": "{  }"
+    "::Example123::Catalog":
+      "@lookups": "{  }"
+    "::Example126::Post":
+      "@types": "{  }"
+    "::Example13::Registry":
+      "@registry_instance": nil
+    "::Example85":
+      "@rules":
+        class: "::Example85::Rules"
+        ivars:
+          "@singulars": '[[::Regexp, "y"], [::Regexp, ""]]'
+    "::Example88::Inflector":
+      "@rules":
+        class: "::Example88::Rules"
+        ivars:
+          "@singulars": '[[::Regexp, "y"], [::Regexp, ""]]'
+    "::Example89::Base":
+      "@generated_methods": nil
+    "::Example90::Base":
+      "@generated_association_methods": nil
+    "::Example91::Base":
+      "@generated_association_methods": nil
+    "::Example92::Inflector":
+      "@inflections": nil
+    "::Example93::Inflector":
+      "@rule_set":
+        class: "::Example93::Rules"
+        ivars:
+          "@singulars": '[[::Regexp, "y"], [::Regexp, ""]]'
+    "::Example94::Base":
+      "@registry": nil
+    "::Example94::Car":
+      "@registry": "{ :seat => ::Example94::Seat, :wheel => ::Example94::Wheel }"
+    "::Example94::Truck":
+      "@registry": "{ :door => ::Example94::Door, :seat => ::Example94::Bench }"
+    "::Thread":
+      "@__rbs_infer__main": nil
+  "/home/felipefelix/workspaces/wt713/rbs_infer/spec/dummy/app/models/example129.rb":
     "::ActiveSupport::Inflector::Inflections":
       "@__instance__":
         class: "::Concurrent::Map[untyped, untyped]"

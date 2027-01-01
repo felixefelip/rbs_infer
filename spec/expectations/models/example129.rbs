@@ -1,0 +1,50 @@
+class Example129
+  def self.novel: () -> Example129::Novel
+  def self.comic: () -> Example129::Comic
+  def self.mood_after_hurrying: () -> (:calm | Symbol)
+end
+
+class Example129
+  class Novel
+    def self.shelve: () -> Array[Example129::Novel]
+  end
+end
+
+class Example129
+  class Comic
+    def self.shelve: () -> Array[Example129::Comic]
+  end
+end
+
+class Example129
+  class Display
+    @librarian: Example129::Librarian
+
+    def initialize: (Example129::Librarian librarian) -> void
+    def front: () -> (Example129::Novel | Example129::Comic)
+    def volumes: () -> (Array[Example129::Novel] | Array[Example129::Comic])
+    def mood: () -> (:calm | Symbol)
+  end
+end
+
+class Example129
+  class Librarian
+    @genre: singleton(Example129::Novel) | singleton(Example129::Comic)
+    @display: Example129::Display?
+
+    attr_reader mood: :calm | Symbol
+
+    def initialize: ((singleton(::Example129::Novel) | singleton(::Example129::Comic)) genre) -> void
+    def display: () -> Example129::Display
+    def fetch_volumes: () -> (Array[Example129::Novel] | Array[Example129::Comic])
+    def hurry: () -> Example129::Display
+
+    class AfterHurry
+      attr_reader mood: Symbol
+    end
+
+    class AfterInitialize
+      attr_reader mood: Symbol
+    end
+  end
+end

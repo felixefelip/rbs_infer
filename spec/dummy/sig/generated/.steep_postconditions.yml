@@ -929,6 +929,38 @@ postconditions:
   effects:
     may_write:
     - "@stored"
+- class: Example129::Display
+  method: initialize
+  effects:
+    may_write:
+    - "@librarian"
+- class: Example129::Librarian
+  method: display
+  effects:
+    may_write:
+    - "@display"
+- class: Example129::Librarian
+  method: hurry
+  unconditional:
+    ivars:
+      "@mood": "::Symbol"
+    self: "::Example129::Librarian & ::Example129::Librarian::AfterHurry"
+  effects:
+    may_write:
+    - "@display"
+    - "@mood"
+- class: Example129::Librarian
+  method: initialize
+  unconditional:
+    ivars:
+      "@display": nil
+      "@mood": "::Symbol"
+    self: "::Example129::Librarian & ::Example129::Librarian::AfterInitialize"
+  effects:
+    may_write:
+    - "@display"
+    - "@genre"
+    - "@mood"
 - class: Example13
   method: run
   unconditional:
@@ -2892,6 +2924,10 @@ method_entry_facts:
   method: dispatch_name
   ivars:
     "@name": '"John Doe"'
+- class: Example129::Librarian
+  method: display
+  ivars:
+    "@mood": ":rushed"
 - class: Example13::Guarded
   method: act_block_halt
   self_methods:
