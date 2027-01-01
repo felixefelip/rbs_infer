@@ -914,6 +914,16 @@ postconditions:
   effects:
     may_write:
     - "@records"
+- class: Example128::Keeper
+  method: initialize
+  effects:
+    may_write:
+    - "@goods"
+- class: Example128::Shelf
+  method: initialize
+  effects:
+    may_write:
+    - "@stored"
 - class: Example13
   method: run
   unconditional:
