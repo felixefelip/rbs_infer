@@ -1,5 +1,5 @@
 class IncludedHook
   module Shared
-    def self.included: (Module base) -> Symbol
+    def self.included: (Module base) -> :from_shared
   end
 end

@@ -1,6 +1,6 @@
 class IncludedHook
   module Hookable
-    def self.included: (Module base) -> Symbol
+    def self.included: (Module base) -> :slot
   end
 
   module Sugared

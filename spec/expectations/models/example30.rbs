@@ -1,7 +1,7 @@
 module Example30
   class Foo
     def name: () -> "Foo"
-    def build_age: () -> Symbol
+    def build_age: () -> :age
     def call_age: () -> 35
   end
 end
