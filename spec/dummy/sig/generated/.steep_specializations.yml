@@ -19501,6 +19501,7 @@ methods:
         "@loaded": 'false'
         "@model": singleton(::Example109::Tag)
   Example109::Base#association:
+    "(:comments) on ::Example109::Post": "::Example109::Associations::HasManyAssociation"
     ? "(:comments) on ::Example109::Post with {@association_cache: {  }, ::Example109::Article{@_type_candidates_cache:
       ::Concurrent::Map[untyped, untyped]{@backend: {  }, @default_proc: nil}, @relation_delegate_cache:
       { singleton(::Example109::Associations::CollectionProxy) => singleton(::Example109::Article::Example109_Associations_CollectionProxy),
@@ -19556,6 +19557,7 @@ methods:
             "@klass": nil
             "@name": ":comments"
             "@options": "{  }"
+    "(:tags) on ::Example109::Article": "::Example109::Associations::HasManyAssociation"
     ? "(:tags) on ::Example109::Article with {@association_cache: {  }, ::Example109::Article{@_type_candidates_cache:
       ::Concurrent::Map[untyped, untyped]{@backend: {  }, @default_proc: nil}, @relation_delegate_cache:
       { singleton(::Example109::Associations::CollectionProxy) => singleton(::Example109::Article::Example109_Associations_CollectionProxy),
@@ -25675,6 +25677,31 @@ methods:
       class: "::Example126::Reflection"
       ivars:
         "@owner": singleton(::Example126::Post)
+  Example127::Listing#find_nth:
+    "(0) with {@source: singleton(::Example127::Invoice)}": "::Example127::Invoice"
+    "(0) with {@source: singleton(::Example127::Receipt)}": "::Example127::Receipt"
+  Example127::Listing#first:
+    "() with {@source: singleton(::Example127::Invoice)}": "::Example127::Invoice"
+    "() with {@source: singleton(::Example127::Receipt)}": "::Example127::Receipt"
+  Example127::Listing#records:
+    "() with {@source: singleton(::Example127::Invoice)}": "::Array[::Example127::Invoice]"
+    "() with {@source: singleton(::Example127::Receipt)}": "::Array[::Example127::Receipt]"
+  Example127::Listing.new:
+    "(singleton(::Example127::Invoice))":
+      class: "::Example127::Listing"
+      ivars:
+        "@offsets": nil
+        "@records": nil
+        "@source": singleton(::Example127::Invoice)
+    "(singleton(::Example127::Receipt))":
+      class: "::Example127::Listing"
+      ivars:
+        "@offsets": nil
+        "@records": nil
+        "@source": singleton(::Example127::Receipt)
+  Example127::Row.load_rows:
+    "(3) on singleton(::Example127::Invoice)": "::Array[::Example127::Invoice]"
+    "(3) on singleton(::Example127::Receipt)": "::Array[::Example127::Receipt]"
   Example13::Guarded#with_format:
     "() &-> true": 'true'
     ? '() &-> true with {::ActiveSupport::Inflector::Inflections{@__instance__: ::Concurrent::Map[untyped,
@@ -29095,6 +29122,9 @@ declarations:
   Example125::Catalog#lookup: ":reset"
   Example126::Base.inherited: "::Hash[untyped, untyped]"
   Example126::Base.lookup: '"Example126::Comment"'
+  Example127::Listing#find_nth: "(::Example127::Invoice | ::Example127::Receipt)"
+  Example127::Listing#records: "(::Array[::Example127::Invoice] | ::Array[::Example127::Receipt])"
+  Example127::Row.load_rows: "(::Array[::Example127::Invoice] | ::Array[::Example127::Receipt])"
   Example13::Guarded#with_format: 'true'
   Example19#record: '"denied"'
   Example20#record: '"denied"'
@@ -29547,6 +29577,9 @@ selves:
   - "::Example126::Post"
   Example126::Base.lookup:
   - singleton(::Example126::Post)
+  Example127::Row.load_rows:
+  - singleton(::Example127::Invoice)
+  - singleton(::Example127::Receipt)
   Example19#halt:
   - singleton(::Example19::Responder)
   Example19#record:
@@ -30530,6 +30563,8 @@ receivers:
   - "::ProfileFormatter"
   app/jobs/profile_formatter_job.rb:24:12:
   - singleton(::Current)
+  app/jobs/profile_formatter_job.rb:24:28:
+  - singleton(::User)
   app/jobs/profile_formatter_job.rb:25:23:
   - singleton(::ProfileFormatter)
   app/jobs/profile_formatter_job.rb:25:44:
@@ -31115,6 +31150,10 @@ receivers:
   - singleton(::Example109::Base)
   app/models/example109.rb:583:28:
   - singleton(::NameError)
+  app/models/example109.rb:583:69:
+  - "::Array[untyped]"
+  app/models/example109.rb:583:89:
+  - "::Array[untyped]"
   app/models/example109.rb:58:12:
   - singleton(::Example109::Reflection)
   app/models/example109.rb:593:20:
@@ -31174,6 +31213,10 @@ receivers:
   - singleton(::Example110::Options)
   app/models/example110.rb:31:4:
   - singleton(::Example110::Dial)
+  app/models/example111.rb:11:34:
+  - "::Array[untyped]"
+  app/models/example111.rb:7:39:
+  - untyped
   app/models/example112.rb:8:16:
   - singleton(::Set)
   app/models/example113.rb:10:40:
@@ -31395,6 +31438,30 @@ receivers:
   - "::Example126::Post"
   app/models/example126.rb:44:39:
   - "::Example126::Reflection"
+  app/models/example127.rb:10:12:
+  - singleton(::Array)
+  app/models/example127.rb:10:25:
+  - singleton(::Example127::Row)
+  app/models/example127.rb:29:16:
+  - "::Example127::Listing"
+  app/models/example127.rb:32:19:
+  - "::Example127::Listing"
+  app/models/example127.rb:32:26:
+  - "(singleton(::Example127::Invoice) | singleton(::Example127::Receipt))"
+  app/models/example127.rb:39:14:
+  - "::Hash[0, untyped]"
+  app/models/example127.rb:39:26:
+  - "::Example127::Listing"
+  app/models/example127.rb:39:33:
+  - "::Array[untyped]"
+  app/models/example127.rb:43:35:
+  - singleton(::Example127::Listing)
+  app/models/example127.rb:43:48:
+  - "::Example127::Listing"
+  app/models/example127.rb:45:35:
+  - singleton(::Example127::Listing)
+  app/models/example127.rb:45:48:
+  - "::Example127::Listing"
   app/models/example13.rb:100:6:
   - "::Example13::Guarded"
   app/models/example13.rb:104:15:
@@ -32592,6 +32659,8 @@ receivers:
   - "::Example70::Foo"
   app/models/example70.rb:40:14:
   - "::Example70::Foo"
+  app/models/example70.rb:40:29:
+  - '::Array[("def content" | ::String)]'
   app/models/example70.rb:50:39:
   - "::Example70::Foo"
   app/models/example70.rb:62:15:
@@ -32636,6 +32705,8 @@ receivers:
   - "::Array[untyped]"
   app/models/example72.rb:38:12:
   - "::Array[untyped]"
+  app/models/example72.rb:39:12:
+  - '["a", "b"]'
   app/models/example72.rb:49:17:
   - "::Array[::String]"
   app/models/example72.rb:49:38:
@@ -33578,14 +33649,20 @@ receivers:
   - "(::User & ::User::Notifiable)"
   app/models/user/notifiable.rb:54:13:
   - "(::User & ::User::Notifiable)"
+  app/models/user/notifiable.rb:54:52:
+  - "::User_Notification::ActiveRecord_Associations_CollectionProxy"
   app/models/user/notifiable.rb:57:11:
   - "(::Notification & ::Notification::Validated)"
   app/models/user/notifiable.rb:61:13:
   - "(::User & ::User::Notifiable)"
+  app/models/user/notifiable.rb:61:52:
+  - "::User_Notification::ActiveRecord_Associations_CollectionProxy"
   app/models/user/notifiable.rb:64:11:
   - "(::Notification & ::Notification::Validated)"
   app/models/user/recoverable.rb:23:16:
   - "(::User & ::User::Recoverable)"
+  app/models/user/recoverable.rb:23:47:
+  - "::User_Post::ActiveRecord_Associations_CollectionProxy"
   app/models/user/recoverable.rb:26:10:
   - singleton(::Time)
   app/models/user/recoverable.rb:34:11:
@@ -33716,6 +33793,8 @@ receivers:
   - "::TagDestroy"
   app/services/tag_destroy.rb:36:18:
   - "(::Tag & ::Tag::Validated)"
+  app/services/tag_destroy.rb:36:24:
+  - "::Tag_Post::ActiveRecord_Associations_CollectionProxy"
   app/services/tag_destroy.rb:36:31:
   - "((::Post & ::Post::Validated) | nil)"
   app/services/tag_destroy.rb:44:12:
@@ -33875,6 +33954,8 @@ receivers:
   - "::Array[untyped]"
   sig/generated/steep_activesupport_runtime/class_attribute.rb:90:18:
   - "::Array[untyped]"
+  sig/generated/steep_activesupport_runtime/class_attribute.rb:95:38:
+  - "(::Array[::Thread::Backtrace::Location] | nil)"
   sig/generated/steep_activesupport_runtime/delegation.rb:111:18:
   - singleton(::ActiveSupport::Delegation)
   sig/generated/steep_activesupport_runtime/delegation.rb:119:30:
@@ -33929,12 +34010,16 @@ receivers:
   - singleton(::ActiveSupport::Delegation)
   sig/generated/steep_activesupport_runtime/delegation.rb:175:24:
   - untyped
+  sig/generated/steep_activesupport_runtime/delegation.rb:19:39:
+  - "(::Array[::Thread::Backtrace::Location] | nil)"
   sig/generated/steep_activesupport_runtime/delegation.rb:29:32:
   - singleton(::ActiveSupport::Delegation)
   sig/generated/steep_activesupport_runtime/delegation.rb:47:10:
   - singleton(::ActiveSupport::Delegation)
   sig/generated/steep_activesupport_runtime/delegation.rb:51:10:
   - singleton(::ActiveSupport::Delegation)
+  sig/generated/steep_activesupport_runtime/delegation.rb:61:44:
+  - "(::Array[::Thread::Backtrace::Location] | nil)"
   sig/generated/steep_activesupport_runtime/delegation.rb:65:16:
   - "(singleton(::Example81::Shelf) | ::Module)"
   sig/generated/steep_activesupport_runtime/delegation.rb:66:12:
@@ -33979,6 +34064,8 @@ receivers:
   - "::Array[untyped]"
   sig/generated/steep_activesupport_runtime/i18n.rb:108:31:
   - "::I18n::Locale::Fallbacks"
+  sig/generated/steep_activesupport_runtime/i18n.rb:109:26:
+  - "::Array[untyped]"
   sig/generated/steep_activesupport_runtime/i18n.rb:110:19:
   - untyped
   sig/generated/steep_activesupport_runtime/i18n.rb:111:28:
@@ -147473,6 +147560,34 @@ exits:
       classes:
         "::Example126::Post":
           "@types": "{  }"
+  Example127::Listing#find_nth:
+    "(0) with {@source: singleton(::Example127::Invoice)}":
+      ivars:
+        "@source": singleton(::Example127::Invoice)
+    "(0) with {@source: singleton(::Example127::Receipt)}":
+      ivars:
+        "@source": singleton(::Example127::Receipt)
+  Example127::Listing#first:
+    "() with {@source: singleton(::Example127::Invoice)}":
+      ivars:
+        "@source": singleton(::Example127::Invoice)
+    "() with {@source: singleton(::Example127::Receipt)}":
+      ivars:
+        "@source": singleton(::Example127::Receipt)
+  Example127::Listing#initialize:
+    "((singleton(::Example127::Invoice) | singleton(::Example127::Receipt))) with {@source: singleton(::Example127::Invoice)}":
+      ivars:
+        "@source": "(singleton(::Example127::Invoice) | singleton(::Example127::Receipt))"
+    "((singleton(::Example127::Invoice) | singleton(::Example127::Receipt))) with {@source: singleton(::Example127::Receipt)}":
+      ivars:
+        "@source": "(singleton(::Example127::Invoice) | singleton(::Example127::Receipt))"
+  Example127::Listing#records:
+    "() with {@source: singleton(::Example127::Invoice)}":
+      ivars:
+        "@source": singleton(::Example127::Invoice)
+    "() with {@source: singleton(::Example127::Receipt)}":
+      ivars:
+        "@source": singleton(::Example127::Receipt)
   Example13::Guarded#act_block_halt:
     "() with {::Thread{@__rbs_infer__main: nil}}":
       ivars: {}
@@ -181839,6 +181954,180 @@ entering:
       "@lookups": "{  }"
     "::Example123::Catalog":
       "@lookups": "{  }"
+    "::Example13::Registry":
+      "@registry_instance": nil
+    "::Example85":
+      "@rules":
+        class: "::Example85::Rules"
+        ivars:
+          "@singulars": '[[::Regexp, "y"], [::Regexp, ""]]'
+    "::Example88::Inflector":
+      "@rules":
+        class: "::Example88::Rules"
+        ivars:
+          "@singulars": '[[::Regexp, "y"], [::Regexp, ""]]'
+    "::Example89::Base":
+      "@generated_methods": nil
+    "::Example90::Base":
+      "@generated_association_methods": nil
+    "::Example91::Base":
+      "@generated_association_methods": nil
+    "::Example92::Inflector":
+      "@inflections": nil
+    "::Example93::Inflector":
+      "@rule_set":
+        class: "::Example93::Rules"
+        ivars:
+          "@singulars": '[[::Regexp, "y"], [::Regexp, ""]]'
+    "::Example94::Base":
+      "@registry": nil
+    "::Example94::Car":
+      "@registry": "{ :seat => ::Example94::Seat, :wheel => ::Example94::Wheel }"
+    "::Example94::Truck":
+      "@registry": "{ :door => ::Example94::Door, :seat => ::Example94::Bench }"
+    "::Thread":
+      "@__rbs_infer__main": nil
+  "/home/felipefelix/workspaces/wt713/rbs_infer/spec/dummy/app/models/example127.rb":
+    "::ActiveSupport::Inflector::Inflections":
+      "@__instance__":
+        class: "::Concurrent::Map[untyped, untyped]"
+        ivars:
+          "@backend":
+            record:
+              ":en":
+                class: "::ActiveSupport::Inflector::Inflections"
+                ivars:
+                  "@acronyms": "{  }"
+                  "@humans": "[]"
+                  "@plurals": '[[::Regexp, "\\1ombies"], [::Regexp, "\\1ombies"],
+                    [::Regexp, "\\1oves"], [::Regexp, "\\1oves"], [::Regexp, "\\1exes"],
+                    [::Regexp, "\\1exes"], [::Regexp, "\\1hildren"], [::Regexp, "\\1hildren"],
+                    [::Regexp, "\\1en"], [::Regexp, "\\1en"], [::Regexp, "\\1eople"],
+                    [::Regexp, "\\1eople"], [::Regexp, "\\1zes"], [::Regexp, "\\1"],
+                    [::Regexp, "\\1en"], [::Regexp, "\\1ice"], [::Regexp, "\\1ice"],
+                    [::Regexp, "\\1ices"], [::Regexp, "\\1es"], [::Regexp, "\\1ies"],
+                    [::Regexp, "\\1s"], [::Regexp, "\\1\\2ves"], [::Regexp, "ses"],
+                    [::Regexp, "\\1a"], [::Regexp, "\\1a"], [::Regexp, "\\1oes"],
+                    [::Regexp, "\\1ses"], [::Regexp, "\\1es"], [::Regexp, "\\1i"],
+                    [::Regexp, "\\1i"], [::Regexp, "\\1es"], [::Regexp, "s"], [::Regexp,
+                    "s"]]'
+                  "@singulars": '[[::Regexp, "\\1ombie"], [::Regexp, "\\1ombie"],
+                    [::Regexp, "\\1ove"], [::Regexp, "\\1ove"], [::Regexp, "\\1ex"],
+                    [::Regexp, "\\1ex"], [::Regexp, "\\1hild"], [::Regexp, "\\1hild"],
+                    [::Regexp, "\\1an"], [::Regexp, "\\1an"], [::Regexp, "\\1erson"],
+                    [::Regexp, "\\1erson"], [::Regexp, "\\1"], [::Regexp, "\\1"],
+                    [::Regexp, "\\1ix"], [::Regexp, "\\1ex"], [::Regexp, "\\1"], [::Regexp,
+                    "\\1"], [::Regexp, "\\1us"], [::Regexp, "\\1xis"], [::Regexp,
+                    "\\1is"], [::Regexp, "\\1"], [::Regexp, "\\1"], [::Regexp, "\\1"],
+                    [::Regexp, "\\1ouse"], [::Regexp, "\\1"], [::Regexp, "\\1ovie"],
+                    [::Regexp, "\\1eries"], [::Regexp, "\\1y"], [::Regexp, "\\1f"],
+                    [::Regexp, "\\1"], [::Regexp, "\\1"], [::Regexp, "\\1fe"], [::Regexp,
+                    "\\1sis"], [::Regexp, "\\1sis"], [::Regexp, "\\1um"], [::Regexp,
+                    "\\1ews"], [::Regexp, "\\1"], [::Regexp, ""]]'
+                  "@uncountables":
+                    class: "::ActiveSupport::Inflector::Inflections::Uncountables[untyped]"
+                    ivars:
+                      "@regex_array": "[::Regexp, ::Regexp, ::Regexp, ::Regexp, ::Regexp,
+                        ::Regexp, ::Regexp, ::Regexp, ::Regexp, ::Regexp]"
+          "@default_proc": nil
+    "::Example100::Article":
+      "@association_reflections":
+        record:
+          ":tags":
+            class: "::Example100::Reflection"
+            ivars:
+              "@options": "{ ?:autosave => untyped, :through => :taggings }"
+          ":comments":
+            class: "::Example100::Reflection"
+            ivars:
+              "@options": "{ ?:autosave => untyped }"
+    "::Example100::Base":
+      "@association_reflections": nil
+    "::Example102::Inflector":
+      "@locale_rule_sets":
+        record:
+          ":en":
+            class: "::Example102::Rules"
+            ivars:
+              "@singulars": '[[::Regexp, "y"], [::Regexp, ""]]'
+    "::Example102::Locales":
+      "@fallback_chains": nil
+    "::Example104":
+      "@rules_by_locale":
+        class: "::Concurrent::Map[untyped, untyped]"
+        ivars:
+          "@backend":
+            record:
+              ":en":
+                class: "::Example104::Rules"
+                ivars:
+                  "@singulars": '[[::Regexp, "y"], [::Regexp, ""]]'
+          "@default_proc": nil
+    "::Example108::Settings":
+      "@generated_readers": nil
+    "::Example109::Article":
+      "@_type_candidates_cache":
+        class: "::Concurrent::Map[untyped, untyped]"
+        ivars:
+          "@backend": "{  }"
+          "@default_proc": nil
+      "@relation_delegate_cache":
+        record:
+          singleton(::Example109::Relation): singleton(::Example109::Article::Example109_Relation)
+          singleton(::Example109::Associations::CollectionProxy): singleton(::Example109::Article::Example109_Associations_CollectionProxy)
+    "::Example109::Comment":
+      "@_type_candidates_cache":
+        class: "::Concurrent::Map[untyped, untyped]"
+        ivars:
+          "@backend": "{  }"
+          "@default_proc": nil
+      "@generated_relation_methods": nil
+      "@relation_delegate_cache":
+        record:
+          singleton(::Example109::Relation): singleton(::Example109::Comment::Example109_Relation)
+          singleton(::Example109::Associations::CollectionProxy): singleton(::Example109::Comment::Example109_Associations_CollectionProxy)
+    "::Example109::Post":
+      "@_type_candidates_cache":
+        class: "::Concurrent::Map[untyped, untyped]"
+        ivars:
+          "@backend": "{  }"
+          "@default_proc": nil
+      "@relation_delegate_cache":
+        record:
+          singleton(::Example109::Relation): singleton(::Example109::Post::Example109_Relation)
+          singleton(::Example109::Associations::CollectionProxy): singleton(::Example109::Post::Example109_Associations_CollectionProxy)
+    "::Example109::Tag":
+      "@_type_candidates_cache":
+        class: "::Concurrent::Map[untyped, untyped]"
+        ivars:
+          "@backend": "{  }"
+          "@default_proc": nil
+      "@generated_relation_methods": nil
+      "@relation_delegate_cache":
+        record:
+          singleton(::Example109::Relation): singleton(::Example109::Tag::Example109_Relation)
+          singleton(::Example109::Associations::CollectionProxy): singleton(::Example109::Tag::Example109_Associations_CollectionProxy)
+    "::Example116Child":
+      "@example116_labels":
+        class: "::Example116"
+        ivars:
+          "@backend":
+            class: "::Hash[untyped, untyped]"
+            ivars:
+              "@__rbs_infer__default_proc":
+                proc: "^(instance, ::Hash::_Key) -> V"
+                block: "{ |_hash, key| key.to_s }"
+            contents: "{  }"
+    "::Example117::Catalog":
+      "@lookups": "{  }"
+    "::Example118::Catalog":
+      "@lookups": "{  }"
+    "::Example121::Catalog":
+      "@lookups": "{  }"
+    "::Example123::Catalog":
+      "@lookups": "{  }"
+    "::Example126::Post":
+      "@types": "{  }"
     "::Example13::Registry":
       "@registry_instance": nil
     "::Example85":
