@@ -154,7 +154,8 @@ module RbsInfer::Inference
         method_name = node.name.to_s
         if @target_methods.key?(method_name)
           receiver_type = @types.receiver_type(node.receiver)
-          @receivers.keys_by_branch(receiver_type, method_name, namespace: @scope.constant_scope).each do |key, branches|
+          keys = @receivers.keys_by_branch(receiver_type, method_name, namespace: @scope.constant_scope, names_class: constant?(node.receiver))
+          keys.each do |key, branches|
             args = extract_cross_class_args_for(node, key, method_name, branches)
             @method_call_usages[key] << args unless args.empty?
           end
@@ -198,7 +199,7 @@ module RbsInfer::Inference
           args = @arguments.for_params(node, @target_methods[method_name])
           @method_call_usages[method_name] << args unless args.empty?
         elsif !written_in_target? && (receiver_type = @types.bare_call_self)
-          @receivers.keys_by_branch(receiver_type, method_name, namespace: @scope.constant_scope).each do |key, branches|
+          @receivers.keys_by_branch(receiver_type, method_name, namespace: @scope.constant_scope, names_class: false).each do |key, branches|
             args = extract_cross_class_args_for(node, key, method_name, branches)
             @method_call_usages[key] << args unless args.empty?
           end
@@ -293,14 +294,20 @@ module RbsInfer::Inference
       [index, branches.first]
     end
 
+    def constant?(node)
+      node.is_a?(Prism::ConstantReadNode) || node.is_a?(Prism::ConstantPathNode)
+    end
+
     # A dispatcher is inherited onto the CLASS, so only a call made on the class
     # object can be one. Without this, an instance method that happens to share
     # the forward's name — `run`, `call`, `process` are all plausible — would
     # have its arguments filed against the handler: `x.run(config)` with
     # `x : Greeter` is a legitimate, unrelated call.
     def singleton_receiver_spelling?(receiver)
+      return true if constant?(receiver)
+
       case receiver
-      when Prism::ConstantReadNode, Prism::ConstantPathNode, Prism::SelfNode then true
+      when Prism::SelfNode then true
       when nil then false
       else @types.receiver_type(receiver).to_s.start_with?("singleton(")
       end

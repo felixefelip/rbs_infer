@@ -25661,8 +25661,6 @@ methods:
     "(singleton(::Example128::Letter)) with {@stored: nil}": singleton(::Example128::Letter)
     "(singleton(::Example128::Parcel)) with {@stored: nil}": singleton(::Example128::Parcel)
   Example128::Shelf.open:
-    "((singleton(::Example128::Parcel) | singleton(::Example128::Letter)), ::Example128::Keeper, **{  })": "(::Example128::ParcelShelf
-      | ::Example128::LetterShelf)"
     "(singleton(::Example128::Letter), ::Example128::Keeper, **{  })":
       class: "::Example128::LetterShelf"
       ivars:
@@ -29096,7 +29094,6 @@ declarations:
   Example127::Listing#find_nth: "(::Example127::Invoice | ::Example127::Receipt)"
   Example127::Listing#records: "(::Array[::Example127::Invoice] | ::Array[::Example127::Receipt])"
   Example127::Row.load_rows: "(::Array[::Example127::Invoice] | ::Array[::Example127::Receipt])"
-  Example128::Shelf.open: "(::Example128::ParcelShelf | ::Example128::LetterShelf)"
   Example13::Guarded#with_format: 'true'
   Example19#record: '"denied"'
   Example20#record: '"denied"'
@@ -31424,8 +31421,6 @@ receivers:
   - "::Example127::Listing"
   app/models/example128.rb:18:52:
   - "(singleton(::Example128::ParcelShelf) | singleton(::Example128::LetterShelf))"
-  - singleton(::Example128::LetterShelf)
-  - singleton(::Example128::ParcelShelf)
   app/models/example128.rb:43:27:
   - singleton(::Example128::OwnedShelf)
   app/models/example128.rb:46:28:
