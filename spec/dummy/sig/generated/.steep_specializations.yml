@@ -426,6 +426,29 @@ methods:
     "() on singleton(::User::Notifiable) &-> (false | nil | untyped)": "^(*untyped)
       -> (false | nil | untyped)"
     "() on singleton(::User::Recoverable) &-> void": "^(*untyped) -> void"
+    "(singleton(::ActiveRecord::Base)) on singleton(::ActionText::Attribute)": untyped
+    "(singleton(::Example101::Post)) on singleton(::Example101::Assoc)": untyped
+    "(singleton(::Example57)) on singleton(::Example57::Fields)": untyped
+    "(singleton(::Example57::Inner)) on singleton(::Example57Windowed)": untyped
+    "(singleton(::Example58)) on singleton(::Example58::Defaults)": untyped
+    "(singleton(::Example59)) on singleton(::Example59::Naming)": untyped
+    "(singleton(::Example60)) on singleton(::Example60::Labels)": untyped
+    "(singleton(::Example64)) on singleton(::Vault::Totaled)": untyped
+    "(singleton(::Example66)) on singleton(::Example66Override)": untyped
+    "(singleton(::IncludedHook)) on singleton(::IncludedHook::Sugared)": untyped
+    "(singleton(::Post)) on singleton(::Post::Commentable)": untyped
+    "(singleton(::Post)) on singleton(::Post::Exportable)": untyped
+    "(singleton(::Post)) on singleton(::Post::Notifiable)": untyped
+    "(singleton(::Post)) on singleton(::Post::Taggable)": untyped
+    "(singleton(::Post)) on singleton(::Test::Filtrable)": untyped
+    "(singleton(::Post::Commentable)) on singleton(::Commentable)": untyped
+    "(singleton(::PostsController)) on singleton(::FilterConfiguration)": untyped
+    "(singleton(::User)) on singleton(::User::Displayable)": untyped
+    "(singleton(::User)) on singleton(::User::Notifiable)": untyped
+    "(singleton(::User)) on singleton(::User::Recoverable)": untyped
+    "(singleton(::Widget)) on singleton(::Eventable)": untyped
+    "(singleton(::Widget)) on singleton(::Widget::Closeable)": untyped
+    "(singleton(::Widget)) on singleton(::Widget::Publishable)": untyped
   ActiveSupport::Inflector#apply_inflections:
     ? '("comments", ::Array[untyped], :en) on singleton(::ActiveSupport::Inflector)
       with {::ActiveSupport::Inflector::Inflections{@__instance__: ::Concurrent::Map[untyped,
@@ -1022,6 +1045,7 @@ methods:
       [/([ti])a$/i, "\\1um"], [/(n)ews$/i, "\\1ews"], [/(ss)$/i, "\\1"], [/s$/i, ""]]}
       }, @default_proc: nil}}, ::Thread{@__rbs_infer__main: nil}}'
     : "::String"
+    "(self, untyped, :en)": "::String"
     ? '(singleton(::ActiveSupport::Inflector), ::Array[untyped], ::Symbol) on singleton(::ActiveSupport::Inflector)
       with {::ActiveSupport::Inflector::Inflections{@__instance__: ::Concurrent::Map[untyped,
       untyped]{@backend: { :en => ::ActiveSupport::Inflector::Inflections{@acronyms:
@@ -2734,6 +2758,7 @@ methods:
     ("Example109::Base"): '"Base"'
     ("Example109::Post"): '"Post"'
   ActiveSupport::Inflector#inflections:
+    "()": "::ActiveSupport::Inflector::Inflections"
     "() on singleton(::ActiveSupport::Inflector)": "::ActiveSupport::Inflector::Inflections"
     ? '() on singleton(::ActiveSupport::Inflector) with {::ActiveSupport::Inflector::Inflections{@__instance__:
       ::Concurrent::Map[untyped, untyped]{@backend: { :en => ::ActiveSupport::Inflector::Inflections{@acronyms:
@@ -3155,6 +3180,7 @@ methods:
       untyped]{}}, ::Thread{@__rbs_infer__main: nil}}"
     : "::ActiveSupport::Inflector::Inflections"
     "(::Symbol) with {::Thread{@__rbs_infer__main: nil}}": "::ActiveSupport::Inflector::Inflections"
+    "(:en)": "::ActiveSupport::Inflector::Inflections"
     "(:en) &{bdfc3bdf9104d3fa}": "::ActiveSupport::Inflector::Inflections::Uncountables[untyped]"
     ? "(:en) &{bdfc3bdf9104d3fa} with {::ActiveSupport::Inflector::Inflections{@__instance__:
       ::Concurrent::Map[untyped, untyped]{@backend: {  }, @default_proc: nil}}, ::Thread{@__rbs_infer__main:
@@ -10497,6 +10523,7 @@ methods:
       ivars:
         "@regex_array": "[]"
   Array#sum:
+    "()": "::Integer"
     "() &{d6bc6d4eb5b83879}": "::Integer"
   Concurrent::Collection::MriMapBackend.new:
     "()":
@@ -12851,7 +12878,6 @@ methods:
     : class: "::Example104::Rules"
       ivars:
         "@singulars": '[[::Regexp, ""]]'
-    "() with {@rules_by_locale: ::Concurrent::Map[untyped, untyped]{@backend: {  }, @default_proc: nil}}": "::Example104::Rules"
     "() with {@rules_by_locale: ::Concurrent::Map[untyped, untyped]{@backend: { :en => ::Example104::Rules }, @default_proc: nil}}": "::Example104::Rules"
     ? '() with {@rules_by_locale: ::Concurrent::Map[untyped, untyped]{@backend: {
       :en => ::Example104::Rules{@singulars: [[/ies\z/, "y"], [/s\z/, ""]]} }, @default_proc:
@@ -12859,11 +12885,6 @@ methods:
     : class: "::Example104::Rules"
       ivars:
         "@singulars": '[[::Regexp, "y"], [::Regexp, ""]]'
-    ? '() with {@rules_by_locale: ::Concurrent::Map[untyped, untyped]{@backend: {
-      :en => ::Example104::Rules{@singulars: [[/s\z/, ""]]} }, @default_proc: nil}}'
-    : class: "::Example104::Rules"
-      ivars:
-        "@singulars": '[[::Regexp, ""]]'
   Example104.singularize:
     ? '("categories") on singleton(::Example104) with {@rules_by_locale: ::Concurrent::Map[untyped,
       untyped]{@backend: { :en => ::Example104::Rules{@singulars: [[/ies\z/, "y"],
@@ -28253,6 +28274,10 @@ methods:
   Thread#[]:
     "(:example113_settings) with {@__rbs_infer__locals: nil, ::Thread{@__rbs_infer__main: nil}}": nil
     "(:i18n_fallbacks) with {@__rbs_infer__locals: nil, ::Thread{@__rbs_infer__main: nil}}": nil
+  Thread#[]=:
+    "(:example113_settings, untyped)": "(untyped | nil)"
+    "(:example113_settings, untyped) with {::Thread{@__rbs_infer__main: nil}}": "(untyped
+      | nil)"
   Thread::Mutex#synchronize:
     "() &-> (untyped | ::Object | nil)": "(untyped | ::Object | nil)"
     "() &-> (untyped | ::Object)": "(untyped | ::Object)"
@@ -28616,6 +28641,9 @@ declarations:
   ActiveJob::Base.perform_later: "(::AuthorDigestJob | ::AvatarThumbnailJob)"
   ActiveSupport::ClassAttribute.redefine: (::Symbol | ::String | "__class_attr_plural_labels=")
   ActiveSupport::ClassAttribute.redefine_method: "(::Symbol | ::String)"
+  ActiveSupport::Concern#included: "(untyped | ^(*untyped) -> (:creation_window |
+    :window_days | :relevant? | :badge | :stamp | false | untyped | :prepend_order_marker
+    | nil))"
   ActiveSupport::Inflector#camelize: (::String | "Comment" | "Tag")
   ActiveSupport::Inflector#demodulize: ("Post" | "Article")
   ActiveSupport::Inflector#inflections: "(::ActiveSupport::Inflector::Inflections
@@ -28864,6 +28892,7 @@ declarations:
   String#demodulize: ("Post" | "Article")
   String#singularize: ("comment" | "tag")
   Thread#[]: nil
+  Thread#[]=: "(untyped | nil | ::I18n::Locale::Fallbacks)"
   Users::AvatarsController#__rbs_infer__run_update: "(true | nil)"
   UsersController#__rbs_infer__run_featured_post: "(true | nil)"
   UsersController#__rbs_infer__run_index: "(::User::ActiveRecord_Relation | nil)"
@@ -33836,7 +33865,6 @@ receivers:
   - "(::ActiveSupport::Inflector::Inflections | ::ActiveSupport::Inflector::Inflections::Uncountables[untyped])"
   sig/generated/steep_activesupport_runtime/inflector.rb:320:35:
   - "::Hash[untyped, untyped]"
-  - untyped
   - "{  }"
   sig/generated/steep_activesupport_runtime/inflector.rb:322:24:
   - '"ActiveSupport::Inflector"'
@@ -33851,7 +33879,6 @@ receivers:
   - "(::ActiveSupport::Inflector::Inflections | ::ActiveSupport::Inflector::Inflections::Uncountables[untyped])"
   sig/generated/steep_activesupport_runtime/inflector.rb:322:71:
   - "::Hash[untyped, untyped]"
-  - untyped
   - "{  }"
   sig/generated/steep_activesupport_runtime/inflector.rb:324:13:
   - '"comment"'
@@ -33865,7 +33892,6 @@ receivers:
   - "(::ActiveSupport::Inflector::Inflections | ::ActiveSupport::Inflector::Inflections::Uncountables[untyped])"
   sig/generated/steep_activesupport_runtime/inflector.rb:326:42:
   - "::Hash[untyped, untyped]"
-  - untyped
   - "{  }"
   sig/generated/steep_activesupport_runtime/inflector.rb:334:18:
   - ("Example109::Article" | "Example109::Post" | untyped)
@@ -77797,18 +77823,6 @@ exits:
             "@default_proc": nil
     "() on singleton(::Example104) with {@rules_by_locale: ::Concurrent::Map[untyped, untyped]{}}":
       ivars: {}
-    "() with {@rules_by_locale: ::Concurrent::Map[untyped, untyped]{@backend: {  }, @default_proc: nil}}":
-      ivars:
-        "@rules_by_locale":
-          class: "::Concurrent::Map[untyped, untyped]"
-          ivars:
-            "@backend":
-              record:
-                ":en":
-                  class: "::Example104::Rules"
-                  ivars:
-                    "@singulars": "[]"
-            "@default_proc": nil
     "() with {@rules_by_locale: ::Concurrent::Map[untyped, untyped]{@backend: { :en => ::Example104::Rules }, @default_proc: nil}}":
       ivars:
         "@rules_by_locale":
@@ -77829,19 +77843,6 @@ exits:
                   class: "::Example104::Rules"
                   ivars:
                     "@singulars": '[[::Regexp, "y"], [::Regexp, ""]]'
-            "@default_proc": nil
-    ? '() with {@rules_by_locale: ::Concurrent::Map[untyped, untyped]{@backend: {
-      :en => ::Example104::Rules{@singulars: [[/s\z/, ""]]} }, @default_proc: nil}}'
-    : ivars:
-        "@rules_by_locale":
-          class: "::Concurrent::Map[untyped, untyped]"
-          ivars:
-            "@backend":
-              record:
-                ":en":
-                  class: "::Example104::Rules"
-                  ivars:
-                    "@singulars": '[[::Regexp, ""]]'
             "@default_proc": nil
     "() with {@rules_by_locale: ::Concurrent::Map[untyped, untyped]{}}":
       ivars: {}
