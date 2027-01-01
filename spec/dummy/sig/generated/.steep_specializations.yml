@@ -426,29 +426,114 @@ methods:
     "() on singleton(::User::Notifiable) &-> (false | nil | untyped)": "^(*untyped)
       -> (false | nil | untyped)"
     "() on singleton(::User::Recoverable) &-> void": "^(*untyped) -> void"
+    "(singleton(::ActiveRecord::Base))": untyped
     "(singleton(::ActiveRecord::Base)) on singleton(::ActionText::Attribute)": untyped
+    "(singleton(::Example101::Post))": untyped
     "(singleton(::Example101::Post)) on singleton(::Example101::Assoc)": untyped
+    "(singleton(::Example57))": untyped
     "(singleton(::Example57)) on singleton(::Example57::Fields)": untyped
+    "(singleton(::Example57::Inner))": untyped
     "(singleton(::Example57::Inner)) on singleton(::Example57Windowed)": untyped
+    "(singleton(::Example58))": untyped
     "(singleton(::Example58)) on singleton(::Example58::Defaults)": untyped
+    "(singleton(::Example59))": untyped
     "(singleton(::Example59)) on singleton(::Example59::Naming)": untyped
+    "(singleton(::Example60))": untyped
     "(singleton(::Example60)) on singleton(::Example60::Labels)": untyped
+    "(singleton(::Example64))": untyped
     "(singleton(::Example64)) on singleton(::Vault::Totaled)": untyped
+    "(singleton(::Example66))": untyped
     "(singleton(::Example66)) on singleton(::Example66Override)": untyped
+    "(singleton(::IncludedHook))": untyped
     "(singleton(::IncludedHook)) on singleton(::IncludedHook::Sugared)": untyped
+    "(singleton(::Post))": untyped
     "(singleton(::Post)) on singleton(::Post::Commentable)": untyped
     "(singleton(::Post)) on singleton(::Post::Exportable)": untyped
     "(singleton(::Post)) on singleton(::Post::Notifiable)": untyped
     "(singleton(::Post)) on singleton(::Post::Taggable)": untyped
     "(singleton(::Post)) on singleton(::Test::Filtrable)": untyped
+    "(singleton(::Post::Commentable))": untyped
     "(singleton(::Post::Commentable)) on singleton(::Commentable)": untyped
+    "(singleton(::PostsController))": untyped
     "(singleton(::PostsController)) on singleton(::FilterConfiguration)": untyped
+    "(singleton(::User))": untyped
     "(singleton(::User)) on singleton(::User::Displayable)": untyped
     "(singleton(::User)) on singleton(::User::Notifiable)": untyped
     "(singleton(::User)) on singleton(::User::Recoverable)": untyped
+    "(singleton(::Widget))": untyped
     "(singleton(::Widget)) on singleton(::Eventable)": untyped
     "(singleton(::Widget)) on singleton(::Widget::Closeable)": untyped
     "(singleton(::Widget)) on singleton(::Widget::Publishable)": untyped
+  ActiveSupport::Concern.extended:
+    "(singleton(::ActionText::Attribute))":
+      class: "::Array[untyped]"
+      ivars: {}
+    "(singleton(::Commentable))":
+      class: "::Array[untyped]"
+      ivars: {}
+    "(singleton(::Eventable))":
+      class: "::Array[untyped]"
+      ivars: {}
+    "(singleton(::Example101::Assoc))":
+      class: "::Array[untyped]"
+      ivars: {}
+    "(singleton(::Example57::Fields))":
+      class: "::Array[untyped]"
+      ivars: {}
+    "(singleton(::Example57Windowed))":
+      class: "::Array[untyped]"
+      ivars: {}
+    "(singleton(::Example58::Defaults))":
+      class: "::Array[untyped]"
+      ivars: {}
+    "(singleton(::Example59::Naming))":
+      class: "::Array[untyped]"
+      ivars: {}
+    "(singleton(::Example60::Labels))":
+      class: "::Array[untyped]"
+      ivars: {}
+    "(singleton(::Example66Override))":
+      class: "::Array[untyped]"
+      ivars: {}
+    "(singleton(::FilterConfiguration))":
+      class: "::Array[untyped]"
+      ivars: {}
+    "(singleton(::IncludedHook::Sugared))":
+      class: "::Array[untyped]"
+      ivars: {}
+    "(singleton(::Post::Commentable))":
+      class: "::Array[untyped]"
+      ivars: {}
+    "(singleton(::Post::Exportable))":
+      class: "::Array[untyped]"
+      ivars: {}
+    "(singleton(::Post::Notifiable))":
+      class: "::Array[untyped]"
+      ivars: {}
+    "(singleton(::Post::Taggable))":
+      class: "::Array[untyped]"
+      ivars: {}
+    "(singleton(::Test::Filtrable))":
+      class: "::Array[untyped]"
+      ivars: {}
+    "(singleton(::User::Displayable))":
+      class: "::Array[untyped]"
+      ivars: {}
+    "(singleton(::User::Notifiable))":
+      class: "::Array[untyped]"
+      ivars: {}
+    "(singleton(::User::Recoverable))":
+      class: "::Array[untyped]"
+      ivars: {}
+    "(singleton(::Vault::Totaled))":
+      class: "::Array[untyped]"
+      ivars: {}
+    "(singleton(::Widget::Closeable))":
+      class: "::Array[untyped]"
+      ivars: {}
+    "(singleton(::Widget::Publishable))":
+      class: "::Array[untyped]"
+      ivars: {}
   ActiveSupport::Inflector#apply_inflections:
     ? '("comments", ::Array[untyped], :en) on singleton(::ActiveSupport::Inflector)
       with {::ActiveSupport::Inflector::Inflections{@__instance__: ::Concurrent::Map[untyped,
@@ -13227,6 +13312,7 @@ methods:
     "(self, :_reflections) &-> untyped": nil
     "(self, :plural_names) &-> untyped": nil
     "(self, :pluralize_table_names) &-> untyped": nil
+    "(singleton(::Example108::ClassAttribute), (:plural_names | :pluralize_table_names | :_reflections)) &-> untyped": nil
     "(singleton(::Example108::ClassAttribute), :__class_attr__reflections, private: true) &-> untyped": "::Symbol"
     "(singleton(::Example108::ClassAttribute), :_reflections) &-> untyped": nil
     "(singleton(::Example108::Settings), :__class_attr_plural_names, private: true) &-> untyped": "::Symbol"
@@ -13467,7 +13553,13 @@ methods:
       => singleton(::Example109::Tag::Example109_Associations_CollectionProxy), singleton(::Example109::Relation)
       => singleton(::Example109::Tag::Example109_Relation) }}, ::Thread{@__rbs_infer__main:
       nil}}'
-    : "::Example109::Tag::Example109_Associations_CollectionProxy"
+    : class: "::Example109::Tag::Example109_Associations_CollectionProxy"
+      ivars:
+        "@association":
+          class: "::Example109::Associations::HasManyAssociation"
+          ivars: {}
+        "@loaded": 'false'
+        "@model": singleton(::Example109::Tag)
   Example109::AssociationNotFoundError.new:
     "(::Example109::Article{}, :tags)":
       class: "::Example109::AssociationNotFoundError"
@@ -17713,10 +17805,18 @@ methods:
       nil}, ::Thread{@__rbs_infer__main: nil}}"
     : "(:comments= | :comment_ids= | :tag_ids=)"
   Example109::Associations::Builder::Association.define_readers:
+    "(singleton(::Example109::Article::GeneratedRelationMethods), (:comments | :tags))": "(:comments
+      | :tags)"
     "(singleton(::Example109::Article::GeneratedRelationMethods), :tags)": ":tags"
+    "(singleton(::Example109::Post::GeneratedRelationMethods), (:comments | :tags))": "(:comments
+      | :tags)"
     "(singleton(::Example109::Post::GeneratedRelationMethods), :comments)": ":comments"
   Example109::Associations::Builder::Association.define_writers:
+    "(singleton(::Example109::Article::GeneratedRelationMethods), (:comments | :tags))": "(:comments=
+      | :tags=)"
     "(singleton(::Example109::Article::GeneratedRelationMethods), :tags)": ":tags="
+    "(singleton(::Example109::Post::GeneratedRelationMethods), (:comments | :tags))": "(:comments=
+      | :tags=)"
     "(singleton(::Example109::Post::GeneratedRelationMethods), :comments)": ":comments="
   Example109::Associations::Builder::CollectionAssociation.define_extensions:
     "(self, :comments)": nil
@@ -18322,6 +18422,8 @@ methods:
     "(singleton(::Example109::Post), :comments) with {::Example109::Post{@generated_relation_methods: nil}}": nil
     "(singleton(::Example109::Post), :comments) with {::Thread{@__rbs_infer__main: nil}}": nil
   Example109::Associations::Builder::CollectionAssociation.define_readers:
+    "(singleton(::Example109::Article::GeneratedRelationMethods), (:comments | :tags))": "(:comment_ids
+      | :tag_ids)"
     ? '(singleton(::Example109::Article::GeneratedRelationMethods), (:comments | :tags))
       with {::ActiveSupport::Inflector::Inflections{@__instance__: ::Concurrent::Map[untyped,
       untyped]{@backend: { :en => ::ActiveSupport::Inflector::Inflections{@acronyms:
@@ -18415,6 +18517,8 @@ methods:
       }, @default_proc: nil}}, ::Example102::Locales{@fallback_chains: nil}, ::Thread{@__rbs_infer__main:
       nil}}'
     : "(:tags_ids | :tag_ids)"
+    "(singleton(::Example109::Post::GeneratedRelationMethods), (:comments | :tags))": "(:comment_ids
+      | :tag_ids)"
     ? '(singleton(::Example109::Post::GeneratedRelationMethods), (:comments | :tags))
       with {::ActiveSupport::Inflector::Inflections{@__instance__: ::Concurrent::Map[untyped,
       untyped]{@backend: { :en => ::ActiveSupport::Inflector::Inflections{@acronyms:
@@ -18509,6 +18613,8 @@ methods:
       nil}}'
     : "(:comments_ids | :comment_ids)"
   Example109::Associations::Builder::CollectionAssociation.define_writers:
+    "(singleton(::Example109::Article::GeneratedRelationMethods), (:comments | :tags))": "(:comment_ids=
+      | :tag_ids=)"
     ? '(singleton(::Example109::Article::GeneratedRelationMethods), (:comments | :tags))
       with {::ActiveSupport::Inflector::Inflections{@__instance__: ::Concurrent::Map[untyped,
       untyped]{@backend: { :en => ::ActiveSupport::Inflector::Inflections{@acronyms:
@@ -18602,6 +18708,8 @@ methods:
       }, @default_proc: nil}}, ::Example102::Locales{@fallback_chains: nil}, ::Thread{@__rbs_infer__main:
       nil}}'
     : "(:tags_ids= | :tag_ids=)"
+    "(singleton(::Example109::Post::GeneratedRelationMethods), (:comments | :tags))": "(:comment_ids=
+      | :tag_ids=)"
     ? '(singleton(::Example109::Post::GeneratedRelationMethods), (:comments | :tags))
       with {::ActiveSupport::Inflector::Inflections{@__instance__: ::Concurrent::Map[untyped,
       untyped]{@backend: { :en => ::ActiveSupport::Inflector::Inflections{@acronyms:
@@ -19198,7 +19306,13 @@ methods:
       => singleton(::Example109::Tag::Example109_Associations_CollectionProxy), singleton(::Example109::Relation)
       => singleton(::Example109::Tag::Example109_Relation) }}, ::Thread{@__rbs_infer__main:
       nil}}'
-    : "::Example109::Tag::Example109_Associations_CollectionProxy"
+    : class: "::Example109::Tag::Example109_Associations_CollectionProxy"
+      ivars:
+        "@association":
+          class: "::Example109::Associations::HasManyAssociation"
+          ivars: {}
+        "@loaded": 'false'
+        "@model": singleton(::Example109::Tag)
     ? '() on ::Example109::Associations::HasManyAssociation with {@reflection: ::Example109::Reflection::HasManyReflection{@active_record:
       singleton(::Example109::Post), @association_foreign_key: nil, @association_primary_key:
       nil, @class_name: nil, @counter_cache_column: nil, @foreign_key: nil, @inverse_of:
@@ -19250,7 +19364,13 @@ methods:
       => singleton(::Example109::Tag::Example109_Associations_CollectionProxy), singleton(::Example109::Relation)
       => singleton(::Example109::Tag::Example109_Relation) }}, ::Thread{@__rbs_infer__main:
       nil}}'
-    : "::Example109::Comment::Example109_Associations_CollectionProxy"
+    : class: "::Example109::Comment::Example109_Associations_CollectionProxy"
+      ivars:
+        "@association":
+          class: "::Example109::Associations::HasManyAssociation"
+          ivars: {}
+        "@loaded": 'false'
+        "@model": singleton(::Example109::Comment)
     ? '() with {@reflection: ::Example109::Reflection::HasManyReflection{@active_record:
       singleton(::Example109::Article), @association_foreign_key: nil, @association_primary_key:
       nil, @class_name: nil, @counter_cache_column: nil, @foreign_key: nil, @inverse_of:
@@ -19355,6 +19475,31 @@ methods:
       => singleton(::Example109::Tag::Example109_Relation) }}, ::Thread{@__rbs_infer__main:
       nil}}'
     : "::Example109::Comment::Example109_Associations_CollectionProxy"
+  Example109::Associations::CollectionProxy.new:
+    ? "(singleton(::Example109::Comment), ::Example109::Associations::HasManyAssociation{},
+      **{  }) with {::Example109::Comment{@generated_relation_methods: nil, @relation_delegate_cache:
+      { singleton(::Example109::Associations::CollectionProxy) => singleton(::Example109::Comment::Example109_Associations_CollectionProxy),
+      singleton(::Example109::Relation) => singleton(::Example109::Comment::Example109_Relation)
+      }}}"
+    : class: "::Example109::Associations::CollectionProxy"
+      ivars:
+        "@association":
+          class: "::Example109::Associations::HasManyAssociation"
+          ivars: {}
+        "@loaded": 'false'
+        "@model": singleton(::Example109::Comment)
+    ? "(singleton(::Example109::Tag), ::Example109::Associations::HasManyAssociation{},
+      **{  }) with {::Example109::Tag{@generated_relation_methods: nil, @relation_delegate_cache:
+      { singleton(::Example109::Associations::CollectionProxy) => singleton(::Example109::Tag::Example109_Associations_CollectionProxy),
+      singleton(::Example109::Relation) => singleton(::Example109::Tag::Example109_Relation)
+      }}}"
+    : class: "::Example109::Associations::CollectionProxy"
+      ivars:
+        "@association":
+          class: "::Example109::Associations::HasManyAssociation"
+          ivars: {}
+        "@loaded": 'false'
+        "@model": singleton(::Example109::Tag)
   Example109::Base#association:
     ? "(:comments) on ::Example109::Post with {@association_cache: {  }, ::Example109::Article{@_type_candidates_cache:
       ::Concurrent::Map[untyped, untyped]{@backend: {  }, @default_proc: nil}, @relation_delegate_cache:
@@ -20619,7 +20764,13 @@ methods:
       { singleton(::Example109::Associations::CollectionProxy) => singleton(::Example109::Tag::Example109_Associations_CollectionProxy),
       singleton(::Example109::Relation) => singleton(::Example109::Tag::Example109_Relation)
       }}}'
-    : "::Example109::Comment::Example109_Associations_CollectionProxy"
+    : class: "::Example109::Comment::Example109_Associations_CollectionProxy"
+      ivars:
+        "@association":
+          class: "::Example109::Associations::HasManyAssociation"
+          ivars: {}
+        "@loaded": 'false'
+        "@model": singleton(::Example109::Comment)
     ? '(singleton(::Example109::Tag), ::Example109::Associations::HasManyAssociation{},
       **{  }) on singleton(::Example109::Associations::CollectionProxy) with {::Example109::Article{@_type_candidates_cache:
       ::Concurrent::Map[untyped, untyped]{@backend: { "Tag" => ::String }, @default_proc:
@@ -20638,7 +20789,13 @@ methods:
       nil, @relation_delegate_cache: { singleton(::Example109::Associations::CollectionProxy)
       => singleton(::Example109::Tag::Example109_Associations_CollectionProxy), singleton(::Example109::Relation)
       => singleton(::Example109::Tag::Example109_Relation) }}}'
-    : "::Example109::Tag::Example109_Associations_CollectionProxy"
+    : class: "::Example109::Tag::Example109_Associations_CollectionProxy"
+      ivars:
+        "@association":
+          class: "::Example109::Associations::HasManyAssociation"
+          ivars: {}
+        "@loaded": 'false'
+        "@model": singleton(::Example109::Tag)
   Example109::Delegation::ClassMethods#relation_class_for:
     ? "(singleton(::Example109::Comment)) on singleton(::Example109::Associations::CollectionProxy)
       with {::Example109::Comment{@generated_relation_methods: nil, @relation_delegate_cache:
@@ -20886,7 +21043,13 @@ methods:
       => singleton(::Example109::Tag::Example109_Associations_CollectionProxy), singleton(::Example109::Relation)
       => singleton(::Example109::Tag::Example109_Relation) }}, ::Thread{@__rbs_infer__main:
       nil}}'
-    : "::Example109::Comment::Example109_Associations_CollectionProxy"
+    : class: "::Example109::Comment::Example109_Associations_CollectionProxy"
+      ivars:
+        "@association":
+          class: "::Example109::Associations::HasManyAssociation"
+          ivars: {}
+        "@loaded": 'false'
+        "@model": singleton(::Example109::Comment)
   Example109::Reflection.add_reflection:
     "(singleton(::Example109::Article), :tags, ::Example109::Reflection::HasManyReflection)": "{
       :tags => ::Example109::Reflection::HasManyReflection }"
@@ -25261,6 +25424,20 @@ methods:
         "@inverse_of": nil
         "@inverse_which_updates_counter_cache": nil
         "@inverse_which_updates_counter_cache_defined": 'false'
+  Example109::Relation#initialize:
+    ? "(singleton(::Example109::Comment)) with {@association: ::Example109::Associations::HasManyAssociation{},
+      @loaded: nil, @model: nil, @values: nil, ::Example109::Comment{@generated_relation_methods:
+      nil, @relation_delegate_cache: { singleton(::Example109::Associations::CollectionProxy)
+      => singleton(::Example109::Comment::Example109_Associations_CollectionProxy),
+      singleton(::Example109::Relation) => singleton(::Example109::Comment::Example109_Relation)
+      }}}"
+    : bool
+    ? "(singleton(::Example109::Tag)) with {@association: ::Example109::Associations::HasManyAssociation{},
+      @loaded: nil, @model: nil, @values: nil, ::Example109::Tag{@generated_relation_methods:
+      nil, @relation_delegate_cache: { singleton(::Example109::Associations::CollectionProxy)
+      => singleton(::Example109::Tag::Example109_Associations_CollectionProxy), singleton(::Example109::Relation)
+      => singleton(::Example109::Tag::Example109_Relation) }}}"
+    : bool
   Example110::Options.__class_attr_plural_labels:
     "()": "::TrueClass"
     "() with {@generated_option_readers: nil}": "::TrueClass"
@@ -25486,6 +25663,14 @@ methods:
     '("Comment") on singleton(::Example126::Post) with {@types: {  }}': '"Example126::Comment"'
     '("Comment") with {@types: {  }}': '"Example126::Comment"'
   Example126::Reflection.new:
+    "(singleton(::Example126::Base))":
+      class: "::Example126::Reflection"
+      ivars:
+        "@owner": singleton(::Example126::Base)
+    "(singleton(::Example126::Post))":
+      class: "::Example126::Reflection"
+      ivars:
+        "@owner": singleton(::Example126::Post)
     "(singleton(::Example126::Post)) with {::Example126::Post{@types: {  }}}":
       class: "::Example126::Reflection"
       ivars:
@@ -25671,7 +25856,9 @@ methods:
   Example20#record:
     ("denied"): '"denied"'
   Example26::Foo#bazinga:
+    "(singleton(::Example26::Baz))": nil
     "(singleton(::Example26::Baz)) on singleton(::Example26::Bar)": nil
+    "(singleton(::Example26::BazOther))": '"bazingado"'
     "(singleton(::Example26::BazOther)) on singleton(::Example26::BarOther)": '"bazingado"'
   Example28::Foo#bazingado:
     "() &-> :age_after_a_decade": "^(*untyped) -> :age_after_a_decade"
@@ -25694,6 +25881,7 @@ methods:
     "() &-> nil": "^(*untyped) [self: singleton(::Example32::Bar)] -> nil"
     "() on singleton(::Example32::Baz) &-> :age": "^(*untyped) [self: singleton(::Example32::Bar)]
       -> :age"
+    "(singleton(::Example32::Bar))": "(:age | nil)"
     "(singleton(::Example32::Bar)) on singleton(::Example32::Baz)": "(:age | nil)"
   Example33::Foo#bazinga:
     "(singleton(::Example33::Baz)) on singleton(::Example33::Bar)": "(:age | :name_upcase
@@ -25711,8 +25899,10 @@ methods:
       | singleton(::Example33::BarOther))] -> :age"
     "() on singleton(::Example33::BazOther) &-> :name_upcase": "^(*untyped) [self:
       (singleton(::Example33::Bar) | singleton(::Example33::BarOther))] -> :name_upcase"
+    "(singleton(::Example33::Bar))": "(:age | :name_upcase | nil)"
     "(singleton(::Example33::Bar)) on singleton(::Example33::Baz)": "(:age | :name_upcase
       | nil)"
+    "(singleton(::Example33::BarOther))": "(:age | :name_upcase | nil)"
     "(singleton(::Example33::BarOther)) on singleton(::Example33::BazOther)": "(:age
       | :name_upcase | nil)"
   Example34::Foo#included:
@@ -25722,6 +25912,7 @@ methods:
       nil"
     "() on singleton(::Example34::Baz) &-> :age": "^(*untyped) [self: (singleton(::Example34::Bar)
       | ::Module)] -> :age"
+    "(singleton(::Example34::Bar))": "(:age | nil)"
     "(singleton(::Example34::Bar)) on singleton(::Example34::Baz)": "(:age | nil)"
   Example35::Foo.bazinga:
     "(singleton(::Example35::Baz)) on singleton(::Example35::Bar)": "(:age | nil)"
@@ -25730,18 +25921,21 @@ methods:
     "() &-> nil": "^(*untyped) [self: singleton(::Example35::Bar)] -> nil"
     "() on singleton(::Example35::Baz) &-> :age": "^(*untyped) [self: singleton(::Example35::Bar)]
       -> :age"
+    "(singleton(::Example35::Bar))": "(:age | nil)"
     "(singleton(::Example35::Bar)) on singleton(::Example35::Baz)": "(:age | nil)"
   Example36::Foo.bazingado:
     "() &-> :age": "^(*untyped) [self: singleton(::Example36::Bar)] -> :age"
     "() &-> nil": "^(*untyped) [self: singleton(::Example36::Bar)] -> nil"
     "() on singleton(::Example36::Baz) &-> :age": "^(*untyped) [self: singleton(::Example36::Bar)]
       -> :age"
+    "(singleton(::Example36::Bar))": "(:age | nil)"
     "(singleton(::Example36::Bar)) on singleton(::Example36::Baz)": "(:age | nil)"
   Example37::Foo#bazingado:
     "() &-> :age": "^(*untyped) [self: singleton(::Example37::Bar)] -> :age"
     "() &-> nil": "^(*untyped) [self: singleton(::Example37::Bar)] -> nil"
     "() on singleton(::Example37::Baz) &-> :age": "^(*untyped) [self: singleton(::Example37::Bar)]
       -> :age"
+    "(singleton(::Example37::Bar))": "(:age | nil)"
     "(singleton(::Example37::Bar)) on singleton(::Example37::Baz)": "(:age | nil)"
   Example38::Foo#bazingado:
     "() &-> :age": "^(*untyped) [self: singleton(::Example38::Bar)] -> :age"
@@ -25751,6 +25945,7 @@ methods:
       -> :age"
     "() on singleton(::Example38::BazOther) &-> :name": "^(*untyped) [self: singleton(::Example38::Bar)]
       -> :name"
+    "(singleton(::Example38::Bar))": "(:age | :name | nil)"
   Example39::Foo#bananed:
     "() &-> :age": "^(*untyped) [self: ::Module] -> :age"
     "() &-> nil": "^(*untyped) [self: ::Module] -> nil"
@@ -25770,11 +25965,16 @@ methods:
     "(nil) on singleton(::Example3::Foo)": nil
     "(nil) on singleton(::Example3::Foo) with {::Example13::Registry{@registry_instance: nil}, ::Thread{@__rbs_infer__main: nil}}": nil
     "(nil) with {::Example13::Registry{@registry_instance: nil}, ::Thread{@__rbs_infer__main: nil}}": nil
+  Example40::Bazinga#bazingado:
+    "(singleton(::Example40::Bar))": "(:age | :name | nil)"
+  Example40::Foo#bazingado:
+    "(singleton(::Example40::Bar))": "(:age | :name | nil)"
   Example41::Foo#included:
     "() &-> :age": "^(*untyped) [self: ::Module] -> :age"
     "() &-> nil": "^(*untyped) [self: ::Module] -> nil"
     "() on singleton(::Example41::Baz) &-> :age": "^(*untyped) [self: ::Module] ->
       :age"
+    "(singleton(::Example41::Bar))": "(:age | nil)"
     "(singleton(::Example41::Bar)) on singleton(::Example41::Baz)": "(:age | nil)"
   Example42::Foo#bazingado:
     "() &-> :age": "^(*untyped) [self: (singleton(::Example42::Bar) | singleton(::Example42::BarOther))]
@@ -25783,10 +25983,13 @@ methods:
       -> nil"
     "() on singleton(::Example42::Baz) &-> :age": "^(*untyped) [self: (singleton(::Example42::Bar)
       | singleton(::Example42::BarOther))] -> :age"
+    "(singleton(::Example42::Bar))": "(:age | nil)"
     "(singleton(::Example42::Bar)) on singleton(::Example42::Baz)": "(:age | nil)"
+    "(singleton(::Example42::BarOther))": "(:age | nil)"
     "(singleton(::Example42::BarOther)) on singleton(::Example42::Baz)": "(:age |
       nil)"
   Example43::Foo#bazinga:
+    "(singleton(::Example43::Baz))": "::Array[singleton(::Example43::Baz)]"
     "(singleton(::Example43::Baz)) on singleton(::Example43::Bar)": "::Array[singleton(::Example43::Baz)]"
     "(singleton(::Example43::Baz)) on singleton(::Example43::BarOther)": "::Array[singleton(::Example43::Baz)]"
   Example43::Foo#bazingado:
@@ -25802,16 +26005,21 @@ methods:
     "() on singleton(::Example43::BazOther) &-> :name": "^(*untyped) [self: (singleton(::Example43::Bar)
       | singleton(::Example43::BarOther) | singleton(::Example43::BarOther2))] ->
       :name"
+    "(singleton(::Example43::Bar))": "(:age | :name | nil)"
     "(singleton(::Example43::Bar)) on singleton(::Example43::Baz)": "(:age | :name
       | nil)"
+    "(singleton(::Example43::BarOther))": "(:age | :name | nil)"
     "(singleton(::Example43::BarOther)) on singleton(::Example43::Baz)": "(:age |
       :name | nil)"
+    "(singleton(::Example43::BarOther2))": "(:age | :name | nil)"
   Example44::Foo#included:
     "() &-> :age": "^(*untyped) [self: ::Module] -> :age"
     "() &-> nil": "^(*untyped) [self: ::Module] -> nil"
     "() on singleton(::Example44::Baz) &-> :age": "^(*untyped) [self: ::Module] ->
       :age"
+    "(singleton(::Example44::Bar))": "(:age | nil)"
     "(singleton(::Example44::Bar)) on singleton(::Example44::Baz)": "(:age | nil)"
+    "(singleton(::Example44::BarOther))": "(:age | nil)"
     "(singleton(::Example44::BarOther)) on singleton(::Example44::Baz)": "(:age |
       nil)"
   Example45::Foo#banana_class_method:
@@ -25822,6 +26030,7 @@ methods:
   Example47::Foo#banana_class_method:
     "() &-> nil": nil
   Example48::Foo#included:
+    "(singleton(::Example48::Bar))": singleton(::Example48::Bar)
     "(singleton(::Example48::Bar)) on singleton(::Example48::Baz)": singleton(::Example48::Bar)
   Example4::Foo.name=:
     ("John Doe"): '"John Doe"'
@@ -25834,19 +26043,23 @@ methods:
   Example52::Foo#banana_class_method:
     "() &-> nil": nil
   Example52::Foo#included:
+    "(singleton(::Example52::Bar))": "(singleton(::Example52::Bar) | nil)"
     "(singleton(::Example52::Bar)) on singleton(::Example52::Baz)": "(singleton(::Example52::Bar)
       | nil)"
   Example53::Foo#banana_class_method:
     "() &-> nil": nil
   Example53::Foo#included:
+    "(singleton(::Example53::Bar))": "(singleton(::Example53::Bar) | nil)"
     "(singleton(::Example53::Bar)) on singleton(::Example53::Baz)": "(singleton(::Example53::Bar)
       | nil)"
   Example54::Foo#banana_class_method:
     "() &-> nil": nil
   Example54::Foo#included:
+    "(singleton(::Example54::Bar))": "(singleton(::Example54::Bar) | nil)"
     "(singleton(::Example54::Bar)) on singleton(::Example54::Baz)": "(singleton(::Example54::Bar)
       | nil)"
   Example55::Foo#included:
+    "(singleton(::Example55::Bar))": "(singleton(::Example55::Bar) | nil)"
     "(singleton(::Example55::Bar)) on singleton(::Example55::Baz)": "(singleton(::Example55::Bar)
       | nil)"
   Example61.normalize:
@@ -25857,6 +26070,13 @@ methods:
     "() &-> nil": "^(*untyped) [self: ::Module] -> nil"
     "() on singleton(::Example62::Shared) &-> :hallmark": "^(*untyped) [self: ::Module]
       -> :hallmark"
+  Example62::Deferring.extended:
+    "(singleton(::Example62::Middle))":
+      class: "::Array[untyped]"
+      ivars: {}
+    "(singleton(::Example62::Shared))":
+      class: "::Array[untyped]"
+      ivars: {}
   Example62::Slots#hallmark=:
     ("value"): '"value"'
   Example65::Dispatcher.dispatch:
@@ -26870,104 +27090,200 @@ methods:
     "(::Module{}) on singleton(::Example53::Baz::BananaMethods)": "::Module"
     "(::Module{}) on singleton(::Example54::Baz::BananaMethods)": "::Module"
     "(::Module{}) on singleton(::Example55::Baz::BananaMethods)": "::Module"
+    "(singleton(::ActionText::Attribute))": singleton(::ActionText::Attribute)
     "(singleton(::ActionText::Attribute)) on singleton(::ActiveSupport::Concern)": singleton(::ActionText::Attribute)
+    "(singleton(::ActiveRecord::Base))": singleton(::ActiveRecord::Base)
     "(singleton(::ActiveRecord::Base)) on singleton(::ActionText::Attribute::ClassMethods)": singleton(::ActiveRecord::Base)
+    "(singleton(::ActiveSupport::Inflector))": singleton(::ActiveSupport::Inflector)
     "(singleton(::ActiveSupport::Inflector)) on singleton(::ActiveSupport::Inflector)": singleton(::ActiveSupport::Inflector)
+    "(singleton(::Commentable))": singleton(::Commentable)
     "(singleton(::Commentable)) on singleton(::ActiveSupport::Concern)": singleton(::Commentable)
+    "(singleton(::Concurrent))": singleton(::Concurrent)
     "(singleton(::Concurrent)) on singleton(::Concurrent::Utility::EngineDetector)": singleton(::Concurrent)
+    "(singleton(::Eventable))": singleton(::Eventable)
     "(singleton(::Eventable)) on singleton(::ActiveSupport::Concern)": singleton(::Eventable)
+    "(singleton(::Example101::Assoc))": singleton(::Example101::Assoc)
     "(singleton(::Example101::Assoc)) on singleton(::ActiveSupport::Concern)": singleton(::Example101::Assoc)
+    "(singleton(::Example101::Post))": singleton(::Example101::Post)
     "(singleton(::Example101::Post)) on singleton(::Example101::Assoc::ClassMethods)": singleton(::Example101::Post)
+    "(singleton(::Example109::Base))": singleton(::Example109::Base)
     "(singleton(::Example109::Base)) on singleton(::Example109::Associations::ClassMethods)": singleton(::Example109::Base)
     "(singleton(::Example109::Base)) on singleton(::Example109::Core::ClassMethods)": singleton(::Example109::Base)
     "(singleton(::Example109::Base)) on singleton(::Example109::Delegation::DelegateCache)": singleton(::Example109::Base)
     "(singleton(::Example109::Base)) on singleton(::Example109::Reflection::ClassMethods)": singleton(::Example109::Base)
+    "(singleton(::Example109::Relation))": singleton(::Example109::Relation)
     "(singleton(::Example109::Relation)) on singleton(::Example109::Delegation::ClassMethods)": singleton(::Example109::Relation)
+    "(singleton(::Example22::Bar))": singleton(::Example22::Bar)
     "(singleton(::Example22::Bar)) on singleton(::Example22::Foo)": singleton(::Example22::Bar)
+    "(singleton(::Example23::Bar))": singleton(::Example23::Bar)
     "(singleton(::Example23::Bar)) on singleton(::Example23::Foo)": singleton(::Example23::Bar)
+    "(singleton(::Example23::BarOther))": singleton(::Example23::BarOther)
     "(singleton(::Example23::BarOther)) on singleton(::Example23::Foo)": singleton(::Example23::BarOther)
+    "(singleton(::Example23::Baz))": singleton(::Example23::Baz)
     "(singleton(::Example23::Baz)) on singleton(::Example23::Foo)": singleton(::Example23::Baz)
+    "(singleton(::Example24::Bar))": singleton(::Example24::Bar)
     "(singleton(::Example24::Bar)) on singleton(::Example24::Foo)": singleton(::Example24::Bar)
+    "(singleton(::Example24::BarOther))": singleton(::Example24::BarOther)
     "(singleton(::Example24::BarOther)) on singleton(::Example24::Foo)": singleton(::Example24::BarOther)
+    "(singleton(::Example24::Baz))": singleton(::Example24::Baz)
     "(singleton(::Example24::Baz)) on singleton(::Example24::Foo)": singleton(::Example24::Baz)
+    "(singleton(::Example25::Bar))": singleton(::Example25::Bar)
     "(singleton(::Example25::Bar)) on singleton(::Example25::Foo)": singleton(::Example25::Bar)
+    "(singleton(::Example25::BarOther))": singleton(::Example25::BarOther)
     "(singleton(::Example25::BarOther)) on singleton(::Example25::Foo)": singleton(::Example25::BarOther)
+    "(singleton(::Example25::Baz))": singleton(::Example25::Baz)
     "(singleton(::Example25::Baz)) on singleton(::Example25::Foo)": singleton(::Example25::Baz)
+    "(singleton(::Example25::BazOther))": singleton(::Example25::BazOther)
     "(singleton(::Example25::BazOther)) on singleton(::Example25::Foo)": singleton(::Example25::BazOther)
+    "(singleton(::Example26::Bar))": singleton(::Example26::Bar)
     "(singleton(::Example26::Bar)) on singleton(::Example26::Foo)": singleton(::Example26::Bar)
+    "(singleton(::Example26::BarOther))": singleton(::Example26::BarOther)
     "(singleton(::Example26::BarOther)) on singleton(::Example26::Foo)": singleton(::Example26::BarOther)
+    "(singleton(::Example26::Baz))": singleton(::Example26::Baz)
     "(singleton(::Example26::Baz)) on singleton(::Example26::Foo)": singleton(::Example26::Baz)
+    "(singleton(::Example26::BazOther))": singleton(::Example26::BazOther)
     "(singleton(::Example26::BazOther)) on singleton(::Example26::Foo)": singleton(::Example26::BazOther)
+    "(singleton(::Example27::Bar))": singleton(::Example27::Bar)
     "(singleton(::Example27::Bar)) on singleton(::Example27::Foo)": singleton(::Example27::Bar)
+    "(singleton(::Example27::Baz))": singleton(::Example27::Baz)
     "(singleton(::Example27::Baz)) on singleton(::Example27::Foo)": singleton(::Example27::Baz)
+    "(singleton(::Example28::Bar))": singleton(::Example28::Bar)
     "(singleton(::Example28::Bar)) on singleton(::Example28::Foo)": singleton(::Example28::Bar)
+    "(singleton(::Example28::Baz))": singleton(::Example28::Baz)
     "(singleton(::Example28::Baz)) on singleton(::Example28::Foo)": singleton(::Example28::Baz)
+    "(singleton(::Example29::Bar))": singleton(::Example29::Bar)
     "(singleton(::Example29::Bar)) on singleton(::Example29::Foo)": singleton(::Example29::Bar)
+    "(singleton(::Example29::BarOther))": singleton(::Example29::BarOther)
     "(singleton(::Example29::BarOther)) on singleton(::Example29::Foo)": singleton(::Example29::BarOther)
+    "(singleton(::Example29::Baz))": singleton(::Example29::Baz)
     "(singleton(::Example29::Baz)) on singleton(::Example29::Foo)": singleton(::Example29::Baz)
+    "(singleton(::Example29::BazOther))": singleton(::Example29::BazOther)
     "(singleton(::Example29::BazOther)) on singleton(::Example29::Foo)": singleton(::Example29::BazOther)
+    "(singleton(::Example31::Bar))": singleton(::Example31::Bar)
     "(singleton(::Example31::Bar)) on singleton(::Example31::Foo)": singleton(::Example31::Bar)
+    "(singleton(::Example31::Baz))": singleton(::Example31::Baz)
     "(singleton(::Example31::Baz)) on singleton(::Example31::Foo)": singleton(::Example31::Baz)
+    "(singleton(::Example32::Bar))": singleton(::Example32::Bar)
     "(singleton(::Example32::Bar)) on singleton(::Example32::Foo)": singleton(::Example32::Bar)
+    "(singleton(::Example32::Baz))": singleton(::Example32::Baz)
     "(singleton(::Example32::Baz)) on singleton(::Example32::Foo)": singleton(::Example32::Baz)
+    "(singleton(::Example33::Bar))": singleton(::Example33::Bar)
     "(singleton(::Example33::Bar)) on singleton(::Example33::Foo)": singleton(::Example33::Bar)
+    "(singleton(::Example33::BarOther))": singleton(::Example33::BarOther)
     "(singleton(::Example33::BarOther)) on singleton(::Example33::Foo)": singleton(::Example33::BarOther)
+    "(singleton(::Example33::Baz))": singleton(::Example33::Baz)
     "(singleton(::Example33::Baz)) on singleton(::Example33::Foo)": singleton(::Example33::Baz)
+    "(singleton(::Example33::BazOther))": singleton(::Example33::BazOther)
     "(singleton(::Example33::BazOther)) on singleton(::Example33::Foo)": singleton(::Example33::BazOther)
+    "(singleton(::Example34::Bar))": singleton(::Example34::Bar)
     "(singleton(::Example34::Bar)) on singleton(::Example34::Foo)": singleton(::Example34::Bar)
+    "(singleton(::Example34::Baz))": singleton(::Example34::Baz)
     "(singleton(::Example34::Baz)) on singleton(::Example34::Foo)": singleton(::Example34::Baz)
+    "(singleton(::Example37::Bar))": singleton(::Example37::Bar)
     "(singleton(::Example37::Bar)) on singleton(::Example37::Foo)": singleton(::Example37::Bar)
+    "(singleton(::Example37::Baz))": singleton(::Example37::Baz)
     "(singleton(::Example37::Baz)) on singleton(::Example37::Foo)": singleton(::Example37::Baz)
+    "(singleton(::Example38::Bar))": singleton(::Example38::Bar)
     "(singleton(::Example38::Bar)) on singleton(::Example38::Foo)": singleton(::Example38::Bar)
+    "(singleton(::Example38::Baz))": singleton(::Example38::Baz)
     "(singleton(::Example38::Baz)) on singleton(::Example38::Foo)": singleton(::Example38::Baz)
+    "(singleton(::Example38::BazOther))": singleton(::Example38::BazOther)
     "(singleton(::Example38::BazOther)) on singleton(::Example38::Foo)": singleton(::Example38::BazOther)
+    "(singleton(::Example39::Bar))": singleton(::Example39::Bar)
     "(singleton(::Example39::Bar)) on singleton(::Example39::Foo)": singleton(::Example39::Bar)
+    "(singleton(::Example39::Baz))": singleton(::Example39::Baz)
     "(singleton(::Example39::Baz)) on singleton(::Example39::Foo)": singleton(::Example39::Baz)
+    "(singleton(::Example40::Bar))": singleton(::Example40::Bar)
     "(singleton(::Example40::Bar)) on singleton(::Example40::Foo)": singleton(::Example40::Bar)
+    "(singleton(::Example40::Baz))": singleton(::Example40::Baz)
     "(singleton(::Example40::Baz)) on singleton(::Example40::Foo)": singleton(::Example40::Baz)
+    "(singleton(::Example40::BazOther))": singleton(::Example40::BazOther)
     "(singleton(::Example40::BazOther)) on singleton(::Example40::Foo)": singleton(::Example40::BazOther)
+    "(singleton(::Example41::Bar))": singleton(::Example41::Bar)
     "(singleton(::Example41::Bar)) on singleton(::Example41::Foo)": singleton(::Example41::Bar)
+    "(singleton(::Example41::Baz))": singleton(::Example41::Baz)
     "(singleton(::Example41::Baz)) on singleton(::Example41::Foo)": singleton(::Example41::Baz)
+    "(singleton(::Example42::Bar))": singleton(::Example42::Bar)
     "(singleton(::Example42::Bar)) on singleton(::Example42::Foo)": singleton(::Example42::Bar)
+    "(singleton(::Example42::BarOther))": singleton(::Example42::BarOther)
     "(singleton(::Example42::BarOther)) on singleton(::Example42::Foo)": singleton(::Example42::BarOther)
+    "(singleton(::Example42::Baz))": singleton(::Example42::Baz)
     "(singleton(::Example42::Baz)) on singleton(::Example42::Foo)": singleton(::Example42::Baz)
+    "(singleton(::Example43::Bar))": singleton(::Example43::Bar)
     "(singleton(::Example43::Bar)) on singleton(::Example43::Foo)": singleton(::Example43::Bar)
+    "(singleton(::Example43::BarOther))": singleton(::Example43::BarOther)
     "(singleton(::Example43::BarOther)) on singleton(::Example43::Foo)": singleton(::Example43::BarOther)
+    "(singleton(::Example43::BarOther2))": singleton(::Example43::BarOther2)
     "(singleton(::Example43::BarOther2)) on singleton(::Example43::Foo)": singleton(::Example43::BarOther2)
+    "(singleton(::Example43::Baz))": singleton(::Example43::Baz)
     "(singleton(::Example43::Baz)) on singleton(::Example43::Foo)": singleton(::Example43::Baz)
+    "(singleton(::Example43::BazOther))": singleton(::Example43::BazOther)
     "(singleton(::Example43::BazOther)) on singleton(::Example43::Foo)": singleton(::Example43::BazOther)
+    "(singleton(::Example44::Bar))": singleton(::Example44::Bar)
     "(singleton(::Example44::Bar)) on singleton(::Example44::Foo)": singleton(::Example44::Bar)
+    "(singleton(::Example44::BarOther))": singleton(::Example44::BarOther)
     "(singleton(::Example44::BarOther)) on singleton(::Example44::Foo)": singleton(::Example44::BarOther)
+    "(singleton(::Example44::Baz))": singleton(::Example44::Baz)
     "(singleton(::Example44::Baz)) on singleton(::Example44::Foo)": singleton(::Example44::Baz)
+    "(singleton(::Example45::Baz))": singleton(::Example45::Baz)
     "(singleton(::Example45::Baz)) on singleton(::Example45::Foo)": singleton(::Example45::Baz)
+    "(singleton(::Example47::Bar))": singleton(::Example47::Bar)
     "(singleton(::Example47::Bar)) on singleton(::Example47::Baz::BananaMethods)": singleton(::Example47::Bar)
+    "(singleton(::Example47::Baz))": singleton(::Example47::Baz)
     "(singleton(::Example47::Baz)) on singleton(::Example47::Foo)": singleton(::Example47::Baz)
+    "(singleton(::Example48::Bar))": singleton(::Example48::Bar)
     "(singleton(::Example48::Bar)) on singleton(::Example48::Baz::BananaMethods)": singleton(::Example48::Bar)
+    "(singleton(::Example48::Baz))": singleton(::Example48::Baz)
     "(singleton(::Example48::Baz)) on singleton(::Example48::Foo)": singleton(::Example48::Baz)
+    "(singleton(::Example49::Bar))": singleton(::Example49::Bar)
     "(singleton(::Example49::Bar)) on singleton(::Example49::Baz)": singleton(::Example49::Bar)
+    "(singleton(::Example50::Bar))": singleton(::Example50::Bar)
     "(singleton(::Example50::Bar)) on singleton(::Example50::Baz::BananaMethods)": singleton(::Example50::Bar)
+    "(singleton(::Example50::Baz))": singleton(::Example50::Baz)
     "(singleton(::Example50::Baz)) on singleton(::Example50::Foo)": singleton(::Example50::Baz)
+    "(singleton(::Example51::Baz))": singleton(::Example51::Baz)
     "(singleton(::Example51::Baz)) on singleton(::Example51::Foo)": singleton(::Example51::Baz)
+    "(singleton(::Example52::Bar))": singleton(::Example52::Bar)
     "(singleton(::Example52::Bar)) on singleton(::Example52::Baz::BananaMethods)": singleton(::Example52::Bar)
+    "(singleton(::Example52::Baz))": singleton(::Example52::Baz)
     "(singleton(::Example52::Baz)) on singleton(::Example52::Foo)": singleton(::Example52::Baz)
+    "(singleton(::Example53::Bar))": singleton(::Example53::Bar)
     "(singleton(::Example53::Bar)) on singleton(::Example53::Baz::BananaMethods)": singleton(::Example53::Bar)
+    "(singleton(::Example53::Baz))": singleton(::Example53::Baz)
     "(singleton(::Example53::Baz)) on singleton(::Example53::Foo)": singleton(::Example53::Baz)
+    "(singleton(::Example54::Bar))": singleton(::Example54::Bar)
     "(singleton(::Example54::Bar)) on singleton(::Example54::Baz::BananaMethods)": singleton(::Example54::Bar)
+    "(singleton(::Example54::Baz))": singleton(::Example54::Baz)
     "(singleton(::Example54::Baz)) on singleton(::Example54::Foo)": singleton(::Example54::Baz)
+    "(singleton(::Example55::Bar))": singleton(::Example55::Bar)
     "(singleton(::Example55::Bar)) on singleton(::Example55::Baz::BananaMethods)": singleton(::Example55::Bar)
+    "(singleton(::Example55::Baz))": singleton(::Example55::Baz)
     "(singleton(::Example55::Baz)) on singleton(::Example55::Foo)": singleton(::Example55::Baz)
+    "(singleton(::Example57::Fields))": singleton(::Example57::Fields)
     "(singleton(::Example57::Fields)) on singleton(::ActiveSupport::Concern)": singleton(::Example57::Fields)
+    "(singleton(::Example57Windowed))": singleton(::Example57Windowed)
     "(singleton(::Example57Windowed)) on singleton(::ActiveSupport::Concern)": singleton(::Example57Windowed)
+    "(singleton(::Example58))": singleton(::Example58)
     "(singleton(::Example58)) on singleton(::Example58::Defaults::ClassMethods)": singleton(::Example58)
+    "(singleton(::Example58::Defaults))": singleton(::Example58::Defaults)
     "(singleton(::Example58::Defaults)) on singleton(::ActiveSupport::Concern)": singleton(::Example58::Defaults)
+    "(singleton(::Example59))": singleton(::Example59)
     "(singleton(::Example59)) on singleton(::Example59::Naming::ClassMethods)": singleton(::Example59)
+    "(singleton(::Example59::Naming))": singleton(::Example59::Naming)
     "(singleton(::Example59::Naming)) on singleton(::ActiveSupport::Concern)": singleton(::Example59::Naming)
+    "(singleton(::Example60))": singleton(::Example60)
     "(singleton(::Example60)) on singleton(::Example60::Labels::ClassMethods)": singleton(::Example60)
+    "(singleton(::Example60::Labels))": singleton(::Example60::Labels)
     "(singleton(::Example60::Labels)) on singleton(::ActiveSupport::Concern)": singleton(::Example60::Labels)
+    "(singleton(::Example62::Middle))": singleton(::Example62::Middle)
     "(singleton(::Example62::Middle)) on singleton(::Example62::Deferring)": singleton(::Example62::Middle)
+    "(singleton(::Example62::Shared))": singleton(::Example62::Shared)
     "(singleton(::Example62::Shared)) on singleton(::Example62::Deferring)": singleton(::Example62::Shared)
+    "(singleton(::Example64))": singleton(::Example64)
     "(singleton(::Example64)) on singleton(::Vault::Totaled::ClassMethods)": singleton(::Example64)
+    "(singleton(::Example66Override))": singleton(::Example66Override)
     "(singleton(::Example66Override)) on singleton(::ActiveSupport::Concern)": singleton(::Example66Override)
+    "(singleton(::Example71::Mixed))": singleton(::Example71::Mixed)
     "(singleton(::Example71::Mixed)) on singleton(::Example71::Writes)": singleton(::Example71::Mixed)
     ? "(singleton(::Example90::Base)) on singleton(::Example90::Core::ClassMethods)
       with {::Example90::Base{@generated_association_methods: nil}}"
@@ -26977,21 +27293,36 @@ methods:
       with {::Example91::Base{@generated_association_methods: nil}}"
     : singleton(::Example91::Base)
     "(singleton(::Example91::Base)) with {::Example91::Base{@generated_association_methods: nil}}": singleton(::Example91::Base)
+    "(singleton(::FilterConfiguration))": singleton(::FilterConfiguration)
     "(singleton(::FilterConfiguration)) on singleton(::ActiveSupport::Concern)": singleton(::FilterConfiguration)
+    "(singleton(::IncludedHook::Homespun))": singleton(::IncludedHook::Homespun)
     "(singleton(::IncludedHook::Homespun)) on singleton(::IncludedHook::HomeMade)": singleton(::IncludedHook::Homespun)
+    "(singleton(::IncludedHook::Sugared))": singleton(::IncludedHook::Sugared)
     "(singleton(::IncludedHook::Sugared)) on singleton(::ActiveSupport::Concern)": singleton(::IncludedHook::Sugared)
+    "(singleton(::Post))": singleton(::Post)
     "(singleton(::Post)) on singleton(::Enumerize)": singleton(::Post)
     "(singleton(::Post)) on singleton(::Post::Taggable::ClassMethods)": singleton(::Post)
+    "(singleton(::Post::Commentable))": singleton(::Post::Commentable)
     "(singleton(::Post::Commentable)) on singleton(::ActiveSupport::Concern)": singleton(::Post::Commentable)
+    "(singleton(::Post::Exportable))": singleton(::Post::Exportable)
     "(singleton(::Post::Exportable)) on singleton(::ActiveSupport::Concern)": singleton(::Post::Exportable)
+    "(singleton(::Post::Notifiable))": singleton(::Post::Notifiable)
     "(singleton(::Post::Notifiable)) on singleton(::ActiveSupport::Concern)": singleton(::Post::Notifiable)
+    "(singleton(::Post::Taggable))": singleton(::Post::Taggable)
     "(singleton(::Post::Taggable)) on singleton(::ActiveSupport::Concern)": singleton(::Post::Taggable)
+    "(singleton(::Test::Filtrable))": singleton(::Test::Filtrable)
     "(singleton(::Test::Filtrable)) on singleton(::ActiveSupport::Concern)": singleton(::Test::Filtrable)
+    "(singleton(::User::Displayable))": singleton(::User::Displayable)
     "(singleton(::User::Displayable)) on singleton(::ActiveSupport::Concern)": singleton(::User::Displayable)
+    "(singleton(::User::Notifiable))": singleton(::User::Notifiable)
     "(singleton(::User::Notifiable)) on singleton(::ActiveSupport::Concern)": singleton(::User::Notifiable)
+    "(singleton(::User::Recoverable))": singleton(::User::Recoverable)
     "(singleton(::User::Recoverable)) on singleton(::ActiveSupport::Concern)": singleton(::User::Recoverable)
+    "(singleton(::Vault::Totaled))": singleton(::Vault::Totaled)
     "(singleton(::Vault::Totaled)) on singleton(::ActiveSupport::Concern)": singleton(::Vault::Totaled)
+    "(singleton(::Widget::Closeable))": singleton(::Widget::Closeable)
     "(singleton(::Widget::Closeable)) on singleton(::ActiveSupport::Concern)": singleton(::Widget::Closeable)
+    "(singleton(::Widget::Publishable))": singleton(::Widget::Publishable)
     "(singleton(::Widget::Publishable)) on singleton(::ActiveSupport::Concern)": singleton(::Widget::Publishable)
   Module#include:
     ? "(::Module) with {@_type_candidates_cache: ::Concurrent::Map[untyped, untyped]{@backend:
@@ -27236,6 +27567,11 @@ methods:
     "(singleton(::Example90::Core::ClassMethods)) with {@generated_association_methods: nil}": self
     "(singleton(::Example91::Core::ClassMethods)) on singleton(::Example91::Base) with {@generated_association_methods: nil}": self
     "(singleton(::Example91::Core::ClassMethods)) with {@generated_association_methods: nil}": self
+  Post::Archiver.new:
+    "(singleton(::Post::Archiver))":
+      class: "::Post::Archiver"
+      ivars:
+        "@post": singleton(::Post::Archiver)
   PostFiltering.new:
     "(((::User & ::User::Validated) | ::User), (::Post & ::Post::Validated), expanded: false)":
       class: "::PostFiltering"
@@ -28644,6 +28980,7 @@ declarations:
   ActiveSupport::Concern#included: "(untyped | ^(*untyped) -> (:creation_window |
     :window_days | :relevant? | :badge | :stamp | false | untyped | :prepend_order_marker
     | nil))"
+  ActiveSupport::Concern.extended: "::Array[untyped]"
   ActiveSupport::Inflector#camelize: (::String | "Comment" | "Tag")
   ActiveSupport::Inflector#demodulize: ("Post" | "Article")
   ActiveSupport::Inflector#inflections: "(::ActiveSupport::Inflector::Inflections
@@ -28782,6 +29119,7 @@ declarations:
   Example38::Foo#bazingado: "(:age | :name | nil | ^(*untyped) [self: singleton(::Example38::Bar)]
     -> (:age | :name))"
   Example39::Foo#bananed: "^(*untyped) [self: ::Module] -> :age"
+  Example40::Bazinga#bazingado: "(:age | :name | nil | ^(*untyped) -> (:age | :name))"
   Example41::Foo#included: "(:age | nil | ^(*untyped) [self: ::Module] -> :age)"
   Example42::Foo#bazingado: "(:age | nil | ^(*untyped) [self: (singleton(::Example42::Bar)
     | singleton(::Example42::BarOther))] -> :age)"
@@ -117855,7 +118193,15 @@ exits:
       => singleton(::Example109::Tag::Example109_Associations_CollectionProxy), singleton(::Example109::Relation)
       => singleton(::Example109::Tag::Example109_Relation) }}, ::Thread{@__rbs_infer__main:
       nil}}'
-    : ivars: {}
+    : ivars:
+        "@proxy":
+          class: "::Example109::Tag::Example109_Associations_CollectionProxy"
+          ivars:
+            "@association":
+              class: "::Example109::Associations::HasManyAssociation"
+              ivars: {}
+            "@loaded": 'false'
+            "@model": singleton(::Example109::Tag)
       classes:
         "::Example102::Locales":
           "@fallback_chains": nil
@@ -117880,7 +118226,12 @@ exits:
             record:
               singleton(::Example109::Relation): singleton(::Example109::Post::Example109_Relation)
               singleton(::Example109::Associations::CollectionProxy): singleton(::Example109::Post::Example109_Associations_CollectionProxy)
-        "::Example109::Tag": {}
+        "::Example109::Tag":
+          "@generated_relation_methods": nil
+          "@relation_delegate_cache":
+            record:
+              singleton(::Example109::Relation): singleton(::Example109::Tag::Example109_Relation)
+              singleton(::Example109::Associations::CollectionProxy): singleton(::Example109::Tag::Example109_Associations_CollectionProxy)
         "::Example109::Article":
           "@_type_candidates_cache":
             class: "::Concurrent::Map[untyped, untyped]"
@@ -118138,11 +118489,24 @@ exits:
       => singleton(::Example109::Tag::Example109_Associations_CollectionProxy), singleton(::Example109::Relation)
       => singleton(::Example109::Tag::Example109_Relation) }}, ::Thread{@__rbs_infer__main:
       nil}}'
-    : ivars: {}
+    : ivars:
+        "@proxy":
+          class: "::Example109::Comment::Example109_Associations_CollectionProxy"
+          ivars:
+            "@association":
+              class: "::Example109::Associations::HasManyAssociation"
+              ivars: {}
+            "@loaded": 'false'
+            "@model": singleton(::Example109::Comment)
       classes:
         "::Example102::Locales":
           "@fallback_chains": nil
-        "::Example109::Comment": {}
+        "::Example109::Comment":
+          "@generated_relation_methods": nil
+          "@relation_delegate_cache":
+            record:
+              singleton(::Example109::Relation): singleton(::Example109::Comment::Example109_Relation)
+              singleton(::Example109::Associations::CollectionProxy): singleton(::Example109::Comment::Example109_Associations_CollectionProxy)
         "::Example109::Post":
           "@_type_candidates_cache":
             class: "::Concurrent::Map[untyped, untyped]"
@@ -119222,6 +119586,43 @@ exits:
             ivars: {}
         "::Thread":
           "@__rbs_infer__main": nil
+  Example109::Associations::CollectionProxy.new:
+    ? "(singleton(::Example109::Comment), ::Example109::Associations::HasManyAssociation{},
+      **{  }) with {::Example109::Comment{@generated_relation_methods: nil, @relation_delegate_cache:
+      { singleton(::Example109::Associations::CollectionProxy) => singleton(::Example109::Comment::Example109_Associations_CollectionProxy),
+      singleton(::Example109::Relation) => singleton(::Example109::Comment::Example109_Relation)
+      }}}"
+    : ivars:
+        "@model": singleton(::Example109::Comment)
+        "@loaded": 'false'
+        "@association":
+          class: "::Example109::Associations::HasManyAssociation"
+          ivars: {}
+      classes:
+        "::Example109::Comment":
+          "@generated_relation_methods": nil
+          "@relation_delegate_cache":
+            record:
+              singleton(::Example109::Relation): singleton(::Example109::Comment::Example109_Relation)
+              singleton(::Example109::Associations::CollectionProxy): singleton(::Example109::Comment::Example109_Associations_CollectionProxy)
+    ? "(singleton(::Example109::Tag), ::Example109::Associations::HasManyAssociation{},
+      **{  }) with {::Example109::Tag{@generated_relation_methods: nil, @relation_delegate_cache:
+      { singleton(::Example109::Associations::CollectionProxy) => singleton(::Example109::Tag::Example109_Associations_CollectionProxy),
+      singleton(::Example109::Relation) => singleton(::Example109::Tag::Example109_Relation)
+      }}}"
+    : ivars:
+        "@model": singleton(::Example109::Tag)
+        "@loaded": 'false'
+        "@association":
+          class: "::Example109::Associations::HasManyAssociation"
+          ivars: {}
+      classes:
+        "::Example109::Tag":
+          "@generated_relation_methods": nil
+          "@relation_delegate_cache":
+            record:
+              singleton(::Example109::Relation): singleton(::Example109::Tag::Example109_Relation)
+              singleton(::Example109::Associations::CollectionProxy): singleton(::Example109::Tag::Example109_Associations_CollectionProxy)
   Example109::Associations::HasManyAssociation#ids_reader:
     ? "() with {::Example109::Article{@_type_candidates_cache: ::Concurrent::Map[untyped,
       untyped]{@backend: {  }, @default_proc: nil}, @relation_delegate_cache: { singleton(::Example109::Associations::CollectionProxy)
@@ -123594,7 +123995,12 @@ exits:
       }}}'
     : ivars: {}
       classes:
-        "::Example109::Comment": {}
+        "::Example109::Comment":
+          "@generated_relation_methods": nil
+          "@relation_delegate_cache":
+            record:
+              singleton(::Example109::Relation): singleton(::Example109::Comment::Example109_Relation)
+              singleton(::Example109::Associations::CollectionProxy): singleton(::Example109::Comment::Example109_Associations_CollectionProxy)
         "::Example109::Post":
           "@_type_candidates_cache":
             class: "::Concurrent::Map[untyped, untyped]"
@@ -123819,7 +124225,12 @@ exits:
             record:
               singleton(::Example109::Relation): singleton(::Example109::Post::Example109_Relation)
               singleton(::Example109::Associations::CollectionProxy): singleton(::Example109::Post::Example109_Associations_CollectionProxy)
-        "::Example109::Tag": {}
+        "::Example109::Tag":
+          "@generated_relation_methods": nil
+          "@relation_delegate_cache":
+            record:
+              singleton(::Example109::Relation): singleton(::Example109::Tag::Example109_Relation)
+              singleton(::Example109::Associations::CollectionProxy): singleton(::Example109::Tag::Example109_Associations_CollectionProxy)
         "::Example109::Article":
           "@_type_candidates_cache":
             class: "::Concurrent::Map[untyped, untyped]"
@@ -146356,6 +146767,77 @@ exits:
           "@generated_relation_methods": nil
         "::Example109::Tag":
           "@generated_relation_methods": nil
+    ? "(singleton(::Example109::Comment)) with {@association: ::Example109::Associations::HasManyAssociation{},
+      ::Example109::Comment{@generated_relation_methods: nil, @relation_delegate_cache:
+      { singleton(::Example109::Associations::CollectionProxy) => singleton(::Example109::Comment::Example109_Associations_CollectionProxy),
+      singleton(::Example109::Relation) => singleton(::Example109::Comment::Example109_Relation)
+      }}}"
+    : ivars:
+        "@model": singleton(::Example109::Comment)
+        "@association":
+          class: "::Example109::Associations::HasManyAssociation"
+          ivars: {}
+      classes:
+        "::Example109::Comment":
+          "@generated_relation_methods": nil
+          "@relation_delegate_cache":
+            record:
+              singleton(::Example109::Relation): singleton(::Example109::Comment::Example109_Relation)
+              singleton(::Example109::Associations::CollectionProxy): singleton(::Example109::Comment::Example109_Associations_CollectionProxy)
+    ? "(singleton(::Example109::Comment)) with {@association: ::Example109::Associations::HasManyAssociation{},
+      @loaded: nil, @model: nil, @values: nil, ::Example109::Comment{@generated_relation_methods:
+      nil, @relation_delegate_cache: { singleton(::Example109::Associations::CollectionProxy)
+      => singleton(::Example109::Comment::Example109_Associations_CollectionProxy),
+      singleton(::Example109::Relation) => singleton(::Example109::Comment::Example109_Relation)
+      }}}"
+    : ivars:
+        "@model": singleton(::Example109::Comment)
+        "@loaded": 'false'
+        "@association":
+          class: "::Example109::Associations::HasManyAssociation"
+          ivars: {}
+      classes:
+        "::Example109::Comment":
+          "@generated_relation_methods": nil
+          "@relation_delegate_cache":
+            record:
+              singleton(::Example109::Relation): singleton(::Example109::Comment::Example109_Relation)
+              singleton(::Example109::Associations::CollectionProxy): singleton(::Example109::Comment::Example109_Associations_CollectionProxy)
+    ? "(singleton(::Example109::Tag)) with {@association: ::Example109::Associations::HasManyAssociation{},
+      ::Example109::Tag{@generated_relation_methods: nil, @relation_delegate_cache:
+      { singleton(::Example109::Associations::CollectionProxy) => singleton(::Example109::Tag::Example109_Associations_CollectionProxy),
+      singleton(::Example109::Relation) => singleton(::Example109::Tag::Example109_Relation)
+      }}}"
+    : ivars:
+        "@model": singleton(::Example109::Tag)
+        "@association":
+          class: "::Example109::Associations::HasManyAssociation"
+          ivars: {}
+      classes:
+        "::Example109::Tag":
+          "@generated_relation_methods": nil
+          "@relation_delegate_cache":
+            record:
+              singleton(::Example109::Relation): singleton(::Example109::Tag::Example109_Relation)
+              singleton(::Example109::Associations::CollectionProxy): singleton(::Example109::Tag::Example109_Associations_CollectionProxy)
+    ? "(singleton(::Example109::Tag)) with {@association: ::Example109::Associations::HasManyAssociation{},
+      @loaded: nil, @model: nil, @values: nil, ::Example109::Tag{@generated_relation_methods:
+      nil, @relation_delegate_cache: { singleton(::Example109::Associations::CollectionProxy)
+      => singleton(::Example109::Tag::Example109_Associations_CollectionProxy), singleton(::Example109::Relation)
+      => singleton(::Example109::Tag::Example109_Relation) }}}"
+    : ivars:
+        "@model": singleton(::Example109::Tag)
+        "@loaded": 'false'
+        "@association":
+          class: "::Example109::Associations::HasManyAssociation"
+          ivars: {}
+      classes:
+        "::Example109::Tag":
+          "@generated_relation_methods": nil
+          "@relation_delegate_cache":
+            record:
+              singleton(::Example109::Relation): singleton(::Example109::Tag::Example109_Relation)
+              singleton(::Example109::Associations::CollectionProxy): singleton(::Example109::Tag::Example109_Associations_CollectionProxy)
   Example110::Options.__class_attr_plural_labels:
     "() with {@generated_option_readers: nil}":
       ivars:
