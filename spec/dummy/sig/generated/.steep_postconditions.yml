@@ -919,6 +919,11 @@ postconditions:
   effects:
     may_write:
     - "@goods"
+- class: Example128::OwnedShelf
+  method: initialize
+  effects:
+    may_write:
+    - "@keeper"
 - class: Example128::Shelf
   method: initialize
   effects:
