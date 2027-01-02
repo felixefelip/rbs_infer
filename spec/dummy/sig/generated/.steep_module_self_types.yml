@@ -124,6 +124,14 @@ app/models/example13.rb:
   - anchor: Example13::Registry::GeneratedAttributes
     annotations:
     - "# @type instance: Example13::Registry & Example13::Registry::GeneratedAttributes"
+app/models/example130.rb:
+  modules:
+  - anchor: Example130::TicketCache
+    annotations:
+    - "# @type instance: singleton(Example130::Event)"
+  - anchor: Example130::Ticket
+    defs:
+      admits: Example130::Concert::OwnTicket | Example130::Play::OwnTicket
 app/models/example22.rb:
   modules:
   - anchor: Example22::Foo

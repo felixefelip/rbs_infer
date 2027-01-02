@@ -1,0 +1,52 @@
+class Example130
+  module TicketCache
+    @ticket_classes: Hash[untyped, untyped]?
+
+    def ticket_class: (singleton(Example130::Ticket) ticket) -> (singleton(Example130::Concert::OwnTicket) | singleton(Example130::Play::OwnTicket))
+    def fill_ticket_classes: () -> Array[singleton(Example130::Ticket)]
+    def inherited: (untyped event) -> untyped
+  end
+
+  def self.concert: () -> Example130::Concert
+  def self.play: () -> Example130::Play
+end
+
+class Example130
+  class Event
+    extend TicketCache
+
+    def self.upcoming: () -> Array[untyped]
+  end
+end
+
+class Example130
+  class Ticket
+    @event: singleton(Example130::Concert) | singleton(Example130::Play)
+    @seller: Example130::Seller
+
+    def self.issue: ((singleton(Example130::Concert) | singleton(Example130::Play)) event, Example130::Seller seller) -> (Example130::Concert::OwnTicket | Example130::Play::OwnTicket)
+
+    def initialize: ((singleton(Example130::Concert) | singleton(Example130::Play)) event, Example130::Seller seller) -> void
+    def admits: () -> (Example130::Concert | Example130::Play)
+  end
+end
+
+class Example130
+  class Concert < Event
+  end
+end
+
+class Example130
+  class Play < Event
+  end
+end
+
+class Example130
+  class Seller
+    @event: singleton(Example130::Concert) | singleton(Example130::Play)
+
+    def initialize: ((singleton(::Example130::Concert) | singleton(::Example130::Play)) event) -> void
+    def sell: () -> (Example130::Concert::OwnTicket | Example130::Play::OwnTicket)
+    def on_sale: () -> (Array[Example130::Concert] | Array[Example130::Play])
+  end
+end

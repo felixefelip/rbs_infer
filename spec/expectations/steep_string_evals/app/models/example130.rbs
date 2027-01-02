@@ -1,0 +1,13 @@
+class Example130
+  class Concert
+    class OwnTicket < ::Example130::Ticket
+    end
+  end
+end
+
+class Example130
+  class Play
+    class OwnTicket < ::Example130::Ticket
+    end
+  end
+end

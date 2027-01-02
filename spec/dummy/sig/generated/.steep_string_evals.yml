@@ -243,6 +243,16 @@ call_sites:
   -
   app/models/example13.rb:314:4:
   -
+  app/models/example130.rb:37:18:
+  - source: |-
+      class OwnTicket < ::Example130::Ticket
+      end
+    target: "::Example130::Concert"
+  app/models/example130.rb:40:15:
+  - source: |-
+      class OwnTicket < ::Example130::Ticket
+      end
+    target: "::Example130::Play"
   app/models/example16.rb:44:4:
   -
   app/models/example20.rb:75:4:
