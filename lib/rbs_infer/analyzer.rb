@@ -381,7 +381,7 @@ module RbsInfer
       # written in. WHERE such a marker should be declared is the same question
       # this PR settles for ivars, one level up, and is not settled here.
       per_method = [@target_class, *target_members.filter_map(&:owner).uniq.map { |o| "#{@target_class}::#{o}" }]
-                   .map { |scope| steep_bridge.ivar_write_types_per_method(@parsed_target.source, file: @parsed_target.path, target_class: scope) }
+                   .map { |scope| ivar_type_inferrer.ivar_writes.per_method(@parsed_target, scope) }
                    .reduce({}) { |all, scoped| all.merge(scoped) { |_, a, b| a.merge(b) } }
       return [] if per_method.empty?
 
@@ -786,7 +786,12 @@ module RbsInfer
         instance_types: @instance_types || [],
         steep_bridge: steep_bridge,
         inherited_reach: RbsInfer::Inference::InheritedReach.new(target_class: @target_class, source_index: @source_index,
-                                                                 parse_cache: @parse_cache, rbs_definition_resolver: rbs_definition_resolver)
+                                                                 parse_cache: @parse_cache, rbs_definition_resolver: rbs_definition_resolver),
+        ivar_writes: RbsInfer::Inference::IvarWrites.new(
+          steep_bridge: steep_bridge,
+          open_ivars: RbsInfer::Inference::OpenIvars.new(source_index: @source_index, parse_cache: @parse_cache, mixin_index: mixin_index,
+                                                         rbs_definition_resolver: rbs_definition_resolver)
+        )
       )
     end
 
@@ -964,6 +969,8 @@ require_relative "inference/ivar_type_inferrer"
 require_relative "inference/attr_type_inferrer"
 require_relative "inference/inherited_forwards"
 require_relative "inference/inherited_reach"
+require_relative "inference/open_ivars"
+require_relative "inference/ivar_writes"
 require_relative "inference/inherited_self_types"
 require_relative "inference/inherited_self_types/dynamic_dispatches"
 require_relative "inference/forwarding_super"

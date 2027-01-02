@@ -69,7 +69,7 @@ class RbsInfer::Signatures::SteepBridge
           var_name, rhs = parts
           next empty_hashes << var_name if rhs.type == :hash && rhs.children.empty?
 
-          rhs_type = tree.intrinsic_type_text(rhs)
+          rhs_type = tree.written_value_type_text(rhs)
           next unless rhs_type
 
           type_sets[var_name].add(rhs_type)
@@ -82,7 +82,7 @@ class RbsInfer::Signatures::SteepBridge
           next if args.empty?
 
           arg = args[0]
-          arg_type = tree.intrinsic_type_text(arg)
+          arg_type = tree.written_value_type_text(arg)
           next unless arg_type
 
           ivar = attr_writer_to_ivar.fetch(method_name)
@@ -474,7 +474,7 @@ class RbsInfer::Signatures::SteepBridge
           # node shape, matching `synthesize(node, hint: nil)`.
           # Mirrors the same fix in Steep's
           # `Postconditions::Inferrer` (felixefelip/steep#35).
-          rhs_type = tree.intrinsic_type_text(rhs)
+          rhs_type = tree.written_value_type_text(rhs)
           if rhs_type
             result[current_method][var_name].add(rhs_type)
           end
@@ -494,7 +494,7 @@ class RbsInfer::Signatures::SteepBridge
            (receiver.nil? || (receiver.respond_to?(:type) && receiver.type == :self)) &&
            !args.empty? && RbsInfer::Signatures::SteepBridge::LexicalScope.class_scope_match?(namespace, target_class)
           arg = args[0]
-          arg_type = tree.intrinsic_type_text(arg)
+          arg_type = tree.written_value_type_text(arg)
           if arg_type
             ivar = attr_writer_to_ivar.fetch(method_name)
             result[current_method][ivar].add(arg_type)

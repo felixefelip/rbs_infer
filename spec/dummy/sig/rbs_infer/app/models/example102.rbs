@@ -18,7 +18,7 @@ end
 
 module Example102
   class FallbackChains < Hash[untyped, untyped]
-    @default: Symbol
+    @default: :en
 
     def initialize: () -> void
     def []: (:en locale) -> [ :en, :en ]

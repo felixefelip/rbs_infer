@@ -63,6 +63,7 @@ module RbsInfer::Inference
     def finalize(attr_types, members, method_param_types:)
       apply_external_setter_types(attr_types, members, method_param_types)
       apply_writes_by_method(attr_types, members)
+      widen_open_ivars(attr_types, members)
       apply_stored_keys(attr_types, members)
       apply_definite_init_nilability(attr_types, members)
     end
@@ -147,23 +148,23 @@ module RbsInfer::Inference
       end
     end
 
-    # Fills `attr_types` for writable attrs whose type could only come from
-    # external `receiver.attr = value` call-sites (their `attr=` parameter,
-    # inferred by the cross-class pass). Nilability is NOT decided here — see
+    # Adds to the writable attrs what the external `receiver.attr = value`
+    # call-sites give them (their `attr=` parameter, inferred by the
+    # cross-class pass). Nilability is NOT decided here — see
     # `finalize`.
     def apply_external_setter_types(attr_types, members, method_param_types)
       writable = members.select { |m| %i[attr_accessor attr_writer].include?(m.kind) }
       return if writable.empty?
 
       writable.each do |m|
-        # Don't override a type already inferred from a local write.
-        next if attr_types[m.name] && attr_types[m.name] != "untyped"
-
         setter_params = method_param_types["#{m.name}="]
         inferred = setter_params&.values&.reject { |t| t.nil? || t == "untyped" }&.first
         next unless inferred
 
-        attr_types[m.name] = inferred
+        current = attr_types[m.name]
+        types = IvarTypeSet.new
+        [current, inferred].compact.each { |type| types.add(type) }
+        attr_types[m.name] = types.emit
       end
     end
 
@@ -175,7 +176,7 @@ module RbsInfer::Inference
       getters = members.select { |m| %i[attr_reader attr_accessor].include?(m.kind) && !m.singleton && !m.owner }
       return if getters.empty?
 
-      writes = @ivar_type_inferrer.writes_per_method(@parsed_target)
+      writes = @ivar_type_inferrer.ivar_writes.per_method(@parsed_target, @target_class)
       getters.each do |m|
         current = attr_types[m.name] unless attr_types[m.name] == "untyped"
         written = writes.filter_map { |method, ivars| ivars[m.name] if current.nil? || method != "initialize" }
@@ -185,6 +186,16 @@ module RbsInfer::Inference
         [current, *written].compact.each { |type| types.add(type) }
         attr_types[m.name] = types.emit || attr_types[m.name]
       end
+    end
+
+    def widen_open_ivars(attr_types, members)
+      return unless @parsed_target
+
+      own = members.select do |m|
+        %i[attr_reader attr_writer attr_accessor].include?(m.kind) && !m.singleton && !m.owner
+      end
+      types = attr_types.slice(*own.map(&:name))
+      attr_types.merge!(@ivar_type_inferrer.ivar_writes.widen_open(types, @target_class, @parsed_target))
     end
 
     def apply_stored_keys(attr_types, members)

@@ -7,7 +7,7 @@ end
 
 class Example86
   class Box
-    attr_accessor value: (:published | :draft)
+    attr_accessor value: :published | :draft
 
     def initialize: ((:published | :draft) value) -> void
   end

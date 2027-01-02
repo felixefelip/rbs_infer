@@ -646,12 +646,12 @@ RSpec.describe RbsInfer::Signatures::SteepBridge::IvarWriteAnalyzer, :dummy_app 
     it "attributes per-method writes only to the requested class" do
       alpha = bridge.ivar_write_types_per_method(code, target_class: "Alpha", file: nil)
       expect(alpha["initialize"]).to eq({ "shared" => "String" })
-      expect(alpha["touch"]).to eq({ "only_alpha" => "Integer" })
+      expect(alpha["touch"]).to eq({ "only_alpha" => "1" })
       # Beta#configure must not appear under Alpha.
       expect(alpha).not_to have_key("configure")
 
       beta = bridge.ivar_write_types_per_method(code, target_class: "Beta", file: nil)
-      expect(beta["configure"]).to eq({ "shared" => "Integer" })
+      expect(beta["configure"]).to eq({ "shared" => "2" })
       # Alpha's `initialize`/`touch` must not merge into Beta.
       expect(beta.keys).to eq(["configure"])
     end
@@ -665,7 +665,7 @@ RSpec.describe RbsInfer::Signatures::SteepBridge::IvarWriteAnalyzer, :dummy_app 
       expect(alpha["shared"]).to eq("String")
 
       beta = bridge.ivar_write_types(code, target_class: "Beta", singleton: false, file: nil)
-      expect(beta["shared"]).to eq("Integer?")
+      expect(beta["shared"]).to eq("2?")
       expect(beta).not_to have_key("only_alpha")
     end
 
@@ -748,7 +748,7 @@ RSpec.describe RbsInfer::Signatures::SteepBridge::IvarWriteAnalyzer, :dummy_app 
 
         result = bridge.ivar_write_types(code, target_class: "Foo", singleton: false, file: nil)
         expect(result["name"]).to eq("String")
-        expect(result["size"]).to eq("Integer")
+        expect(result["size"]).to eq("3")
       end
 
       it "conta como inicialização definida, sem `| nil`" do
@@ -815,7 +815,7 @@ RSpec.describe RbsInfer::Signatures::SteepBridge::IvarWriteAnalyzer, :dummy_app 
         end
       RUBY
 
-      expect(bridge.ivar_write_types(code, target_class: "Foo", singleton: true, file: nil)["cached"]).to eq("Integer?")
+      expect(bridge.ivar_write_types(code, target_class: "Foo", singleton: true, file: nil)["cached"]).to eq("3?")
       expect(bridge.ivar_write_types(code, target_class: "Foo", singleton: false, file: nil)).not_to have_key("cached")
     end
 
@@ -878,7 +878,7 @@ RSpec.describe RbsInfer::Signatures::SteepBridge::IvarWriteAnalyzer, :dummy_app 
       RUBY
 
       expect(bridge.ivar_write_types(code, target_class: "Foo", singleton: true, file: nil)["cached"]).to eq("String?")
-      expect(bridge.ivar_write_types(code, target_class: "Bar", singleton: true, file: nil)["cached"]).to eq("Integer?")
+      expect(bridge.ivar_write_types(code, target_class: "Bar", singleton: true, file: nil)["cached"]).to eq("3?")
     end
   end
 
@@ -893,7 +893,7 @@ RSpec.describe RbsInfer::Signatures::SteepBridge::IvarWriteAnalyzer, :dummy_app 
       RUBY
 
       result = bridge.ivar_write_types_per_method(code, target_class: "Foo", file: nil)
-      expect(result["load"]).to eq({ "name" => "String", "size" => "Integer" })
+      expect(result["load"]).to eq({ "name" => "String", "size" => "3" })
     end
   end
 end

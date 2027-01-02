@@ -1,10 +1,10 @@
 class CborLike
   @max_depth: 16
   @limit: 16
-  @depth: Integer
+  @depth: 0
 
   MAX_DEPTH: 16
 
   def initialize: (?max_depth: 16) -> void
-  def levels: () -> Array[(16 | Integer)]
+  def levels: () -> [ 16, 16, 0 ]
 end

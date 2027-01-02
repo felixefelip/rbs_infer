@@ -403,7 +403,26 @@ module RbsInfer::Signatures
       end
     end
 
+    # The classes and modules whose methods run on an instance, or on the
+    # class object, of `class_names` or of a class below them, by name.
+    def types_sharing_instances(class_names)
+      below = class_names.flat_map { |name| [build_rbs_type_name(name).to_s, *descendant_parents(name).keys] }.uniq
+      (below + below.flat_map { |name| declared_ancestor_names(name) }).uniq.map { |name| name.delete_prefix("::") }
+    end
+
     private
+
+    def declared_ancestor_names(name)
+      type_name = build_rbs_type_name(name)
+      return [] unless rbs_builder&.env&.module_class_entry(type_name)
+
+      builder = rbs_builder.ancestor_builder
+      [builder.instance_ancestors(type_name), builder.singleton_ancestors(type_name)].flat_map do |found|
+        found.ancestors.map { |ancestor| ancestor.name.to_s }
+      end
+    rescue RBS::BaseError
+      []
+    end
 
     def rbs_builder
       return @rbs_builder if @rbs_builder_loaded

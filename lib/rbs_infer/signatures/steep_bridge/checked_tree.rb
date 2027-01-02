@@ -60,6 +60,12 @@ module RbsInfer
 
         def intrinsic_type_text(node) = INTRINSIC_TYPES.fetch(node.type.name) { type_text(node) }
 
+        # `intrinsic_type_text`, with the value of a symbol or an integer. A
+        # string may be changed in place, so the one written is not its value.
+        def written_value_type_text(node)
+          LITERAL_VALUES.include?(node.type) ? node.children[0].inspect : intrinsic_type_text(node)
+        end
+
         # nil where the check recorded no call at `node`.
         def decls(node) = written_decls(@calls.dig(key(node), 0))
 
@@ -76,7 +82,8 @@ module RbsInfer
           "nil" => "nil", "str" => "String", "dstr" => "String", "int" => "Integer", "float" => "Float",
           "sym" => "Symbol", "dsym" => "Symbol", "true" => "true", "false" => "false", "regexp" => "Regexp"
         }.freeze
-        private_constant :INTRINSIC_TYPES
+        LITERAL_VALUES = %i[int sym].freeze
+        private_constant :INTRINSIC_TYPES, :LITERAL_VALUES
 
         private
 

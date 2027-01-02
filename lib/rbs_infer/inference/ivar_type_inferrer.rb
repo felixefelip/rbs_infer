@@ -20,21 +20,17 @@ module RbsInfer::Inference
     # class-instance variable, not the enclosing class's.
     IvarInference = Struct.new(:instance, :singleton, :by_module, :singleton_by_module)
 
-    def initialize(target_class:, method_type_resolver:, constant_resolver:, instance_types:, steep_bridge:, inherited_reach:)
+    def initialize(target_class:, method_type_resolver:, constant_resolver:, instance_types:, steep_bridge:, inherited_reach:, ivar_writes:)
       @target_class = target_class
       @inherited_reach = inherited_reach
+      @ivar_writes = ivar_writes
       @method_type_resolver = method_type_resolver
       @constant_resolver = constant_resolver
       @instance_types = instance_types
       @steep_bridge = steep_bridge
     end
 
-    # The type each method writes to each ivar of the class, by method name.
-    def writes_per_method(parsed_target)
-      return {} unless @steep_bridge && parsed_target&.source
-
-      @steep_bridge.ivar_write_types_per_method(parsed_target.source, file: parsed_target.path, target_class: @target_class)
-    end
+    attr_reader :ivar_writes
 
     # `type`, the type of `@ivar`, with the keys stored into it by the class
     # and by the classes below it, which write the same ivar.
@@ -95,10 +91,8 @@ module RbsInfer::Inference
       # binding it carries (felixefelip/rbs_infer#252).
       steep_singleton_ivars = {}
       if @steep_bridge && parsed_target.source
-        steep_singleton_ivars = @steep_bridge.ivar_write_types(parsed_target.source, file: parsed_target.path, target_class: @target_class,
-                                                                                     singleton: true)
-        steep_ivars = @steep_bridge.ivar_write_types(parsed_target.source, file: parsed_target.path, target_class: @target_class,
-                                                                           singleton: false)
+        steep_singleton_ivars = @ivar_writes.types(parsed_target, @target_class, singleton: true)
+        steep_ivars = @ivar_writes.types(parsed_target, @target_class, singleton: false)
         steep_ivars.each do |name, type|
           next if instance_attr_names.include?(name)
 
@@ -114,16 +108,12 @@ module RbsInfer::Inference
         # since felixefelip/rbs_infer#249 it answers for that scope EXACTLY
         # rather than sweeping nested modules into their enclosing class.
         owners.each do |owner|
-          @steep_bridge.ivar_write_types(parsed_target.source, file: parsed_target.path, target_class: "#{@target_class}::#{owner}",
-                                                               singleton: false)
-                       .each do |name, type|
+          @ivar_writes.types(parsed_target, "#{@target_class}::#{owner}", singleton: false).each do |name, type|
             next if module_attr_names[owner].include?(name) || type == "nil"
 
             module_ivar_types[owner][name] = type
           end
-          @steep_bridge.ivar_write_types(parsed_target.source, file: parsed_target.path, target_class: "#{@target_class}::#{owner}",
-                                                               singleton: true)
-                       .each do |name, type|
+          @ivar_writes.types(parsed_target, "#{@target_class}::#{owner}", singleton: true).each do |name, type|
             next if module_singleton_attr_names[owner].include?(name)
 
             module_singleton_ivar_types[owner][name] = type

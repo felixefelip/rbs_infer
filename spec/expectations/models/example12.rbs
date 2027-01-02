@@ -1,6 +1,6 @@
 class Example12
   @name: String?
-  @value: Integer?
+  @value: 42?
 
   def run_name: () -> (String | Integer | nil)
   def run_age: () -> (String | Integer | nil)
