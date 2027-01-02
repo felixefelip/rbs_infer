@@ -35280,6 +35280,8 @@ receivers:
   - singleton(::Example128::Keeper)
   app/models/example128.rb:50:48:
   - "::Example128::Keeper"
+  app/models/example128.rb:50:54:
+  - "(::Example128::ParcelShelf | ::Example128::LetterShelf)"
   app/models/example129.rb:11:23:
   - singleton(::Example129::Comic)
   app/models/example129.rb:19:16:
@@ -38815,6 +38817,8 @@ receivers:
   sig/generated/steep_concurrent_runtime/concurrent/map.rb:215:6:
   - "::Concurrent::Map[untyped, untyped]"
   sig/generated/steep_concurrent_runtime/concurrent/map.rb:216:17:
+  - "::Concurrent::Map[untyped, untyped]"
+  sig/generated/steep_concurrent_runtime/concurrent/map.rb:216:8:
   - "::Concurrent::Map[untyped, untyped]"
   sig/generated/steep_concurrent_runtime/concurrent/map.rb:227:17:
   - "::Concurrent::Map[untyped, untyped]"
