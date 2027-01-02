@@ -15,7 +15,7 @@ class Example130
   class Event
     extend TicketCache
 
-    def self.upcoming: () -> Array[untyped]
+    def self.upcoming: () -> (Array[Example130::Concert] | Array[Example130::Play])
   end
 end
 

@@ -1006,6 +1006,86 @@ postconditions:
   effects:
     may_write:
     - "@desk"
+- class: Example132::Association
+  method: initialize
+  unconditional:
+    ivars:
+      "@loaded": 'false'
+    self: "::Example132::Association & ::Example132::Association::AfterInitialize"
+  effects:
+    may_write:
+    - "@loaded"
+    - "@row_class"
+    - "@target"
+- class: Example132::Association
+  method: load_target
+  unconditional:
+    ivars:
+      "@loaded": 'true'
+      "@target": "(::Array[::Example132::Comment] | ::Array[::Example132::Tag])"
+    self: "::Example132::Association & ::Example132::Association::AfterLoadTarget"
+  effects:
+    may_write:
+    - "@loaded"
+    - "@target"
+    returns_ivar: "@target"
+- class: Example132::Proxy
+  method: initialize
+  effects:
+    may_write:
+    - "@association"
+- class: Example132::Relation
+  method: find_nth
+  effects:
+    may_write:
+    - "@loaded"
+    - "@records"
+    - "@rows_by_position"
+- class: Example132::Relation
+  method: find_nth_with_limit
+  effects:
+    may_write:
+    - "@loaded"
+    - "@records"
+- class: Example132::Relation
+  method: first
+  effects:
+    may_write:
+    - "@loaded"
+    - "@records"
+    - "@rows_by_position"
+- class: Example132::Relation
+  method: initialize
+  unconditional:
+    ivars:
+      "@loaded": 'false'
+      "@records": nil
+      "@rows_by_position": nil
+    self: "::Example132::Relation & ::Example132::Relation::AfterInitialize"
+  effects:
+    may_write:
+    - "@loaded"
+    - "@model"
+    - "@records"
+    - "@rows_by_position"
+- class: Example132::Relation
+  method: load
+  unconditional:
+    ivars:
+      "@loaded": 'true'
+      "@records": "(::Array[::Example132::Comment] | ::Array[::Example132::Tag])"
+    self: "::Example132::Relation & ::Example132::Relation::AfterLoad"
+  effects:
+    may_write:
+    - "@loaded"
+    - "@records"
+- class: Example132::Relation
+  method: records
+  effects:
+    may_write:
+    - "@loaded"
+    - "@records"
+    returns_ivar: "@records"
 - class: Example13::Guarded
   method: guard_block_halt
   effects:

@@ -72,6 +72,8 @@ call_sites:
   -
   app/models/example109.rb:127:10:
   -
+  app/models/example109.rb:161:18:
+  -
   app/models/example109.rb:214:23:
   -
   -
@@ -237,6 +239,12 @@ call_sites:
     kind: module
   app/models/example116.rb:27:2:
   - def title_label; :labeled; end
+  app/models/example127.rb:29:16:
+  -
+  app/models/example127.rb:43:27:
+  -
+  app/models/example127.rb:45:27:
+  -
   app/models/example13.rb:187:6:
   -
   app/models/example13.rb:294:6:
@@ -271,6 +279,18 @@ call_sites:
       class Example131_StaffBadge < ::Example131::StaffBadge
       end
     target: "::Example131::Theater"
+  app/models/example132.rb:35:16:
+  -
+  app/models/example132.rb:66:22:
+  -
+  app/models/example132.rb:67:18:
+  -
+  app/models/example132.rb:68:23:
+  -
+  app/models/example132.rb:90:21:
+  -
+  app/models/example132.rb:91:17:
+  -
   app/models/example16.rb:44:4:
   -
   app/models/example20.rb:75:4:

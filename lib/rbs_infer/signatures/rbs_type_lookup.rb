@@ -1,4 +1,5 @@
 require_relative "rbs_parser_util"
+require_relative "untyped_holes"
 require_relative "../ast/lexical_constant_resolver"
 
 module RbsInfer::Signatures
