@@ -253,6 +253,24 @@ call_sites:
       class OwnTicket < ::Example130::Ticket
       end
     target: "::Example130::Play"
+  app/models/example131.rb:51:17:
+  - source: |-
+      class Example131_Badge < ::Example131::Badge
+      end
+    target: "::Example131::Museum"
+  - source: |-
+      class Example131_StaffBadge < ::Example131::StaffBadge
+      end
+    target: "::Example131::Museum"
+  app/models/example131.rb:54:18:
+  - source: |-
+      class Example131_Badge < ::Example131::Badge
+      end
+    target: "::Example131::Theater"
+  - source: |-
+      class Example131_StaffBadge < ::Example131::StaffBadge
+      end
+    target: "::Example131::Theater"
   app/models/example16.rb:44:4:
   -
   app/models/example20.rb:75:4:

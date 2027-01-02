@@ -982,6 +982,30 @@ postconditions:
   effects:
     may_write:
     - "@ticket_classes"
+- class: Example131::Badge
+  method: initialize
+  effects:
+    may_write:
+    - "@venue"
+- class: Example131::BadgeCache
+  method: fill_badge_classes
+  unconditional:
+    ivars:
+      "@badge_classes": "::Hash[untyped, untyped]"
+    self: "::Example131::BadgeCache & ::Example131::BadgeCache::AfterFillBadgeClasses"
+  effects:
+    may_write:
+    - "@badge_classes"
+- class: Example131::Desk
+  method: initialize
+  effects:
+    may_write:
+    - "@venue"
+- class: Example131::StaffBadge
+  method: initialize
+  effects:
+    may_write:
+    - "@desk"
 - class: Example13::Guarded
   method: guard_block_halt
   effects:

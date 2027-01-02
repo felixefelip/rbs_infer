@@ -132,6 +132,21 @@ app/models/example130.rb:
   - anchor: Example130::Ticket
     defs:
       admits: Example130::Concert::OwnTicket | Example130::Play::OwnTicket
+app/models/example131.rb:
+  modules:
+  - anchor: Example131::BadgeCache
+    annotations:
+    - "# @type instance: singleton(Example131::Venue)"
+  - anchor: Example131::Issues
+    annotations:
+    - "# @type instance: singleton(Example131::Badge)"
+  - anchor: Example131::Badge
+    defs:
+      initialize: Example131::StaffBadge
+      visits: Example131::Museum::Example131_Badge | Example131::Theater::Example131_Badge
+  - anchor: Example131::StaffBadge
+    defs:
+      visits: Example131::Museum::Example131_StaffBadge | Example131::Theater::Example131_StaffBadge
 app/models/example22.rb:
   modules:
   - anchor: Example22::Foo

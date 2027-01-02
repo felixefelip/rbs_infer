@@ -56,13 +56,19 @@ module RbsInfer::Inference
 
     # The parameter lists alone, under the return the earlier passes resolved.
     def forward_lists(member, target)
-      kind, class_name = callee_class(target)
-      return member.signature unless kind
-
-      lists = @method_type_resolver.resolve_method_parameters(kind, class_name, target[:method_name])
+      lists = callee_lists(target)
       return member.signature if lists.empty? || lists.any? { |list| list.match?(CONTEXTUAL) }
 
       forwarded(member.signature, lists, target[:leading]) || member.signature
+    end
+
+    # Every list a method the call reaches declares; none where one of them
+    # declares none.
+    def callee_lists(target)
+      lists = callee_classes(target).map do |kind, class_name|
+        @method_type_resolver.resolve_method_parameters(kind, class_name, target[:method_name])
+      end
+      lists.any?(&:empty?) ? [] : lists.flatten.uniq
     end
 
     # The method's own parameters, then each list past the positionals the
@@ -96,16 +102,19 @@ module RbsInfer::Inference
       method_type.update(type: method_type.type.update(required_positionals: [], return_type: untyped))
     end
 
-    # `[kind, class]` of the method the call reaches. A call the checker
+    # `[kind, class]` of each method the call reaches. A call the checker
     # rejected names its receiver's type instead, and reaches what a call on
     # that receiver reaches by the rule every nilable call follows: `User?`
-    # reaches `User` where nil does not have the method.
-    def callee_class(target)
-      return [target[:kind], target[:class_name]] unless target[:receiver_type]
+    # reaches `User` where nil does not have the method. A union of classes
+    # that declare the method apart reaches each one's.
+    def callee_classes(target)
+      return [[target[:kind], target[:class_name]]] unless target[:receiver_type]
 
-      receiver = @method_type_resolver.optimistic_receiver(target[:receiver_type], target[:method_name]) or return nil
-      singleton = receiver[/\Asingleton\((.+)\)\z/, 1]
-      singleton ? [:singleton, singleton] : [:instance, receiver]
+      receiver = @method_type_resolver.optimistic_receiver(target[:receiver_type], target[:method_name]) or return []
+      TypeUnion.flatten_union(receiver).map do |member|
+        singleton = member[/\Asingleton\((.+)\)\z/, 1]
+        singleton ? [:singleton, singleton] : [:instance, member]
+      end
     end
 
     def method_key(member)

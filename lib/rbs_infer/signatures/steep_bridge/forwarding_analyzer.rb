@@ -26,11 +26,11 @@ class RbsInfer::Signatures::SteepBridge
     # method: two different callees accept two different lists, and nothing
     # here picks between them. Keys are `name`, or `self.name` for singletons.
     #
-    # Where the checker rejected the call — a receiver that may be nil — the
-    # entry carries the receiver's type instead, `{ receiver_type: "User?",
-    # method_name: "email" }`, and which method that reaches is the one rule
-    # every nilable call follows (`MethodTypeResolver#optimistic_receiver`).
-    # Nothing here decides it.
+    # Where the checker rejected the call — a receiver that may be nil, a union
+    # of classes — or resolved it to one method per class of a union, the entry
+    # carries the receiver's type instead, `{ receiver_type: "User?",
+    # method_name: "email" }`, and `ForwardedParametersResolver` says which
+    # methods that reaches. Nothing here decides it.
     def forwarded_call_targets(source_code, file:)
       tree = @steep_bridge.checked_tree(source_code, file:)
       return {} unless tree
@@ -99,21 +99,20 @@ class RbsInfer::Signatures::SteepBridge
       node.children.each { |child| walk(child, &block) }
     end
 
-    # The one method a call resolved to, or nil when it resolved to several
-    # (a union receiver whose halves declare it apart). A call the checker
-    # resolved to none answers with its receiver's type.
+    # The one method a call resolved to. A call the checker resolved to none,
+    # or to several (a union receiver whose halves declare it apart), answers
+    # with its receiver's type.
     def callee(tree, send_node)
       decls = tree.decls(send_node) or return nil
-      return unresolved(tree, send_node) if decls.empty?
 
       names = decls.map { |decl| [decl.singleton, decl.class_name, decl.method_name] }.uniq
-      return nil unless names.size == 1
+      return by_receiver(tree, send_node) unless names.size == 1
 
       singleton, class_name, method_name = names.first
       { kind: singleton ? :singleton : :instance, class_name: class_name.delete_prefix("::"), method_name: }
     end
 
-    def unresolved(tree, send_node)
+    def by_receiver(tree, send_node)
       receiver = send_node.children[0] or return nil
       type = tree.type_text(receiver)
       return nil if type.nil? || type == "untyped"
