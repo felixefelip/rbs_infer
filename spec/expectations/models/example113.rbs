@@ -11,8 +11,4 @@ class Example113Settings
   attr_reader name: :default
 
   def initialize: () -> void
-
-  class AfterInitialize
-    attr_reader name: Symbol
-  end
 end

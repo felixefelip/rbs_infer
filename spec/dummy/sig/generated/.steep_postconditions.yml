@@ -806,8 +806,7 @@ postconditions:
   method: run_age
   unconditional:
     ivars:
-      "@value": "::Integer"
-    self: "::Example12 & ::Example12::AfterRunAge"
+      "@value": '42'
   effects:
     may_write:
     - "@value"
@@ -941,10 +940,6 @@ postconditions:
     - "@display"
 - class: Example129::Librarian
   method: hurry
-  unconditional:
-    ivars:
-      "@mood": "::Symbol"
-    self: "::Example129::Librarian & ::Example129::Librarian::AfterHurry"
   effects:
     may_write:
     - "@display"
@@ -954,7 +949,7 @@ postconditions:
   unconditional:
     ivars:
       "@display": nil
-      "@mood": "::Symbol"
+      "@mood": ":calm"
     self: "::Example129::Librarian & ::Example129::Librarian::AfterInitialize"
   effects:
     may_write:
@@ -1877,8 +1872,7 @@ postconditions:
   method: run_age
   unconditional:
     ivars:
-      "@value": "::Integer"
-    self: "::Example8 & ::Example8::AfterRunAge"
+      "@value": '42'
   effects:
     may_write:
     - "@value"

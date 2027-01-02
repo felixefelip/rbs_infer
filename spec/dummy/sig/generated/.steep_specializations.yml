@@ -12721,8 +12721,6 @@ methods:
   Example102::FallbackChains#[]:
     "(:en)": "[:en, :en]"
     "(:en) with {@default: :en}": "[:en, :en]"
-  Example102::FallbackChains#compute:
-    "(:en) with {@default: :en}": "[:en, :en]"
   Example102::FallbackChains.new:
     "()":
       class: "::Example102::FallbackChains"
@@ -29232,7 +29230,6 @@ declarations:
     | { :tags => ::Example100::Reflection } | { :comments => ::Example100::Reflection,
     :tags => ::Example100::Reflection })"
   Example102::FallbackChains#[]: "[:en, :en]"
-  Example102::FallbackChains#compute: "[:en, :en]"
   Example102::Inflector.with_rules: '[[::Regexp, "y"], [::Regexp, ""]]'
   Example102::Rules#apply: ("post" | "category")
   Example104.rules: "::Example104::Rules"

@@ -77,6 +77,7 @@ module RbsInfer::Inference
       return nil if @ordered.empty? && !nilable
       return "nil" if @ordered.empty?
 
+      drop_literals_of_a_held_class
       if @ordered.length == 1
         # nilablize parenthesizes compounds — a bare `A & B?` would bind
         # the `?` to the last component only.
@@ -88,6 +89,11 @@ module RbsInfer::Inference
     end
 
     private
+
+    # A literal is a value of its class: `:calm | Symbol` is `Symbol`.
+    def drop_literals_of_a_held_class
+      @ordered.reject! { |type| @seen[RbsInfer::Signatures::RbsParserUtil.widen_literal_type(type)] }
+    end
 
     # Returns the components of a top-level union (`A | B | nil`), or nil
     # when the type isn't a union (or doesn't parse as RBS). Intersection
