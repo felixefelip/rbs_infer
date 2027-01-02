@@ -15,7 +15,8 @@ RSpec.describe RbsInfer::Inference::CallerFileAnalyzer do
       mixin_index: RbsInfer::Project::MixinIndex.new([]),
       invoker_self_types: RbsInfer::Inference::InvokerSelfTypes.new(
         source_index: RbsInfer::Project::SourceIndex.new([]),
-        parse_cache: RbsInfer::Project::ParseCache.new
+        parse_cache: RbsInfer::Project::ParseCache.new,
+        recorded_self_types: RbsInfer::Project::RecordedSelfTypes.new({})
       ),
       inherited_self_types: RbsInfer::Inference::InheritedSelfTypes.new(
         source_index: RbsInfer::Project::SourceIndex.new([]),

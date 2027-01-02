@@ -20,10 +20,11 @@ RSpec.describe RbsInfer::Inference::InvokerSelfTypes do
     path
   end
 
-  def narrower(files = Dir["app/**/*.rb"])
+  def narrower(files = Dir["app/**/*.rb"], selves: {})
     described_class.new(
       source_index: RbsInfer::Project::SourceIndex.new(files),
-      parse_cache: RbsInfer::Project::ParseCache.new
+      parse_cache: RbsInfer::Project::ParseCache.new,
+      recorded_self_types: RbsInfer::Project::RecordedSelfTypes.new(selves)
     )
   end
 
@@ -282,5 +283,47 @@ RSpec.describe RbsInfer::Inference::InvokerSelfTypes do
     write_two_extenders(baz_body: "    x = stamp(2)")
 
     expect(narrower.narrow(method_name: "stamp", declared: declared)).to eq(declared)
+  end
+
+  describe "#passed" do
+    def declare_badges
+      write("sig/app/badges.rbs", <<~RBS)
+        module Issues
+        end
+        class Badge
+          extend Issues
+        end
+        class StaffBadge < Badge
+        end
+        class Desk
+        end
+      RBS
+      RbsInfer::Signatures::SteepEnvironment.reset!
+    end
+
+    after { RbsInfer::Signatures::SteepEnvironment.reset! }
+
+    def passed(recorded, given: nil)
+      declare_badges
+      narrower([], selves: recorded)
+        .passed(module_name: "Issues", method_name: "issue", declared: "(singleton(Badge))", given: given)
+    end
+
+    it "names the subclasses of an extender the method was recorded running on" do
+      expect(passed({ "Issues#issue" => ["singleton(::Badge)", "singleton(::StaffBadge)"] }))
+        .to eq("(singleton(Badge) | singleton(StaffBadge))")
+    end
+
+    it "drops the extender when only a subclass runs it" do
+      expect(passed({ "Issues#issue" => ["singleton(::StaffBadge)"] })).to eq("singleton(StaffBadge)")
+    end
+
+    it "keeps the declaration for a method with no record" do
+      expect(passed({ "Issues#revoke" => ["singleton(::StaffBadge)"] })).to eq("(singleton(Badge))")
+    end
+
+    it "keeps the declaration when a recorded class does not inherit the extend" do
+      expect(passed({ "Issues#issue" => ["singleton(::StaffBadge)", "singleton(::Desk)"] })).to eq("(singleton(Badge))")
+    end
   end
 end
