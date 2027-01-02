@@ -962,6 +962,26 @@ postconditions:
     consts:
       Example13::Registry.tenant: "::Example13Tenant"
       Example13::Registry.user: nil
+- class: Example130::Seller
+  method: initialize
+  effects:
+    may_write:
+    - "@event"
+- class: Example130::Ticket
+  method: initialize
+  effects:
+    may_write:
+    - "@event"
+    - "@seller"
+- class: Example130::TicketCache
+  method: fill_ticket_classes
+  unconditional:
+    ivars:
+      "@ticket_classes": "::Hash[untyped, untyped]"
+    self: "::Example130::TicketCache & ::Example130::TicketCache::AfterFillTicketClasses"
+  effects:
+    may_write:
+    - "@ticket_classes"
 - class: Example13::Guarded
   method: guard_block_halt
   effects:
