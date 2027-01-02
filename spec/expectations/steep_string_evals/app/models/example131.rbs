@@ -1,0 +1,27 @@
+class Example131
+  class Museum
+    class Example131_Badge < ::Example131::Badge
+    end
+  end
+end
+
+class Example131
+  class Museum
+    class Example131_StaffBadge < ::Example131::StaffBadge
+    end
+  end
+end
+
+class Example131
+  class Theater
+    class Example131_Badge < ::Example131::Badge
+    end
+  end
+end
+
+class Example131
+  class Theater
+    class Example131_StaffBadge < ::Example131::StaffBadge
+    end
+  end
+end

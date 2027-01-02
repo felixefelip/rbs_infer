@@ -21,7 +21,7 @@ end
 
 class Example127
   class Listing
-    @records: Array[untyped]?
+    @records: (Array[Example127::Invoice] | Array[Example127::Receipt])?
     @offsets: Hash[0, untyped]?
 
     attr_reader source: (singleton(::Example127::Invoice) | singleton(::Example127::Receipt))

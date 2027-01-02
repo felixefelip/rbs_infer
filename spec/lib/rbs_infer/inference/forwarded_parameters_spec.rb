@@ -246,6 +246,39 @@ RSpec.describe "a method that forwards `...`" do
     expect(generate(target)).to include("def stamp: (*untyped, **untyped) ?{ (*untyped) -> untyped } ->")
   end
 
+  def stamping_through(params, receiver)
+    write("sig/generated/target.rbs", "class Target\n  def stamper: () -> #{receiver}\nend\n")
+    write("app/target.rb", <<~RUBY)
+      class Target
+        def stamp(#{params})
+          stamper.stamp(#{params})
+        end
+      end
+    RUBY
+  end
+
+  it "takes the list of each class the receiver may be, past its own parameters" do
+    write("sig/generated/other.rbs", "class Other\n  def stamp: (String label) -> String\nend\n")
+    write("sig/generated/printer.rbs", "class Printer\n  def stamp: (String label, Integer times) -> String\nend\n")
+
+    expect(generate(stamping_through("label, ...", "(Other | Printer)")))
+      .to match(/def stamp: \(untyped label\) -> (.+) \| \(untyped label, Integer times\) -> \1$/)
+  end
+
+  it "takes one list where the classes the receiver may be declare the same one" do
+    write("sig/generated/other.rbs", "class Other\n  def stamp: (String label, ?Integer times) -> String\nend\n")
+
+    expect(generate(stamping_through("...", "(Other | Printer)")))
+      .to include("def stamp: (String label, ?Integer times) -> String\n")
+  end
+
+  it "accepts anything when a class the receiver may be does not declare the method" do
+    write("sig/generated/other.rbs", "class Other\nend\n")
+
+    expect(generate(stamping_through("...", "(Other | Printer)")))
+      .to include("def stamp: (*untyped, **untyped) ?{ (*untyped) -> untyped } ->")
+  end
+
   it "keeps its own parameters and takes the rest past the ones the call writes ahead of `...`" do
     target = write("app/target.rb", <<~RUBY)
       class Target

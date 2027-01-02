@@ -70,6 +70,20 @@ RSpec.describe "a call that reaches a method through `...`" do
       .to include("def initialize: (singleton(String) klass, Assoc association) -> void")
   end
 
+  it "hands what the longer of two lists holds to the method it forwards to" do
+    factory_signature("(singleton(String) model) -> Proxy | (singleton(String) model, Assoc association)")
+
+    expect(generate("app/proxy.rb", target_class: "Proxy"))
+      .to include("def initialize: (singleton(String) klass, Assoc association) -> void")
+  end
+
+  it "places nothing past `...` where two lists name a position apart" do
+    factory_signature("(singleton(String) model, Assoc association) -> Proxy | (singleton(String) model, String label)")
+
+    expect(generate("app/proxy.rb", target_class: "Proxy"))
+      .to include("def initialize: (singleton(String) klass, untyped association) -> void")
+  end
+
   it "places nothing past `...` where the method's signature does not say what it holds" do
     factory_signature("(singleton(String) model, *untyped, **untyped) ?{ (*untyped) -> untyped }")
 
