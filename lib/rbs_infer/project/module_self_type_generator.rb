@@ -207,7 +207,8 @@ module RbsInfer
       def invoker_self_types
         @invoker_self_types ||= RbsInfer::Inference::InvokerSelfTypes.new(
           source_index: RbsInfer::Project::SourceIndex.new(source_files),
-          parse_cache: RbsInfer::Project::ParseCache.new
+          parse_cache: RbsInfer::Project::ParseCache.new,
+          recorded_self_types: RbsInfer::Project::RecordedSelfTypes.load(@app_dir)
         )
       end
 

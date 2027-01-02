@@ -254,7 +254,8 @@ class RbsInfer::Inference::NewCallCollector < Prism::Visitor
       declared = @module_self_types[@scope.module_name]
       return declared if declared.nil? || @scope.current_method.nil?
 
-      @invoker_self_types.narrow(method_name: @scope.current_method, declared: declared, given: @scope.self_condition)
+      @invoker_self_types.passed(module_name: @scope.module_name, method_name: @scope.current_method,
+                                 declared: declared, given: @scope.self_condition)
     end
 
     # Resolves a `self.<method>` against the refined `self` type when the

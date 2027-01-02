@@ -22,13 +22,13 @@ end
 class Example127
   class Listing
     @records: (Array[Example127::Invoice] | Array[Example127::Receipt])?
-    @offsets: Hash[0, untyped]?
+    @offsets: Hash[0, Example127::Invoice | Example127::Receipt]?
 
     attr_reader source: (singleton(::Example127::Invoice) | singleton(::Example127::Receipt))
 
     def initialize: ((singleton(::Example127::Invoice) | singleton(::Example127::Receipt)) source) -> void
     def first: () -> (Example127::Invoice | Example127::Receipt)
-    def records: () -> Array[untyped]
+    def records: () -> (Array[Example127::Invoice] | Array[Example127::Receipt])
 
     private
 

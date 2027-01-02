@@ -2,7 +2,7 @@ class Example131
   module BadgeCache
     @badge_classes: Hash[untyped, untyped]?
 
-    def badge_class: ((singleton(Example131::Badge)) badge) -> (singleton(Example131::Museum::Example131_StaffBadge) | singleton(Example131::Theater::Example131_StaffBadge) | singleton(Example131::Museum::Example131_Badge) | singleton(Example131::Theater::Example131_Badge))
+    def badge_class: ((singleton(Example131::Badge) | singleton(Example131::StaffBadge)) badge) -> (singleton(Example131::Museum::Example131_StaffBadge) | singleton(Example131::Theater::Example131_StaffBadge) | singleton(Example131::Museum::Example131_Badge) | singleton(Example131::Theater::Example131_Badge))
     def fill_badge_classes: () -> Array[(singleton(Example131::Badge) | singleton(Example131::StaffBadge))]
     def inherited: (untyped venue) -> untyped
   end
@@ -19,7 +19,7 @@ class Example131
   class Venue
     extend BadgeCache
 
-    def self.visits: () -> Array[untyped]
+    def self.visits: () -> (Array[Example131::Museum] | Array[Example131::Theater])
   end
 end
 

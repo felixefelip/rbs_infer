@@ -1,0 +1,84 @@
+class Example132
+  def self.comment: () -> (Example132::Comment | Example132::Tag)
+  def self.tag: () -> (Example132::Comment | Example132::Tag)
+end
+
+class Example132
+  class Base
+    def self.load_rows: (Array[Hash["id", "1"]] rows) ?{ (*untyped) -> untyped } -> Array[(Example132::Comment | Example132::Tag)]
+    def self.build_one: (untyped row_class, Hash["id", "1"] row) ?{ (*untyped) -> untyped } -> (Example132::Comment | Example132::Tag)
+
+    def read_from: (untyped row) ?{ (self) -> untyped } -> self
+  end
+end
+
+class Example132
+  class Comment < Base
+  end
+end
+
+class Example132
+  class Tag < Base
+  end
+end
+
+class Example132
+  class Relation
+    @records: (Array[Example132::Comment] | Array[Example132::Tag])?
+    @rows_by_position: Hash[0, Example132::Comment | Example132::Tag]?
+
+    attr_reader model: (singleton(Example132::Comment) | singleton(Example132::Tag))
+    attr_reader loaded: false | true
+
+    def initialize: ((singleton(Example132::Comment) | singleton(Example132::Tag)) model) -> void
+    def first: () -> (Example132::Comment | Example132::Tag)
+    def records: () -> (Array[Example132::Comment] | Array[Example132::Tag])
+    def load: () -> self
+    def find_nth: (0 index) -> (Example132::Comment | Example132::Tag)
+    def find_nth_with_limit: (0 index, 1 limit) -> (Array[Example132::Comment] | Array[Example132::Tag])
+    def exec_queries: () -> (Array[Example132::Comment] | Array[Example132::Tag])
+
+    class AfterInitialize
+      attr_reader loaded: false
+    end
+
+    class AfterLoad
+      attr_reader loaded: true
+    end
+  end
+end
+
+class Example132
+  class Proxy < Relation
+    @association: Example132::Association
+
+    def initialize: ((singleton(Example132::Comment) | singleton(Example132::Tag)) row_class, Example132::Association association) -> void
+    def loaded: () -> (false | true)
+    def load_target: () -> ([ ] | Array[Example132::Comment] | Array[Example132::Tag] | Array[untyped])
+    def records: () -> ([ ] | Array[Example132::Comment] | Array[Example132::Tag] | Array[untyped])
+    def exec_queries: () -> ([ ] | Array[Example132::Comment] | Array[Example132::Tag] | Array[untyped])
+  end
+end
+
+class Example132
+  class Association
+    @target: Array[untyped] | Array[Example132::Comment] | Array[Example132::Tag]
+
+    attr_reader row_class: (singleton(::Example132::Comment) | singleton(::Example132::Tag))
+    attr_reader loaded: false | true
+
+    def initialize: ((singleton(::Example132::Comment) | singleton(::Example132::Tag)) row_class) -> void
+    def load_target: () -> ([ ] | Array[Example132::Comment] | Array[Example132::Tag] | Array[untyped])
+    def find_target: () -> (Array[Example132::Comment] | Array[Example132::Tag])
+    def rows: () -> Proxy
+
+    class AfterInitialize
+      attr_reader loaded: false
+      attr_reader row_class: singleton(Example132::Comment) | singleton(Example132::Tag)
+    end
+
+    class AfterLoadTarget
+      attr_reader loaded: true
+    end
+  end
+end

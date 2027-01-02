@@ -41,10 +41,28 @@ module RbsInfer::Inference
   # makes everywhere else: the call sites it can see are the call sites there
   # are.
   class InvokerSelfTypes
-    def initialize(source_index:, parse_cache:)
+    def initialize(source_index:, parse_cache:, recorded_self_types:)
       @source_index = source_index
       @parse_cache = parse_cache
+      @recorded_self_types = recorded_self_types
+      @rbs_definition_resolver = RbsInfer::Signatures::RbsDefinitionResolver.new
       @observed = {}
+    end
+
+    # What `module_name#method_name` passes where it writes `self`: what the
+    # checker recorded of its calls, or `declared` as `narrow` reads it. A
+    # recorded class may be one below the `extend`, which `declared` does not
+    # list:
+    #
+    #     class Badge; extend Issues; end
+    #     class StaffBadge < Badge; end
+    #     StaffBadge.issue
+    def passed(module_name:, method_name:, declared:, given: nil)
+      recorded = recorded_branches("#{module_name}##{method_name}", declared)
+      return narrow(method_name: method_name, declared: declared, given: given) unless recorded
+      return parenthesize(recorded) unless given
+
+      narrow(method_name: method_name, declared: parenthesize(recorded), given: given)
     end
 
     # `declared` is the module's self type as the annotators state it. Returns
@@ -130,6 +148,20 @@ module RbsInfer::Inference
     end
 
     private
+
+    # nil where nothing is recorded, or where one of the recorded `self`s is not
+    # a class object `declared` lists or one that inherits it.
+    def recorded_branches(method_key, declared)
+      recorded = @recorded_self_types.of(method_key) or return nil
+      admitted = union_branches(declared).flat_map { |branch| with_subclasses(branch) }
+      recorded if recorded.all? { |self_type| admitted.include?(self_type) }
+    end
+
+    def with_subclasses(branch)
+      name = branch[/\Asingleton\((.+)\)\z/, 1] or return []
+      subclasses = @rbs_definition_resolver.descendant_parents(name).keys
+      [branch, *subclasses.map { |subclass| "singleton(#{subclass.delete_prefix("::")})" }]
+    end
 
     # The call sites that could have produced `given`, or all of them when the
     # pairing cannot be read: an invocation whose argument at that position is

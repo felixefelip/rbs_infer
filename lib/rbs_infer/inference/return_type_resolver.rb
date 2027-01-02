@@ -264,22 +264,19 @@ module RbsInfer::Inference
     # body can't return nil (e.g. `Foo.name.upcase` where a method-entry fact
     # makes `Foo.name` non-nil at the callee's entry, felixefelip/steep#78).
     # The first pass only upgrades `-> untyped`; this handles `T?` -> `T`.
-    # Restricted to a strict `nilablize(steep) == current` match, so an
-    # unrelated Steep type can never clobber a good signature, and skipped when
-    # the body has an explicit `nil` return (then nilable is the honest answer).
+    # Restricted to the declared type without its `nil` (its `untyped` filled,
+    # if it has any), so an unrelated Steep type can never clobber a good
+    # signature, and skipped when the body has an explicit `nil` return (then
+    # nilable is the honest answer).
     def narrow_proven_non_nil(members, steep_returns, parsed_target)
       revisable_members(members).each do |m|
-        current_type = RbsInfer::Signatures::RbsParserUtil.return_type_of(m.signature)
-        next unless current_type&.end_with?("?")
-
+        current_type = RbsInfer::Signatures::RbsParserUtil.return_type_of(m.signature) or next
         steep_type = steep_answer(m, steep_returns) or next
-        current = TypeUnion.canonical_key(current_type)
-        next if TypeUnion.canonical_key(steep_type) == current
-        next unless TypeUnion.canonical_key(RbsInfer::Signatures::RbsParserUtil.nilablize(steep_type)) == current
+        next unless RbsInfer::Signatures::UntypedHoles.filled_without_nil?(current_type, steep_type)
         next if early_nil_return?(m, parsed_target)
 
         steep_type = "self" if self_return?(m, steep_type, self_types)
-        rewrite_return(m, current_type, steep_type)
+        rewrite_return(m, current_type, RbsInfer::Signatures::RbsParserUtil.parenthesize_union(steep_type))
       end
     end
 
@@ -308,7 +305,7 @@ module RbsInfer::Inference
 
         steep_type = steep_answer(m, steep_returns) or next
         next if current_type == steep_type
-        next unless RbsInfer::Signatures::RbsParserUtil.fills_untyped_holes?(current_type, steep_type)
+        next unless RbsInfer::Signatures::UntypedHoles.filled?(current_type, steep_type)
 
         rewrite_return(m, current_type, with_early_nil_return(m, steep_type, parsed_target))
       end

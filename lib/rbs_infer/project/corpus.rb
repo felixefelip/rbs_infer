@@ -5,6 +5,7 @@ require_relative "caller_file_cache"
 require_relative "constant_sources"
 require_relative "mixin_index"
 require_relative "base_dir"
+require_relative "recorded_self_types"
 require_relative "../inference/invoker_self_types"
 
 module RbsInfer::Project
@@ -85,7 +86,8 @@ module RbsInfer::Project
     # survives from one target to the next.
     def invoker_self_types
       @invoker_self_types ||= RbsInfer::Inference::InvokerSelfTypes.new(
-        source_index: @source_index, parse_cache: @parse_cache
+        source_index: @source_index, parse_cache: @parse_cache,
+        recorded_self_types: RecordedSelfTypes.load(BaseDir.current)
       )
     end
 
